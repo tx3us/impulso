@@ -2,7 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id),bridge=window.ImpulsoAndroid;
 const native=!!bridge&&['cloudStatus','cloudConnect','cloudBegin','cloudAppend','cloudCommit','cloudDownload','cloudAdopt','cloudKeepLocal','cloudDisconnect','cloudSyncNow'].every(k=>typeof bridge[k]==='function');
-let status={connected:false,copies:[],signature:''},fingerprint=null,pending=null,offered=null,downloading=null,signature='';
+let status={connected:false,copies:[],signature:''},fingerprint=null,pending=null,offered=null,downloading=null,signature='',accountEpoch=0;
 const uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);
 const say=(msg,error=false)=>{$('cloud-message').textContent=msg;$('cloud-message').dataset.error=String(error);};
 const date=t=>{const d=new Date(t);return Number.isFinite(+d)?d.toLocaleString('pt-BR'):'—';};
@@ -46,7 +46,7 @@ window.impulsoCloudQueueResult=(id,ok)=>{
 window.impulsoCloudStatus=s=>{
  if(!native||!s||typeof s.connected!=='boolean')return;
  const changed=status.connected!==s.connected||status.email!==s.email;status=s;
- if(changed){fingerprint=null;pending=null;offered=null;if(!s.connected)downloading=null;}
+ if(changed){accountEpoch++;fingerprint=null;pending=null;offered=null;if(!s.connected)downloading=null;}
  render();say(s.message||'');
  if(s.connected&&changed)window.impulsoAutomaticBackup?.checkpoint();
 };
@@ -55,7 +55,7 @@ function retrieve(file){
  if(!native||!status.connected||downloading)return;
  const id=uid(),sig=status.signature;
  if(!sig)return;
- downloading={id,file,sig};say('Conferindo a cópia no Google Drive…');
+ downloading={id,file,sig,epoch:accountEpoch};say('Conferindo a cópia no Google Drive…');
  try{bridge.cloudDownload(id,file,sig);}catch{downloading=null;say('Não foi possível solicitar a cópia.',true);}
 }
 window.impulsoCloudDownloadResult=async(id,ok,message)=>{
@@ -66,8 +66,8 @@ window.impulsoCloudDownloadResult=async(id,ok,message)=>{
   const r=await fetch(message,{cache:'no-store',credentials:'omit'});
   if(!r.ok)throw Error('Não foi possível ler a cópia.');
   const text=await r.text();if(new Blob([text]).size>5*1024*1024)throw Error('Cópia muito grande.');
-  if(!status.connected||downloading!==request)throw Error('Operação cancelada.');
-  window.impulsoPreviewAutomatic(JSON.parse(text),async()=>{const confirmed=await bridge.cloudAdopt(request.sig,request.file);if(confirmed!==true)throw Error("Adoção não confirmada.");});
+  if(!status.connected||downloading!==request||request.epoch!==accountEpoch||request.sig!==status.signature)throw Error('Operação cancelada. Confira a conta e a lista de cópias.');
+  window.impulsoPreviewAutomatic(JSON.parse(text),async()=>{const confirmed=await bridge.cloudAdopt(request.sig,request.file);if(confirmed!==true)throw Error("Adoção não confirmada.");},()=>{if(!status.connected||request.epoch!==accountEpoch||request.sig!==status.signature)throw Error('A conta ou a lista de cópias mudou. Selecione o backup novamente.');});
   say('Cópia validada. Confira o resumo e confirme para restaurar.');
  }catch(e){say(e.message,true);}finally{if(downloading===request)downloading=null;}
 };

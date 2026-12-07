@@ -67,8 +67,8 @@
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   const report=(msg,error=false)=>{$('backup-status').textContent=msg;$('backup-status').dataset.error=String(error);};
-  let pending=null, revision=0, restoring=false, encrypted=null, importPassword=null, busy=false, automatic=false, restoreCallback=null;
-  function clear(){revision++;automatic=false;restoreCallback=null;pending=null;encrypted=null;importPassword=null;$('backup-file').value='';$('backup-preview').hidden=true;$('backup-unlock').hidden=true;$('backup-import-password').value='';$('backup-restore').disabled=true;}
+  let pending=null, revision=0, restoring=false, encrypted=null, importPassword=null, busy=false, automatic=false, restoreCallback=null, restoreGuard=null;
+  function clear(){revision++;automatic=false;restoreCallback=null;restoreGuard=null;pending=null;encrypted=null;importPassword=null;$('backup-file').value='';$('backup-preview').hidden=true;$('backup-unlock').hidden=true;$('backup-import-password').value='';$('backup-restore').disabled=true;}
   window.impulsoBeginNativeImport=()=>{if(restoring||busy)return false;clear();return true;};
   $('backup-encrypt').addEventListener('change',()=>{const on=$('backup-encrypt').checked;$('backup-password-fields').hidden=!on;$('backup-protection-note').textContent=on?'O arquivo será protegido por AES-256-GCM. Os registros locais do aplicativo não serão criptografados.':'Sem proteção, o arquivo pode ser lido por qualquer pessoa que tenha acesso a ele.';if(!on)clearPasswords();});
   async function rescue(password=null){
@@ -82,7 +82,7 @@
   $('backup-download').addEventListener('click',async()=>{if(busy||restoring)return;busy=true;try{const p=selectedPassword();const confirmation=await download(snapshot($('backup-private').checked,$('backup-finance').checked,$('backup-journal').checked,$('backup-recovery').checked),'impulso-backup',p);clearPasswords();report(window.impulsoStorage.hasBlocked()?'Backup preparado, mas há dados ilegíveis que podem não estar incluídos. Preserve o arquivo original de resgate.':confirmation||'Backup preparado. Confira seus downloads.');}catch(e){report(e.message,true);}finally{busy=false;}});
   $('backup-file').addEventListener('change',async()=>{
     const file=$('backup-file').files?.[0], current=++revision;
-    automatic=false;restoreCallback=null;pending=null;encrypted=null;importPassword=null;$('backup-import-password').value='';$('backup-unlock').hidden=true;$('backup-preview').hidden=true;$('backup-restore').disabled=true;
+    automatic=false;restoreCallback=null;restoreGuard=null;pending=null;encrypted=null;importPassword=null;$('backup-import-password').value='';$('backup-unlock').hidden=true;$('backup-preview').hidden=true;$('backup-restore').disabled=true;
     if(!file)return;
     try{
       ensure(file.size>0&&file.size<=cryptoBackup.maxFile,'Escolha um JSON de até 7 MB (5 MB de dados).');
@@ -91,7 +91,7 @@
       ensure(file.size<=maxBytes,'Backup sem criptografia excede 5 MB.');preview(validate(raw));
     }catch(e){if(current===revision)report(e instanceof SyntaxError?'JSON inválido.':e.message,true);}
   });
-  window.impulsoPreviewAutomatic=(data,onRestored=null)=>{if(restoring||busy)throw Error('Aguarde a operação atual.');clear();automatic=true;restoreCallback=typeof onRestored==='function'?onRestored:null;preview(validate(data));$('backup-preview').scrollIntoView({block:'nearest'});};
+  window.impulsoPreviewAutomatic=(data,onRestored=null,guard=null)=>{if(restoring||busy)throw Error('Aguarde a operação atual.');clear();automatic=true;restoreCallback=typeof onRestored==='function'?onRestored:null;restoreGuard=typeof guard==='function'?guard:null;preview(validate(data));$('backup-preview').scrollIntoView({block:'nearest'});};
   function preview(data){pending=data;
       $('backup-summary').textContent=new Date(data.exportedAt).toLocaleString('pt-BR')+' • '+data.missions.tasks.length+' missões, '+data.missions.sessions.length+' sessões, '+data.goals.goals.length+' metas e '+(data.routine?.length??0)+' hábitos, '+(data.agenda?.length??0)+' blocos ou séries, '+(data.study?.courses.length??0)+' trilhas de estudo, '+(data.journey?.projects.length??0)+' projetos, '+(data.journey?.wins.length??0)+' vitórias, '+(data.discipline?.plans.length??0)+' planos de disciplina, '+(data.gym?.plans.length??0)+' fichas e '+(data.gym?.logs.length??0)+' registros de treino, '+(data.lifeMap?.goals.length??0)+' objetivos no mapa, '+(data.challenges?.items.length??0)+' desafios. '+(data.nofap===undefined?'Contador pessoal preservado.':'Inclui contador pessoal.')+' '+(data.finance===undefined?'Finanças preservadas.':'Inclui finanças.')+' '+(data.journal===undefined?'Diário preservado.':'Inclui diário.')+' '+(data.recovery===undefined?'Recuperação preservada.':'Inclui recuperação.');
       $('backup-preview').hidden=false;$('backup-restore').disabled=false;report('Arquivo validado. Módulos ausentes no arquivo serão preservados. Confira antes de restaurar.');
@@ -103,10 +103,12 @@
     if(restoring||busy||!pending||!confirm('Substituir seus dados atuais por este backup? Uma cópia dos dados atuais será preparada antes.'))return;
     restoring=true;let originals,modified=false,changed=[];
     try {
+      if(restoreGuard)restoreGuard();
       const data=validate(pending), current=snapshot(data.nofap!==undefined,data.finance!==undefined||data.moneyPlan!==undefined||data.financeCoach!==undefined||data.financialFuture!==undefined||data.spending!==undefined,data.journal!==undefined||data.ritual!==undefined||data.spiritual!==undefined,data.recovery!==undefined);
       const restoreRevision=revision,p=automatic?null:importPassword??selectedPassword();originals=keys.map(k=>localStorage.getItem(k));
       if(automatic&&!window.impulsoStorage.hasBlocked()){await window.impulsoAutomaticBackup.protect(window.impulsoBackupSnapshot());}else{if(window.impulsoStorage.hasBlocked()){if(!confirm('Há dados ilegíveis. Preparar também uma cópia bruta de todos os dados privados '+(p===null?'sem criptografia':'com senha')+' antes de restaurar?'))return;await rescue(p);}await download(current,'impulso-antes-de-restaurar',p);}
       ensure(revision===restoreRevision,'A restauração foi cancelada ou o arquivo mudou.');
+      if(restoreGuard)restoreGuard();
       ensure(keys.every((k,i)=>localStorage.getItem(k)===originals[i]),'Os dados mudaram durante a exportação. Confirme a restauração novamente.');
       const values=[data.missions,data.goals,data.routine,data.agenda,data.study,data.journey,data.discipline,data.gym,data.lifeMap,data.challenges,data.care,data.nofap,data.finance,data.journal,data.moneyPlan,data.reminders,data.preferences,data.career,data.knowledge,data.financeCoach,data.financialFuture,data.spending,data.recovery,data.ritual,data.spiritual].map((x,i)=>x===undefined?originals[i]:JSON.stringify(x));
       modified=true;

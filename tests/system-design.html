@@ -4,6 +4,12 @@ const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)
 const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
 try{
 await wait(100);
+check(!$('start-guide').open&&$('guide-progress').value===0,'First steps not compact or initial state invalid');
+go('configuracoes');$('guide-open').click();await wait(50);
+check($('start-guide').open&&!$('mentor').hidden&&$('guide-count').textContent==='0 de 4 etapas','Guide not reachable');
+check(window.impulsoStatusXP()===0,'Guide granted XP');
+check(document.documentElement.scrollWidth<=innerWidth+2,'Guide overflow');
+$('start-guide').open=false;go('inicio');await wait(50);
 check(document.documentElement.dataset.landing==='true'&&!$('mentor').hidden,'Entrada inválida');
 check($('mentor-action').getBoundingClientRect().bottom<=innerHeight-60||innerWidth>835,'Ação principal abaixo da área útil: '+$('mentor-action').getBoundingClientRect().bottom);
 check(!$('mentor-action').closest('details'),'Ação escondida');
@@ -11,6 +17,7 @@ check($('mentor-mode').closest('details')&&!$('mentor-mode').closest('details').
 check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
 go('rotina');$('routine-name').value='Leitura';$('routine-form').requestSubmit();$('routine-list').querySelector('input').click();await wait(100);
 go('inicio');await wait(100);
+check($('guide-progress').value===1,'Habit step not reflected');
 check($('system-xp').textContent===window.impulsoStatusXP()+' XP total'&&$('system-xp-bar').value===window.impulsoStatusXP()%100,'XP inicial desatualizado');
 go('compromisso');check(!$('compromisso').hidden&&$('mentor').hidden&&$('home-overview').hidden,'Compromisso não isolado');
 go('reflexao');check(!$('reflexao').hidden&&$('compromisso').hidden,'Reflexão não isolada');
@@ -30,6 +37,7 @@ for(let i=0;i<4;i++){
  $('task-list').querySelector('[data-action="complete"]').click();await wait(40);
  check($('notice-text').textContent.includes('+25 XP'),'Missing saved mission reward');
 }
+check($('guide-progress').value===3,'Mission steps not reflected');
 check($('notice').dataset.reward==='level'&&$('notice-text').textContent.includes('Nível 2'),'Level feedback missing');
 $('notice-dismiss').click();check($('notice').hidden,'Feedback cannot be closed');
 go('rotina');$('routine-name').value='Segundo hábito';$('routine-form').requestSubmit();

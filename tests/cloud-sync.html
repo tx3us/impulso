@@ -38,7 +38,20 @@ window.addEventListener('DOMContentLoaded',async()=>{
  const retrieve=async()=>{$('cloud-copy-list').querySelector('button').click();const req=mock.download;check(req.file==='file_1','Cópia incorreta');window.fetch=async path=>{check(path==='/cloud/'+req.id,'Endpoint incorreto');return new Response(JSON.stringify(remote),{status:200});};await window.impulsoCloudDownloadResult(req.id,true,'/cloud/'+req.id);check(!$('backup-restore').disabled,'Prévia ausente');};
  await retrieve();check(window.impulsoMissionSnapshot().tasks[0].title==='Local','Prévia sobrescreveu dados');
  $('backup-cancel').click();check(!sessionStorage.getItem('cloud-adopted'),'Cancelamento adotou versão');
- await retrieve();check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+ await retrieve();
+const original=localStorage.getItem('impulso-v1');
+const connection=mock.connection;mock.connection={...connection,email:'other@example.invalid'};window.impulsoCloudStatus(mock.connection);
+window.confirm=()=>true;$('backup-restore').click();await wait(100);
+check(localStorage.getItem('impulso-v1')===original&&$('backup-status').textContent.includes('mudou'),'Old account preview restored');
+mock.connection=connection;window.impulsoCloudStatus(connection);
+$('backup-restore').click();await wait(100);
+check(localStorage.getItem('impulso-v1')===original&&$('backup-status').textContent.includes('mudou'),'Reconnected account revived stale preview');
+await retrieve();
+mock.connection={...connection,signature:'new-signature'};window.impulsoCloudStatus(mock.connection);
+$('backup-restore').click();await wait(100);
+check(localStorage.getItem('impulso-v1')===original&&$('backup-status').textContent.includes('mudou'),'Stale list restored');
+mock.connection=connection;window.impulsoCloudStatus(connection);
+await retrieve();check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
  window.confirm=()=>true;sessionStorage.setItem('cloud-test','restored');$('backup-restore').click();await wait(1300);result('FAIL: restauração não recarregou '+$('backup-status').textContent);
  }catch(e){result('FAIL: '+e.message);}
 });
