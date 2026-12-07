@@ -8,6 +8,17 @@ for(const item of document.querySelectorAll('.nav-link,.mobile-dock a,.mobile-do
  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(k,v);
  p.setAttribute('d',path);svg.append(p);old.replaceWith(svg);
 }
+const sandbox=typeof window.ImpulsoAndroid?.isSandbox==='function'&&window.ImpulsoAndroid.isSandbox();
+if(sandbox){
+ document.documentElement.dataset.edition='sandbox';
+ document.title='Impulso Teste';
+ const brand=document.querySelector('.brand');
+ brand.setAttribute('aria-label','Impulso Teste, início');
+ brand.querySelector('.brand-label').textContent='Impulso Teste';
+ const badge=document.createElement('span');
+ badge.className='sandbox-marker';badge.textContent='TESTE · DADOS ISOLADOS';
+ brand.after(badge);
+}
 const dashboard=document.querySelector('.dashboard'),extras=document.querySelector('.system-extra'),favorites=$('favorite-panel');
 dashboard.after(favorites,extras);
 const mentor=$('mentor'),context=mentor.querySelector('.mentor-context'),mode=mentor.querySelector('.mentor-mode'),main=mentor.querySelector('.mentor-main');

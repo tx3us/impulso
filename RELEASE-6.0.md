@@ -1,3 +1,13 @@
+# Impulso 6.0 RC3 - identificação de teste e recuperação (07/12/2026)
+
+- Ambas as edições atualizadas para versionCode 10, APKs debug e sandbox compilados e assinatura v2 verificada. Instalação in-place e abertura no Moto G10 confirmadas.
+- Cabeçalho da edição isolada exibe Impulso Teste e marcador TESTE / DADOS ISOLADOS em ambos os temas. Não altera identidade, cores de rank ou cabeçalho da edição principal. Seis testes direcionados aprovados em 320, 390 e 1280 px.
+- RC2: regressão completa 51/51 navegador, 3/3 Java e 1/1 Node aprovada; duas edições instaladas e isolamento conferido fisicamente.
+- RC2 sandbox: missão fictícia criada, exportação AES-256-GCM para Downloads e confirmação de leitura integral; senha incorreta rejeitada; senha correta aceita, prévia de uma missão validada; confirmação da restauração e exportação criptografada de segurança antes de recarregar. A missão fictícia permanece visível após restauração e atualização RC3. O teste restaurou o mesmo conjunto de registros, não demonstrou substituição de um conjunto diferente; esse caso continua pendente.
+- RC3: conferência física do marcador sandbox, 0 XP e missão de teste; edição principal mantém 50 XP e duas etapas iniciais concluídas, sem alteração dos registros. Nenhum envio ao Google.
+- Pendências: restauração de conjunto diferente e persistência após reinício, regressão completa RC3, testes Android mais recentes, OAuth real com consentimento, revisão de privacidade/distribuição e assinatura de produção.
+
+
 # Impulso 6.0 RC2 - privacidade e ambiente isolado (07/12/2026)
 
 - Android versionCode 9; debug 6.0-rc2 e sandbox 6.0-rc2-sandbox compilados, ambos com assinatura APK v2 validada.

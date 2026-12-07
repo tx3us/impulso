@@ -110,3 +110,9 @@
 .guide-mark{font-size:.72rem;color:var(--muted);padding:.15rem .35rem}
 .guide-steps li[data-done="true"] .guide-mark{color:var(--accent);font-weight:700}
 .start-guide .form-actions{flex-wrap:wrap}
+
+/* Distinct sandbox identity, independent of rank and theme. */
+.sandbox-marker{display:inline-flex;align-items:center;padding:.3rem .5rem;border:1px solid currentColor;border-radius:.35rem;font-size:.65rem;font-weight:800;letter-spacing:.04em;color:#ffd18a;white-space:nowrap;}
+html[data-edition="sandbox"][data-theme="light"] .sandbox-marker{color:#855000}
+html[data-edition="sandbox"] .brand-label{font-size:clamp(1rem,4vw,1.3rem)}
+@media(max-width:480px){.sandbox-marker{font-size:.57rem;white-space:normal;max-width:7rem;text-align:center;line-height:1.3}}
