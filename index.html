@@ -382,7 +382,7 @@
               </div>
             </header>
             <form id="task-form" class="task-form" aria-labelledby="task-form-heading">
-              <h3 id="task-form-heading">Nova missão</h3>
+              <h3 id="task-form-heading">Nova missão</h3><p class="card-kicker mission-guide">Comece pequeno. Cada missão concluída vale 25 XP; a cada 100 XP, um novo nível.</p>
               <div class="fields-row">
                 <label class="form-field" for="task-title">
                   <span>Missão</span>
@@ -637,6 +637,7 @@
     </main>
   </div>
   <div id="notice" class="notice" hidden>
+    <span id="notice-reward" aria-hidden="true" hidden></span>
     <span id="notice-text" role="status"></span>
     <button type="button" id="notice-undo" class="button button-focus" hidden>Desfazer</button>
     <button type="button" id="notice-dismiss" class="button button-ghost" aria-label="Fechar aviso">×</button>

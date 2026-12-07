@@ -24,6 +24,26 @@ for(const theme of ['light','dark']){
  for(const button of $('player-periods').querySelectorAll('button'))check(button.getBoundingClientRect().height>=44,'Radar touch target too small');
  check(document.documentElement.scrollWidth<=innerWidth+2,'HUD overflow '+theme);
 }
+go('missoes');
+for(let i=0;i<4;i++){
+ $('task-title').value='Feedback '+i;$('task-form').requestSubmit();
+ $('task-list').querySelector('[data-action="complete"]').click();await wait(40);
+ check($('notice-text').textContent.includes('+25 XP'),'Missing saved mission reward');
+}
+check($('notice').dataset.reward==='level'&&$('notice-text').textContent.includes('Nível 2'),'Level feedback missing');
+$('notice-dismiss').click();check($('notice').hidden,'Feedback cannot be closed');
+go('rotina');$('routine-name').value='Segundo hábito';$('routine-form').requestSubmit();
+const openHabit=[...$('routine-list').querySelectorAll('input')].find(x=>!x.checked);openHabit.click();await wait(50);
+check(!$('notice').dataset.reward&&!$('notice-text').textContent.includes('+8 XP'),'Habit XP duplicated');
+go('missoes');$('task-title').value='Falha de teste';$('task-form').requestSubmit();
+const originalSet=Storage.prototype.setItem;
+try{
+ Storage.prototype.setItem=function(k,v){if(k==='impulso-v1')throw new DOMException('simulated','QuotaExceededError');return originalSet.call(this,k,v)};
+ $('task-list').querySelector('[data-action="complete"]').click();await wait(50);
+ check(!$('notice').dataset.reward&&!$('notice-text').textContent.includes('+25 XP')&&window.impulsoStorage.hasPending('impulso-v1'),'Reward shown for failed save');
+}finally{Storage.prototype.setItem=originalSet}
+$('storage-retry').click();await wait(50);
+check(!$('notice').dataset.reward,'Retry replayed reward');
 result('PASS: hierarquia mobile, ação principal, XP vivo, abas, temas e atalhos.');
 }catch(e){result('FAIL: '+e.message);}
 });

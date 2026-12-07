@@ -1,3 +1,9 @@
+# Android 5.6 - feedback de evolucao (06/12/2026)
+
+- Avisos de XP, nivel e rank para missoes, foco e habitos apos confirmacao de escrita, sem mudar as regras de pontuacao. Respeita movimento reduzido e evita repetir XP de habitos no mesmo dia. Orientacao curta no formulario de missao.
+- 48 cenarios web e 2 suites Java aprovados, incluindo promocao de rank, ganho de nivel e falha de gravacao. Build debug e assinatura v2 verificados. Atualizacao 5.6 no Moto G10 confirmada; duas missoes e 50 XP existentes preservados apos encerramento e reabertura. Novos avisos validados em navegador, sem criar ou editar registros pessoais no aparelho.
+- Pendentes: verificacao fisica de cada aviso, OAuth/Drive real, exportacao/importacao nativa e lembretes com app fechado.
+
 # Android 5.5 - HUD visual (06/12/2026)
 
 - Rank e radar separados, controles de periodo antes do grafico, navegacao e formularios refinados. Dois temas e seis ranks automaticos mantidos. Sem alteracao da logica de dados.

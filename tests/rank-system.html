@@ -16,6 +16,7 @@ go('missoes');for(let i=0;i<8;i++){
  const btn=[...document.querySelectorAll('[data-action="complete"]')].find(b=>b.closest('.task-item')&&!b.closest('.task-item').classList.contains('is-done'));check(btn,'Missão não criada');btn.click();await wait(25);
 }
 await wait(120);
+check(document.getElementById('notice').dataset.reward==='rank'&&document.getElementById('notice-text').textContent.includes('Rank D')&&document.getElementById('notice-text').textContent.includes('+25 XP'),'Rank feedback missing');
 check(window.impulsoStatusXP()===200&&root.dataset.rank==='D','XP ou cor não atualizada: '+window.impulsoStatusXP()+' '+root.dataset.rank);
 check(root.dataset.theme==='light'&&getComputedStyle(root).getPropertyValue('--accent').trim()!==first,'Mudança de rank não alterou destaque');
 go('rank-roadmap');await wait(80);

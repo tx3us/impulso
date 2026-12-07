@@ -73,7 +73,7 @@ let currentDay = localDateKey();
 let filter = 'open';
 let editingId = null;
 let undoNotice = null;
-let noticeTimeout;
+let noticeTimeout, noticeRevision = 0;
 
 function localDateKey(time = Date.now()) {
   const date = new Date(time);
@@ -123,13 +123,15 @@ function loadState() {
 }
 
 function persist() {
-  if (!storageAvailable) return;
+  if (!storageAvailable) { showNotice('Armazenamento indisponível. Registro ainda não salvo.'); return false; }
   try {
     window.impulsoStorage.write(storageKey, JSON.stringify(state),true);
     document.dispatchEvent(new Event("impulso:data-changed"));
+    return true;
   } catch {
     document.dispatchEvent(new Event("impulso:data-changed"));
     showNotice('O navegador não conseguiu salvar as alterações. Elas continuam disponíveis nesta aba.');
+    return false;
   }
 }
 
@@ -150,6 +152,9 @@ function makeAction(label, onClick, action) {
 
 function showNotice(message, undo = null) {
   window.clearTimeout(noticeTimeout);
+  noticeRevision++;
+  delete ui.notice.dataset.reward;
+  element('notice-reward').hidden = true;
   undoNotice = undo;
   ui.noticeText.textContent = message;
   ui.noticeUndo.hidden = !undo;
@@ -159,10 +164,41 @@ function showNotice(message, undo = null) {
 
 function hideNotice() {
   window.clearTimeout(noticeTimeout);
+  noticeRevision++;
   undoNotice = null;
   ui.notice.hidden = true;
 }
 
+function rewardNotice(kind, before, expected) {
+  if (document.hidden || !window.impulsoStatusXP || !Number.isFinite(before) || expected <= 0) return;
+  const revision = noticeRevision;
+  queueMicrotask(() => {
+    if (document.hidden || window.impulsoStorage.hasFault() || revision !== noticeRevision || (!ui.noticeUndo.hidden && !ui.notice.hidden)) return;
+    const total = window.impulsoStatusXP();
+    const gain = Math.min(expected, Math.max(0,total-before));
+    if (!gain) return;
+    const previous = window.impulsoRanks.fromXP(before), current = window.impulsoRanks.fromXP(total);
+    const rankUp = current.tier.name !== previous.tier.name && current.level > previous.level;
+    const levelUp = current.level > previous.level;
+    const headline = rankUp ? 'Rank '+current.tier.name+' alcançado' : levelUp ? 'Nível '+current.level+' alcançado' : kind;
+    const detail = '+'+gain+' XP · '+total+' XP total';
+    if (element('focus-immersive-dialog').open) {
+      setTimerStatus(headline+' · '+detail);
+      return;
+    }
+    showNotice(headline+' · '+detail);
+    ui.notice.dataset.reward = rankUp ? 'rank' : levelUp ? 'level' : 'xp';
+    const mark=element('notice-reward');
+    mark.textContent=rankUp?current.tier.name:levelUp?'↑':'+';
+    mark.hidden=false;
+  });
+}
+window.impulsoRewardNotice=rewardNotice;
+window.impulsoHabitNotice=(completed,saved,before)=>{
+  if(!ui.notice.hidden&&!ui.noticeUndo.hidden)return;
+  showNotice(!saved?'Não foi possível salvar o hábito.':completed?'Hábito concluído hoje.':'Hábito desmarcado.');
+  if(saved&&completed)rewardNotice('Hábito concluído',before,8);
+};
 function prioritiesFor(day) {
   return state.tasks.filter((task) => task.priorityDate === day);
 }
@@ -483,11 +519,12 @@ function toggleCompleted(id) {
   tick();
   const task = state.tasks.find((candidate) => candidate.id === id);
   if (!task) return;
+  const before = window.impulsoStatusXP?.();
   task.completedAt = task.completedAt ? null : Date.now();
   if (task.completedAt && state.timer.taskId === id && !state.timer.endAt) state.timer.taskId = null;
   renderBoard();
-  showNotice(task.completedAt ? 'Missão concluída. +' + taskXp + ' XP.' : 'Missão reaberta.');
-  persist();
+  showNotice(task.completedAt ? 'Missão concluída.' : 'Missão reaberta.');
+  if (persist() && task.completedAt) rewardNotice('Missão concluída', before, taskXp);
   returnToTaskAction(id, 'complete');
 }
 
@@ -573,7 +610,9 @@ function tick() {
   if (timer.endAt !== null && timer.endAt <= now) {
     const sessionWasFocus = timer.mode === 'focus';
     const sessionId = 'focus-' + timer.endAt;
-    if (sessionWasFocus && !state.sessions.some((session) => session.id === sessionId)) {
+    const before = window.impulsoStatusXP?.();
+    const newSession = sessionWasFocus && !state.sessions.some((session) => session.id === sessionId);
+    if (newSession) {
       state.sessions.push({ id: sessionId, finishedAt: timer.endAt, minutes: timer.focusMinutes });
     }
     const target = state.tasks.find((task) => task.id === timer.taskId && !task.completedAt);
@@ -581,9 +620,9 @@ function tick() {
     renderBoard();
     setTimerStatus(sessionWasFocus ? 'Sessão de foco concluída.' : 'Pausa concluída.');
     if (ui.noticeUndo.hidden || ui.notice.hidden) {
-      showNotice(sessionWasFocus ? 'Sessão de foco concluída. +' + focusXp + ' XP. Faça uma pausa quando quiser.' : 'Pausa concluída. Seu próximo bloco de foco está pronto.');
+      showNotice(sessionWasFocus ? 'Sessão de foco concluída. Faça uma pausa quando quiser.' : 'Pausa concluída. Seu próximo bloco de foco está pronto.');
     }
-    persist();
+    if (persist() && newSession) rewardNotice('Sessão de foco concluída', before, focusXp);
   } else if (currentDay !== localDateKey(now)) {
     renderBoard();
     if (editingId) {

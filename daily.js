@@ -18,9 +18,9 @@
   } catch { readable = false;window.impulsoStorage.invalid(key); }
   const report = msg => { $('routine-status').textContent = msg; };
   function save() {
-    if (!readable) { report('Armazenamento indisponível. Faça um backup antes de fechar.'); return; }
-    try { window.impulsoStorage.write(key, JSON.stringify(items),true); document.dispatchEvent(new Event("impulso:data-changed")); }
-    catch { document.dispatchEvent(new Event('impulso:data-changed'));report('Não foi possível salvar a rotina. Exporte seu progresso.'); }
+    if (!readable) { report('Armazenamento indisponível. Faça um backup antes de fechar.'); return false; }
+    try { window.impulsoStorage.write(key, JSON.stringify(items),true); document.dispatchEvent(new Event("impulso:data-changed")); return true; }
+    catch { document.dispatchEvent(new Event('impulso:data-changed'));report('Não foi possível salvar a rotina. Exporte seu progresso.'); return false; }
   }
   const create = (tag, text, cls) => {
     const node = document.createElement(tag);
@@ -45,10 +45,12 @@
       check.type = 'checkbox';
       check.checked = item.days.includes(shownDay);
       check.addEventListener('change', () => {
-        const today = dateKey();
+        const today = dateKey(), before = window.impulsoStatusXP?.();
+        const completed = check.checked;
         item.days = check.checked ? [...new Set([...item.days, today])] : item.days.filter(d => d !== today);
         report(check.checked ? 'Hábito concluído hoje.' : 'Hábito desmarcado.');
-        save(); render();
+        const saved=save(); render();
+        window.impulsoHabitNotice?.(completed,saved,before);
         [...list.children].find(n => n.dataset.id === item.id)?.querySelector('input')?.focus();
       });
       label.append(check, create('span',item.name));
