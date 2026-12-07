@@ -1,0 +1,19 @@
+<script>
+window.releaseCalls=0;window.ImpulsoAndroid={isSandbox:()=>false,cloudAvailable:()=>false};
+for(const k of ['cloudStatus','cloudConnect','cloudBegin','cloudAppend','cloudCommit','cloudDownload','cloudAdopt','cloudKeepLocal','cloudDisconnect','cloudSyncNow'])window.ImpulsoAndroid[k]=()=>window.releaseCalls++;
+window.addEventListener('DOMContentLoaded',async()=>{
+ const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+ try{
+  window.impulsoNavigate('dados',{scroll:false});
+  check($('cloud-connect').disabled&&$('cloud-availability').textContent.includes('indisponível nesta edição'),'Release Google enabled');
+  window.impulsoCloudStatus({connected:true,email:'test@example.invalid',state:'synced',signature:'x',copies:[]});
+  for(const id of ['cloud-connect','cloud-sync','cloud-disconnect','cloud-keep'])$(id).onclick();
+  window.impulsoCloudOffer({fingerprint:'x',text:'{}'});window.dispatchEvent(new Event('focus'));await wait(80);
+  check(window.releaseCalls===0&&$('cloud-account').textContent==='Nenhuma conta','Release bridge invoked');
+  check(!$('privacy-guide').open,'Privacy guide not compact');
+  window.impulsoNavigate('missoes',{scroll:false});$('task-title').value='Teste offline';$('task-form').requestSubmit();check(window.impulsoMissionSnapshot().tasks.length===1,'Offline data failed');
+  result('PASS: production cloud disabled, no bridge calls, local data works.');
+ }catch(e){result('FAIL: '+e.message)}
+});
+</script>

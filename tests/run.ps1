@@ -15,7 +15,7 @@ if(Get-Command javac -ErrorAction SilentlyContinue){
     foreach($name in @('ReminderClockTest','CloudRulesTest','FileVerificationTest')){java -cp $classDir ('br.com.impulso.local.'+$name);if($LASTEXITCODE -ne 0){throw ('Falha '+$name)}}
   }finally{Remove-Item -LiteralPath $classDir -Recurse -Force}
 }else{Write-Warning 'Java nao encontrado; testes Java nao executados.'}
-foreach($case in @('planner','foundation','rank-system','system-navigation','system-design','cloud-sync','sandbox-privacy','automatic-backup','adaptive-reminders','encrypted-backup','spiritual','behavior-patterns','daily-ritual','native-files','storage-resilience','status-integration','navigation-backup')){
+foreach($case in @('planner','foundation','rank-system','system-navigation','system-design','cloud-sync','sandbox-privacy','release-privacy','automatic-backup','adaptive-reminders','encrypted-backup','spiritual','behavior-patterns','daily-ritual','native-files','storage-resilience','status-integration','navigation-backup')){
  foreach($width in $Widths){
   $temp=Join-Path $env:TEMP ('impulso-regression-'+$case+'-'+$width+'-'+[guid]::NewGuid().ToString('N'))
   New-Item -ItemType Directory -Path $temp|Out-Null

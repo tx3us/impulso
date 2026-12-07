@@ -8,6 +8,8 @@ check(!$('start-guide').open&&$('guide-progress').value===0,'First steps not com
 go('configuracoes');$('guide-open').click();await wait(50);
 check($('start-guide').open&&!$('mentor').hidden&&$('guide-count').textContent==='0 de 4 etapas','Guide not reachable');
 check(window.impulsoStatusXP()===0,'Guide granted XP');
+go('dados');check(!$('privacy-guide').open&&$('privacy-guide').textContent.includes('AES-256-GCM'),'Privacy guide missing');
+$('privacy-guide').open=true;check(document.documentElement.scrollWidth<=innerWidth+2,'Privacy guide overflow');$('privacy-guide').open=false;go('mentor');
 check(document.documentElement.scrollWidth<=innerWidth+2,'Guide overflow');
 $('start-guide').open=false;go('inicio');await wait(50);
 check(document.documentElement.dataset.landing==='true'&&!$('mentor').hidden,'Entrada inválida');

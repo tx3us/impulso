@@ -1,7 +1,7 @@
-# Conta Google e continuidade do Impulso 5.0
+# Conta Google e continuidade do Impulso 6.0 RC5
 
 ## Estado
-Fluxo nativo de autorização Google, API Drive, fila local e WorkManager implementados em código; interface testada com ponte simulada e regras de conflito testadas em Java. **Ainda sem compilação Android, credencial OAuth, conexão real ou envio de dados.** Não existe conta fake nem botão que afirme sincronização sem confirmação do Drive.
+Fluxo nativo de autorização Google, API Drive, fila local e WorkManager implementados em código; interface testada com ponte simulada e regras de conflito testadas em Java. **Compilação Android e testes simulados aprovados nas edições de desenvolvimento. Credencial OAuth, conexão real e envio de dados ainda não validados. A edição release bloqueia a sincronização e não tem permissão INTERNET.** Não existe conta fake nem botão que afirme sincronização sem confirmação do Drive.
 
 ## Ativação necessária
 1. Preparar JDK 17, Android SDK Platform 35, Build Tools 35.0.0 e Gradle 8.13 compatível com AGP 8.13.2. Configurar JAVA_HOME e ANDROID_HOME. O script android/build-apk.ps1 continua sendo a entrada de compilação; não instala no celular.
@@ -9,7 +9,7 @@ Fluxo nativo de autorização Google, API Drive, fila local e WorkManager implem
 3. No Google Cloud Console (https://console.cloud.google.com/), criar ou selecionar um projeto; ativar Google Drive API; configurar Google Auth Platform: Branding, Audience e Data Access. Durante testes, cadastrar a conta de teste autorizada.
 4. Criar cliente OAuth do tipo Android com pacote br.com.impulso.local e SHA-1 exato. Não inserir segredo de cliente ou senha Google no APK. A autorização Google Play Services usa o vínculo de pacote/assinatura. Configurar cliente separado se a assinatura de produção mudar.
 5. Autorizar apenas https://www.googleapis.com/auth/drive.appdata. A pasta appDataFolder permite o backup sem acesso a documentos, fotos ou outros arquivos. Não precisa de servidor próprio para esse fluxo. Verificar condições, quotas e eventuais custos do projeto antes de publicar.
-6. Compilar e testar primeiro em emulador com Google Play/serviços Google e conta de teste. Testar login, consentimento negado, primeira cópia, sem internet, processo encerrado, conta removida, reautorização, conflito em dois aparelhos, troca de conta, perda de rede durante upload, restauração e atualização. Só considerar a função pronta após confirmação remota e recuperação real.
+6. Compilar e testar primeiro em ambiente debug dedicado, com Google Play/serviços Google, registros fictícios e conta de teste autorizada. A edição sandbox não oferece conexão Google. Testar login, consentimento negado, primeira cópia, sem internet, processo encerrado, conta removida, reautorização, conflito em dois aparelhos, troca de conta, perda de rede durante upload, restauração e atualização. Só considerar a função pronta após confirmação remota e recuperação real.
 
 ## Fluxo de uso implementado
 - Dados > Conta Google > Conectar. Consentimento nativo informa que a cópia inclui todos os registros pessoais, inclusive finanças, diário, recuperação e compromisso. Seletor de conta do Android + AuthorizationClient. Não coleta senha Google. Usa Drive about.get para confirmar a identidade vinculada.

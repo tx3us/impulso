@@ -180,7 +180,7 @@ public final class MainActivity extends Activity {
         if(validPage())web.evaluateJavascript("window.impulsoCloudMessage?.("+JSONObject.quote(message)+")",null);
     }
     private void cloudConnect(){
-        if(cloudConnecting||!validPage()||CloudSync.sandbox(this))return;
+        if(cloudConnecting||!validPage()||!CloudSync.available(this))return;
         if(CloudSync.connected(this)){cloudAuthorize(CloudSync.prefs(this).getString("email",""));return;}
         new AlertDialog.Builder(this).setTitle("Backup automático no Google")
             .setMessage("O Impulso poderá copiar seus registros, inclusive finanças, diário e compromisso pessoal, para a pasta privada do app no Google Drive. Esses arquivos usam a proteção da sua conta Google, mas não a criptografia adicional por senha. Você poderá desconectar quando quiser.")
@@ -190,7 +190,7 @@ public final class MainActivity extends Activity {
             }).show();
     }
     private void cloudAuthorize(String email){
-        if(CloudSync.sandbox(this)||email==null||email.isEmpty()){cloudConnecting=false;return;}
+        if(!CloudSync.available(this)||email==null||email.isEmpty()){cloudConnecting=false;return;}
         cloudConnecting=true;cloudAccount=email;
         Identity.getAuthorizationClient(this).authorize(CloudSync.request(email)).addOnSuccessListener(r->{
             if(closed)return;
@@ -223,6 +223,7 @@ public final class MainActivity extends Activity {
     }
     private final class Bridge {
         @JavascriptInterface public boolean isSandbox(){return CloudSync.sandbox(MainActivity.this);}
+        @JavascriptInterface public boolean cloudAvailable(){return CloudSync.available(MainActivity.this);}
         @JavascriptInterface public void cloudStatus(){runOnUiThread(()->MainActivity.this.cloudStatus());}
         @JavascriptInterface public void cloudConnect(){runOnUiThread(()->MainActivity.this.cloudConnect());}
         @JavascriptInterface public void cloudSyncNow(){runOnUiThread(()->{if(validPage()){CloudSync.schedule(MainActivity.this,true);MainActivity.this.cloudStatus();}});}
@@ -307,12 +308,12 @@ public final class MainActivity extends Activity {
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
         if(request==CLOUD_ACCOUNT){
-            if(result==RESULT_OK&&data!=null)cloudAuthorize(data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME));else cloudConnecting=false;
+            if(result==RESULT_OK&&data!=null)cloudAuthorize(data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME));else {cloudConnecting=false;cloudMessage("Conexão cancelada. Nenhum novo acesso foi autorizado.");}
             return;
         }
         if(request==CLOUD_AUTH){
             if(result==RESULT_OK&&data!=null){try{cloudAuthorized(Identity.getAuthorizationClient(this).getAuthorizationResultFromIntent(data));}catch(Exception e){cloudConnecting=false;cloudMessage("Autorização não concluída.");}}
-            else cloudConnecting=false;
+            else {cloudConnecting=false;cloudMessage("Autorização cancelada. Nenhum novo acesso foi autorizado.");}
             return;
         }
         if(request!=IMPORT&&request!=EXPORT)return;

@@ -18,7 +18,8 @@ final class CloudSync {
     static final long MIN_UPLOAD_MS=15*60*1000L;
     static SharedPreferences prefs(Context c){return c.getSharedPreferences(PREFS,Context.MODE_PRIVATE);}
     static boolean sandbox(Context c){return c.getPackageName().endsWith(".sandbox");}
-    static boolean connected(Context c){return !sandbox(c)&&!prefs(c).getString("session","").isEmpty();}
+    static boolean available(Context c){return BuildConfig.DEBUG&&!sandbox(c);}
+    static boolean connected(Context c){return available(c)&&!prefs(c).getString("session","").isEmpty();}
     static String session(Context c){return prefs(c).getString("session","");}
     static AtomicFile queueFile(Context c){return new AtomicFile(new File(c.getFilesDir(),"impulso-cloud-queue.json"));}
     static AuthorizationRequest request(String email){return AuthorizationRequest.builder().setAccount(new Account(email,"com.google")).setRequestedScopes(Collections.singletonList(new Scope(CloudDrive.SCOPE))).setOptOutIncludingGrantedScopes(true).build();}
@@ -28,6 +29,7 @@ final class CloudSync {
     }
     static final class NeedsAuthorization extends IOException{}
     static CloudDrive authorized(Context c,String email,String accountId)throws Exception{
+        if(!available(c))throw new NeedsAuthorization();
         AuthorizationResult result=Tasks.await(Identity.getAuthorizationClient(c).authorize(request(email)),30,TimeUnit.SECONDS);
         CloudDrive drive=new CloudDrive(access(result));JSONObject account=drive.account();
         if(!accountId.equals(account.getString("permissionId"))||!email.equalsIgnoreCase(account.getString("emailAddress")))throw new NeedsAuthorization();
@@ -38,7 +40,7 @@ final class CloudSync {
         return new JSONObject().put("connected",connected).put("email",connected?p.getString("email",""):"")
             .put("state",connected?p.getString("status","ready"):"disconnected")
             .put("message",connected?p.getString("message","Conectado."):"Conecte sua conta para fazer backup automático no Google Drive.")
-            .put("last",p.getLong("last",0)).put("pending",connected&&queueFile(c).getBaseFile().exists())
+            .put("last",connected?p.getLong("last",0):0).put("pending",connected&&queueFile(c).getBaseFile().exists())
             .put("signature",connected?p.getString("seen",""):"")
             .put("copies",new JSONArray(connected?p.getString("copies","[]"):"[]"))
             .put("count",connected?p.getInt("count",0):0);
@@ -46,13 +48,13 @@ final class CloudSync {
     static synchronized void setStatus(Context c,String session,String state,String message){
         if(session.equals(session(c)))prefs(c).edit().putString("status",state).putString("message",message).commit();
     }
-    static synchronized boolean current(Context c,String session){return !session.isEmpty()&&session.equals(session(c));}
+    static synchronized boolean current(Context c,String session){return available(c)&&!session.isEmpty()&&session.equals(session(c));}
     static synchronized void rememberListing(Context c,String session,CloudDrive.Listing list)throws Exception{
         if(!current(c,session))throw new IOException("Conta desconectada.");
         prefs(c).edit().putString("seen",list.signature).putString("copies",list.preview().toString()).putInt("count",list.entries.size()).commit();
     }
     static void connect(Context c,String email,String token,String expectedSession)throws Exception{
-        if(sandbox(c))throw new IOException("Sincronização indisponível na edição de teste.");
+        if(!available(c))throw new IOException("Sincronização indisponível nesta edição.");
         CloudDrive drive=new CloudDrive(token);JSONObject account=drive.account();
         if(!email.equalsIgnoreCase(account.getString("emailAddress")))throw new IOException("A conta selecionada não corresponde ao Drive autorizado.");
         CloudDrive.Listing list=drive.list();

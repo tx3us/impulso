@@ -1,3 +1,14 @@
+# Impulso 6.0 RC5 - preparação de produção (07/12/2026)
+
+- VersionCode 12. Edições debug e sandbox compiladas, assinaturas v2 verificadas e instaladas no Moto G10. Edição principal conferida com 50 XP e duas etapas iniciais concluídas.
+- Edição release separada: sem INTERNET e não depurável (manifesto final do APK verificado com aapt). Nuvem bloqueada por BuildConfig.DEBUG, pacote sandbox, ponte, worker e interface. Debug mantém OAuth experimental. Release ainda não foi instalado nem assinado para distribuição.
+- APK release unsigned gerado (2.887.766 bytes) e AAB release gerado (2.783.608 bytes); análise lintRelease 0 erros, 10 avisos. Artefatos permanecem no diretório de build local, não publicados.
+- Guia de privacidade recolhível em Meus dados, mensagens de cancelamento OAuth, documentação android/DISTRIBUICAO.md e android/GOOGLE_SYNC.md atualizada.
+- Regressão completa RC5: 54/54 cenários navegador em três larguras, 3/3 Java e 1/1 relógio. Inclui navegação da RC4 e novos cenários release-privacy.
+- Persistência física: após instalação RC5, parada forçada e nova abertura da edição sandbox, missão fictícia recuperada permaneceu aberta com 0 XP. Principal mantém 50 XP. Não testado reinício completo do aparelho nesta fase.
+- Pendências: conta/projeto Google Cloud e autorização específica para dados fictícios, assinatura de produção sob custódia do proprietário, estratégia de migração segura da instalação debug, testes em outros Androids e reinício do aparelho, revisão dos avisos Lint e política pública de privacidade/contato. Nenhum dado enviado ao Drive. Não há release final publicado.
+
+
 # Impulso 6.0 RC4 - navegação e recuperação de estado (07/12/2026)
 
 - RC3: regressão completa 51/51 navegador, 3/3 Java e 1/1 Node aprovada.

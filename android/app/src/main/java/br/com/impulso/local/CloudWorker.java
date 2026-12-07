@@ -12,7 +12,7 @@ public final class CloudWorker extends Worker {
     public CloudWorker(@NonNull Context c,@NonNull WorkerParameters p){super(c,p);}
     @NonNull @Override public Result doWork(){if(!RUN.tryLock())return Result.retry();try{return runSync();}finally{RUN.unlock();}}
     private Result runSync(){
-        Context c=getApplicationContext();String session=CloudSync.session(c);if(session.isEmpty())return Result.success();
+        Context c=getApplicationContext();if(!CloudSync.connected(c))return Result.success();String session=CloudSync.session(c);if(session.isEmpty())return Result.success();
         try{
             android.content.SharedPreferences p=CloudSync.prefs(c);
             if(isStopped()||!CloudSync.current(c,session))return Result.success();
