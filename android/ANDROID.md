@@ -1,3 +1,9 @@
+# Android 5.5 - HUD visual (06/12/2026)
+
+- Rank e radar separados, controles de periodo antes do grafico, navegacao e formularios refinados. Dois temas e seis ranks automaticos mantidos. Sem alteracao da logica de dados.
+- 48 cenarios web aprovados em tres larguras; 2 suites Java aprovadas. Build debug e assinatura v2 verificados. Atualizacao in-place 5.5 e abertura no Moto G10 confirmadas; inspecao visual de Hoje, Status, Foco e Mais. Sem limpeza dos dados.
+- OAuth/Drive real, persistencia de registros reais, arquivos nativos e lembretes em segundo plano ainda pendentes.
+
 # Android 5.4.1 - registro de validacao (06/12/2026)
 
 - Debug APK 5.4 e 5.4.1 compilados com JDK 17, Gradle 8.13, Platform 35 e Build Tools 35.0.0. Assinatura APK v2 verificada.

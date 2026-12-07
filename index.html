@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="interface.css">
   <link rel="stylesheet" href="system-ui.css">
 <link rel="stylesheet" href="rank-ui.css">
+<link rel="stylesheet" href="hud-ui.css">
   <script src="storage.js" defer></script>
 <script src="clock.js" defer></script>
   <script src="ranks.js" defer></script>
@@ -139,14 +140,14 @@
 <section id="jogador" class="card player-card" aria-labelledby="player-heading">
           <header class="agenda-header"><div><span class="agenda-kicker">PERFIL DE EVOLUÇÃO</span><h2 id="player-heading">Seu jogador</h2><p class="card-kicker">Atributos de atividade, conquistados na vida real.</p></div><a href="#progresso" class="button button-ghost">Ver progresso</a></header>
           <div class="player-layout">
-            <div class="player-profile">
+            <div class="player-profile"><div class="hud-rank-panel">
               <div class="player-profile-top"><div class="player-rank"><span>RANK</span><strong id="player-rank">E</strong></div><div><span id="player-level" class="agenda-kicker">Nível 1</span><h3 id="player-title">Aprendiz</h3><p class="card-kicker" id="player-active">0 / 7 dias ativos</p></div></div>
               <div class="player-xp-line"><span>Experiência</span><strong id="player-xp">0 / 100 XP</strong></div><progress id="player-xp-bar" class="daily-progress" value="0" max="100" aria-label="XP do nível"></progress><details class="player-method rank-roadmap" id="rank-roadmap"><summary>Classificação · 6 ranks</summary><p class="card-kicker">E até S. Cada nível exige 100 XP. A cor muda automaticamente conforme o total registrado, inclusive quando você corrige um registro. Não há limite de nível no rank S.</p><p id="rank-roadmap-next"></p><progress id="rank-roadmap-progress" class="daily-progress" max="100" value="0"></progress><ol id="rank-ladder"></ol></details>
-              <div class="player-radar-wrap"><svg id="player-radar" viewBox="-32 -8 424 296" role="img" aria-label="Gráfico radar de oito atributos"></svg></div>
+              </div><div class="hud-radar-panel"><div class="hud-radar-heading"><h3>Radar de atributos</h3></div><div id="player-periods" class="journey-energy" role="group" aria-label="Período dos atributos"><button class="button" type="button" data-period="1" aria-pressed="false">Hoje</button><button class="button" type="button" data-period="7" aria-pressed="true">7 dias</button><button class="button" type="button" data-period="30" aria-pressed="false">30 dias</button></div><p id="player-period-label" class="card-kicker"></p><div class="player-radar-wrap"><svg id="player-radar" viewBox="-32 -8 424 296" role="img" aria-label="Gráfico radar de oito atributos"></svg></div>
               <div class="player-legend"><span><i></i> Período atual</span><span><i></i> Período anterior</span></div>
-              <div id="player-periods" class="journey-energy" role="group" aria-label="Período dos atributos"><button class="button" type="button" data-period="1" aria-pressed="false">Hoje</button><button class="button" type="button" data-period="7" aria-pressed="true">7 dias</button><button class="button" type="button" data-period="30" aria-pressed="false">30 dias</button></div>
-              <p id="player-period-label" class="card-kicker"></p>
-            </div>
+
+
+            </div></div>
             <div class="player-details"><h3>Meus atributos</h3><p class="card-kicker">Pontuação / 100 e variação em relação ao período anterior.</p><ul id="player-attributes" class="player-attributes"></ul><p id="player-empty" class="card-kicker">Seu radar começa a ganhar forma conforme você registra atividades.</p></div>
           </div>
           <details class="player-method attribute-settings"><summary>De onde vem meu XP? <strong id="status-total">0 XP</strong></summary><ul id="status-breakdown" class="study-courses"></ul><p class="card-kicker">O XP deriva de atividades registradas, não da abertura de telas, valor gasto ou quantidade ingerida. Descanso e recomeços não descontam pontos. Corrigir ou excluir registros pode alterar o total.</p></details>
@@ -585,7 +586,7 @@
             </section>
           </div>
         </section>
-        
+
 </div>
     <section id="financas" class="card finance-card" aria-labelledby="finance-heading"><header class="agenda-header"><div><span class="agenda-kicker">CLAREZA FINANCEIRA</span><h2 id="finance-heading">Central financeira</h2><p class="card-kicker">Acompanhe seu fluxo de dinheiro e planeje seus gastos.</p></div><label class="form-field finance-month-field" for="finance-month"><span>Mês de referência</span><input type="month" id="finance-month" required></label></header>
 <div id="assistente-financeiro" class="money-coach"><span class="agenda-kicker">ASSISTENTE FINANCEIRO</span><h3>Decida antes de gastar</h3><p id="coach-guidance" class="card-kicker"></p><div class="study-stats"><div class="agenda-stat"><span>Caixa disponível informado</span><strong id="coach-cash-label">—</strong></div><div class="agenda-stat"><span>Contas e recorrentes em 30 dias</span><strong id="coach-bills">—</strong></div><div class="agenda-stat"><span>Reserva planejada</span><strong id="coach-reserve">—</strong></div></div><div class="finance-panel"><span class="agenda-kicker">MARGEM APÓS COMPROMISSOS</span><strong id="coach-available" class="care-water-number">—</strong><p id="coach-cash-date" class="card-kicker"></p><form id="coach-cash-form" class="agenda-form"><label class="form-field"><span>Saldo disponível real (R$)</span><input id="coach-cash" type="number" min="0" max="1000000000" step=".01" inputmode="decimal" required></label><div class="form-actions"><button class="button button-primary" type="submit">Atualizar saldo</button><button id="coach-cash-clear" class="button button-ghost" type="button">Limpar referência</button></div></form></div>

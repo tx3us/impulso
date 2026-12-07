@@ -1,0 +1,88 @@
+/* Impulso 5.5 - rank-driven HUD. Offline, two themes, no remote assets. */
+:root[data-theme]{--radius:14px;--hud:color-mix(in srgb,var(--accent) 9%,var(--card));--hud-edge:color-mix(in srgb,var(--accent) 24%,var(--line));--hud-glow:color-mix(in srgb,var(--accent) 10%,transparent)}
+:root[data-theme="dark"]{--page:#080c15;--dark:#0c1220;--card:#111a2a;--surface:#0d1523;--raised:#1a273b}
+:root[data-theme="light"]{--page:#eef2f7;--dark:#fafbfd;--card:#fff;--surface:#f4f7fb;--raised:#e5ebf3}
+:root[data-theme] .button{border-radius:10px}
+:root[data-theme] .button-primary{font-weight:740;letter-spacing:-.015em}
+:root[data-theme] .button-ghost{background:transparent}
+:root[data-theme] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:10px;box-shadow:none}
+:root[data-theme] .brand-mark{border-radius:9px}
+.brand-label{letter-spacing:-.035em;font-weight:800}
+:root[data-theme] .system-profile{background:linear-gradient(115deg,var(--hud),var(--card) 72%);border-color:var(--hud-edge);border-radius:14px}
+.system-profile::after{left:0;right:0;opacity:.65}
+:root[data-theme] :is(.system-rank,.player-rank){background:linear-gradient(145deg,var(--accent-tint),var(--surface));border:1px solid var(--hud-edge);box-shadow:inset 0 0 20px var(--hud-glow);color:var(--accent);position:relative}
+:root[data-theme] :is(.system-rank,.player-rank)::before{content:"";position:absolute;width:12px;height:12px;left:5px;top:5px;border-left:1px solid var(--accent);border-top:1px solid var(--accent);pointer-events:none}
+:root[data-theme] :is(.system-rank,.player-rank)::after{content:"";position:absolute;width:12px;height:12px;right:5px;bottom:5px;border-right:1px solid var(--accent);border-bottom:1px solid var(--accent);pointer-events:none}
+.system-rank strong,.player-rank strong{font-weight:820;font-variant-numeric:tabular-nums}
+:root[data-theme] .home-overview{background:transparent;border:0;border-radius:0;gap:0}
+.home-stat{min-height:50px}
+:root[data-theme] .home-stat+.home-stat{border-left:1px solid var(--line)}
+:root[data-theme] #mentor{background:var(--card);border-color:var(--line)}
+:root[data-theme] #mentor .mentor-main{background:linear-gradient(112deg,var(--hud),var(--surface));border-color:var(--hud-edge);border-left:2px solid var(--accent);border-radius:11px}
+:root[data-theme] .section-picker:not([hidden]){border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:.05rem .1rem}
+:root[data-theme] .section-picker select{background:transparent}
+:root[data-theme] #jogador{background:transparent;border:0;box-shadow:none;padding:0;gap:.85rem}
+#jogador>.agenda-header{padding:.1rem .05rem}
+#jogador>.agenda-header .button{min-height:44px;font-size:.76rem}
+#jogador .player-layout{gap:.8rem}
+:root[data-theme] #jogador .player-profile{background:transparent;border:0;padding:0;gap:.8rem}
+.hud-rank-panel,.hud-radar-panel{min-width:0;display:grid;gap:.65rem;padding:1rem;border:1px solid var(--hud-edge);border-radius:var(--radius)}
+.hud-rank-panel{position:relative;overflow:hidden;background:linear-gradient(125deg,var(--hud),var(--card) 68%)}
+.hud-rank-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent 70%);pointer-events:none}
+.hud-rank-panel::after{content:"";position:absolute;right:0;top:0;width:65px;height:65px;background:linear-gradient(135deg,transparent 49%,var(--hud-edge) 50%,transparent 51%);opacity:.8;pointer-events:none}
+.player-profile-top{gap:.85rem}
+.player-profile-top>div:last-child{min-width:0}
+.player-profile-top h3{font-size:1.4rem;font-weight:780;letter-spacing:-.04em;overflow-wrap:anywhere}
+.player-rank{flex-basis:82px;height:82px;border-radius:12px}
+.player-rank strong{font-size:3rem;letter-spacing:-.05em}
+.player-xp-line{font-size:.76rem;margin-top:.15rem}
+.player-xp-line strong{font-variant-numeric:tabular-nums;color:var(--accent)}
+#player-xp-bar{height:7px}
+.hud-rank-panel .rank-roadmap{margin:0;border-top:1px solid var(--hud-edge)}
+.hud-rank-panel .rank-roadmap summary{display:list-item;min-height:44px;padding:.55rem 0 .2rem;line-height:1.5;font-size:.78rem}
+.hud-radar-panel{background:var(--card);border-color:var(--line);gap:.55rem}
+.hud-radar-heading{display:flex;align-items:center;justify-content:space-between;gap:.35rem;flex-wrap:wrap}
+.hud-radar-heading h3{font-size:1rem;font-weight:750;letter-spacing:-.02em}
+#player-period-label{font-size:.68rem;color:var(--muted);margin:0}
+#player-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+#player-periods .button{min-width:0;min-height:44px;padding:.4rem .2rem;border:1px solid transparent;background:transparent;font-size:.78rem}
+:root[data-theme] #player-periods .button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 1px 3px var(--hud-edge)}
+.hud-radar-panel .player-radar-wrap{background:radial-gradient(ellipse at center,var(--hud-glow),transparent 68%);margin:0 -.3rem}
+.hud-radar-panel #player-radar{max-width:400px}
+:root[data-theme] .radar-grid{stroke:var(--hud-edge)}
+:root[data-theme] .radar-axis{stroke:var(--line-strong)}
+:root[data-theme] .radar-label{font-weight:720}
+.player-legend{font-size:.68rem;gap:.65rem}
+.player-legend span+span i{background:transparent;border-top:2px dashed #91a4c5;height:0}
+:root[data-theme] .player-details{background:var(--card);border-radius:var(--radius);padding:1rem}
+.player-attribute{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.player-attribute:last-child{border-bottom:0}
+.player-attr-head strong{letter-spacing:-.015em}
+.player-attr-head span{color:var(--accent)}
+#jogador>details.player-method{border:1px solid var(--line);border-radius:11px;background:var(--card);padding:.15rem .8rem .4rem}
+:root[data-theme] .finance-hero{background:linear-gradient(120deg,var(--hud),var(--card) 75%);border-color:var(--hud-edge)}
+.finance-hero-number{font-weight:790;letter-spacing:-.055em}
+:root[data-theme] #task-form{background:var(--surface);border-color:var(--line);border-radius:12px}
+#task-form h3{font-size:1.05rem}
+.priority-choice{min-height:44px}
+:root[data-theme] .task-filters{border-radius:12px}
+:root[data-theme] .task-filters .filter-button[aria-pressed="true"]{background:var(--accent-tint);border-color:var(--hud-edge);color:var(--accent)}
+:root[data-theme] #mobile-menu{border-radius:18px}
+.mobile-menu-category h3{letter-spacing:.075em;text-transform:uppercase;font-weight:720;font-size:.67rem;padding-top:.25rem}
+:root[data-theme] .mobile-menu-category-grid a{background:var(--surface);border:1px solid var(--line);border-radius:10px;justify-content:space-between;gap:.4rem}
+.mobile-menu-category-grid a::after{content:"";width:6px;height:6px;flex:0 0 6px;border-top:1.5px solid var(--muted);border-right:1.5px solid var(--muted);transform:rotate(45deg);margin-right:2px}
+@media(max-width:835px){
+ .sidebar{padding:.45rem .85rem}
+ .brand-mark{width:30px;height:30px;flex-basis:30px}
+ .brand-label{font-size:1.15rem}
+ .main-content{padding-top:.5rem}
+ .topbar{min-height:30px}
+ .mobile-dock{padding:.3rem .4rem calc(.3rem + env(safe-area-inset-bottom,0px));gap:.2rem}
+ .mobile-dock a,.mobile-dock button{position:relative;min-height:52px;border-radius:12px;font-weight:550}
+ :root[data-theme] .mobile-dock :is([aria-current="page"],.is-area-active){background:transparent;box-shadow:none;color:var(--accent);font-weight:740}
+ .mobile-dock :is([aria-current="page"],.is-area-active)::before{content:"";position:absolute;top:0;left:calc(50% - 12px);width:24px;height:2px;background:var(--accent);border-radius:2px}
+ .mobile-dock :is([aria-current="page"],.is-area-active) svg{background:var(--accent-tint);border-radius:9px;width:34px;height:28px;padding:4px 7px}
+ .hud-rank-panel,.hud-radar-panel,.player-details{padding:.85rem}
+}
+@media(max-width:350px){.player-rank{flex-basis:68px;height:72px}.player-rank strong{font-size:2.6rem}.hud-rank-panel,.hud-radar-panel{padding:.7rem}.player-profile-top h3{font-size:1.22rem}}
+@media(prefers-reduced-motion:reduce){.hud-rank-panel,.hud-radar-panel{animation:none;transition:none}}

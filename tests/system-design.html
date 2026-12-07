@@ -16,6 +16,14 @@ go('compromisso');check(!$('compromisso').hidden&&$('mentor').hidden&&$('home-ov
 go('reflexao');check(!$('reflexao').hidden&&$('compromisso').hidden,'Reflexão não isolada');
 go('configuracoes');$('pref-themes').querySelector('[data-theme="light"]').click();check(document.documentElement.dataset.theme==='light','Tema alternativo não preservado');
 go('inicio');check(!$('favorite-panel').hidden&&!document.querySelector('.system-extra').hidden,'Atalhos indisponíveis');check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+for(const theme of ['light','dark']){
+ go('configuracoes');$('pref-themes').querySelector('[data-theme="'+theme+'"]').click();go('jogador');await wait(100);
+ const rank=$('player-rank').closest('.hud-rank-panel'),radar=$('player-radar').closest('.hud-radar-panel');
+ check(rank&&radar&&rank!==radar,'Rank and radar panels must be separate');
+ check($('player-periods').getBoundingClientRect().bottom <= $('player-radar').getBoundingClientRect().top,'Period controls must precede the radar');
+ for(const button of $('player-periods').querySelectorAll('button'))check(button.getBoundingClientRect().height>=44,'Radar touch target too small');
+ check(document.documentElement.scrollWidth<=innerWidth+2,'HUD overflow '+theme);
+}
 result('PASS: hierarquia mobile, ação principal, XP vivo, abas, temas e atalhos.');
 }catch(e){result('FAIL: '+e.message);}
 });
