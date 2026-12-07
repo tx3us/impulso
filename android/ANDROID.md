@@ -1,3 +1,13 @@
+# Android 5.4.1 - registro de validacao (06/12/2026)
+
+- Debug APK 5.4 e 5.4.1 compilados com JDK 17, Gradle 8.13, Platform 35 e Build Tools 35.0.0. Assinatura APK v2 verificada.
+- SDK Manager oficial 19.0 utilizado porque a ferramenta mais recente foi bloqueada pelo controle de aplicativos do Windows. Nenhuma protecao desabilitada.
+- Moto G10 / Android 11: instalacao inicial, atualizacao in-place para 5.4.1, inicializacao, navegacao Hoje/Foco/Status/Financas/Mais e reabertura apos force-stop verificadas. Sem crash do pacote observado no buffer de crashes consultado.
+- Contraste do controle selecionado no radar corrigido e conferido no aparelho. Teste automatizado exige 4.5:1 em seis ranks e dois temas, em tres larguras.
+- Pendentes: persistencia de registros reais, exportacao/importacao nativa, lembretes com app fechado, OAuth/Drive real e matriz de outros Androids. A assinatura debug nao e de distribuicao.
+
+As notas abaixo documentam a etapa historica 4.4; o estado de compilacao e instalacao foi superado pelo registro acima.
+
 # Impulso Android 4.4
 
 Estado: base nativa implementada, **ainda não compilada nem instalada**.

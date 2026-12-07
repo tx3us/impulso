@@ -47,3 +47,6 @@
 
 /* Estratégia individual: leitura de atributos, sem competição. */
 .player-strategy{display:grid;gap:.65rem;min-width:0}.player-strategy h3{margin:0}.strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.strategy-grid>div,.strategy-next{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:.7rem;display:grid;gap:.25rem;min-width:0}.strategy-grid strong,.strategy-next strong{font-size:.94rem;overflow-wrap:anywhere;color:var(--ink)}.strategy-grid .card-kicker,.strategy-next .card-kicker{margin:0}.strategy-next{border-left:2px solid var(--accent);grid-template-columns:minmax(0,1fr) auto;align-items:center}.strategy-next>div{display:grid;gap:.25rem}.strategy-next .button{max-width:100%;white-space:normal}.rank-roadmap{grid-column:1/-1}.rank-roadmap[open]{display:block}.rank-tier>div>strong{font-size:.86rem}.rank-roadmap .daily-progress{height:6px}@media(max-width:610px){.strategy-next{grid-template-columns:1fr}.strategy-next .button{justify-self:start}.strategy-grid>div{padding:.55rem}.strategy-grid strong{font-size:.85rem}}
+
+/* Preserve legibility of selected period and energy controls in every rank. */
+:root[data-theme] .journey-energy button.button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}

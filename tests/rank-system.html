@@ -26,6 +26,16 @@ check($('strategy-strength').textContent==='Em descoberta','Amostra pequena apre
 check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow modo claro');
 go('configuracoes');$('pref-themes').querySelector('[data-theme="dark"]').click();check(root.dataset.rank==='D'&&root.dataset.theme==='dark','Troca de base alterou rank');
 check(window.impulsoStatusXP()===200,'Visual alterou XP');
+const savedTheme=root.dataset.theme,savedRank=root.dataset.rank;
+const selected=$('player-periods').querySelector('[aria-pressed="true"]');
+const luminance=value=>{const channels=value.match(/[\d.]+/g).slice(0,3).map(v=>{const n=Number(v)/255;return n<=0.04045?n/12.92:Math.pow((n+0.055)/1.055,2.4)});return channels[0]*0.2126+channels[1]*0.7152+channels[2]*0.0722};
+for(const theme of ['dark','light'])for(const rank of ['E','D','C','B','A','S']){
+ root.dataset.theme=theme;root.dataset.rank=rank;
+ const style=getComputedStyle(selected),fg=luminance(style.color),bg=luminance(style.backgroundColor);
+ const ratio=(Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05);
+ check(ratio>=4.5,'Selected period contrast '+theme+'/'+rank+': '+ratio.toFixed(2));
+}
+root.dataset.theme=savedTheme;root.dataset.rank=savedRank;
 result('PASS: seis ranks, limites de XP, migração, modo claro/escuro, cor automática e status unificado.');
 }catch(e){result('FAIL: '+e.message);}
 });
