@@ -1,0 +1,40 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+try{
+ const phase=sessionStorage.getItem('storage-test');
+ if(phase==='corrupt'){
+  check(window.impulsoStorage.isBlocked('impulso-v1')&&!$('storage-warning').hidden,'JSON inválido não protegido');
+  go('missoes');$('task-title').value='Não sobrescrever';$('task-form').requestSubmit();
+  check(localStorage.getItem('impulso-v1')==='{broken','Original corrompido sobrescrito');
+  result('PASS: falha de escrita, nova tentativa, rollback, backup legado, proteção de originais e layout.');return;
+ }
+ if(phase==='legacy'){
+  check(window.impulsoRoutineSnapshot().length===1,'Backup legado apagou rotina');
+  check(window.impulsoMissionSnapshot().tasks[0].title==='Legado','Backup legado não restaurado');
+  localStorage.setItem('impulso-v1','{broken');sessionStorage.setItem('storage-test','corrupt');location.reload();return;
+ }
+ const set=Storage.prototype.setItem;let failKey='impulso-v1';
+ Storage.prototype.setItem=function(k,v){if(k===failKey){failKey=null;throw new DOMException('simulated','QuotaExceededError');}return set.call(this,k,v);};
+ go('missoes');$('task-title').value='Missão preservada';$('task-form').requestSubmit();await wait(60);
+ check(! $('storage-warning').hidden&&window.impulsoStorage.hasPending('impulso-v1'),'Falha não sinalizada');
+ check(window.impulsoMissionSnapshot().tasks.length===1,'Rascunho em memória perdido');
+ $('storage-retry').click();check($('storage-warning').hidden&&!window.impulsoStorage.hasPending(),'Retry não resolveu');
+ check(JSON.parse(localStorage.getItem('impulso-v1')).tasks.length===1,'Retry não persistiu');
+ go('rotina');$('routine-name').value='Leitura';$('routine-form').requestSubmit();
+ go('dados');let blob;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{blob=b;return orig(b)};HTMLAnchorElement.prototype.click=function(){};
+ $('backup-download').click();check(blob instanceof Blob,'Backup falhou');const data=JSON.parse(await blob.text());
+ const originals=[localStorage.getItem('impulso-v1'),localStorage.getItem('impulso-goals-v1'),localStorage.getItem('impulso-routine-v1')];
+ const legacy={format:data.format,version:data.version,exportedAt:data.exportedAt,missions:JSON.parse(JSON.stringify(data.missions)),goals:JSON.parse(JSON.stringify(data.goals))};
+ legacy.missions.tasks[0].title='Legado';legacy.goals.range=30;
+ const load=async obj=>{const dt=new DataTransfer();dt.items.add(new File([JSON.stringify(obj)],'backup.json',{type:'application/json'}));$('backup-file').files=dt.files;$('backup-file').dispatchEvent(new Event('change'));await wait(100);check(!$('backup-restore').disabled,'Backup rejeitado: '+$('backup-status').textContent);};
+ await load(legacy);window.confirm=()=>true;failKey='impulso-goals-v1';$('backup-restore').click();await wait(80);
+ check(originals.every((v,i)=>localStorage.getItem(['impulso-v1','impulso-goals-v1','impulso-routine-v1'][i])===v),'Rollback incompleto');
+ check($('backup-status').textContent.includes('preservados'),'Rollback sem aviso');
+ Storage.prototype.setItem=set;
+ check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+ await load(legacy);sessionStorage.setItem('storage-test','legacy');$('backup-restore').click();await wait(700);result('FAIL: reload não ocorreu');
+}catch(e){result('FAIL: '+e.message+' '+e.stack);}
+});
+</script>

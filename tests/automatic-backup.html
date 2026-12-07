@@ -1,0 +1,26 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+ const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+ const until=async(fn,msg)=>{for(let i=0;i<120;i++){if(fn())return;await wait(50);}throw Error(msg);};
+ const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p);};
+ try{
+ if(sessionStorage.getItem('auto-test')==='restored'){
+ await until(()=>$('auto-backup-restore-safety').disabled===false,'Cópia pré-restauração ausente');
+ check(window.impulsoMissionSnapshot().tasks.length===1&&window.impulsoMissionSnapshot().tasks[0].title==='Primeira missão','Restauração incorreta');
+ check(window.impulsoNoFapSnapshot().checkins.length===0,'Registro privado não restaurado');
+ result('PASS: cópias automáticas, retenção, privacidade local, prévia, restauração sem downloads e segurança.');return;
+ }
+ go('missoes');$('task-title').value='Primeira missão';$('task-form').requestSubmit();
+ await until(()=>$('auto-backup-restore').disabled===false,'Cópia automática não gerada');
+ go('missoes');$('task-title').value='Segunda missão';$('task-form').requestSubmit();
+ go('compromisso');$('nofap-checkin').click();
+ await until(()=>$('auto-backup-restore-previous').disabled===false,'Cópia anterior não retida');
+ go('dados');$('auto-backup-restore').click();check($('backup-summary').textContent.includes('2 missões')&&$('backup-summary').textContent.includes('Inclui contador pessoal'),'Cópia mais recente incompleta');
+ $('backup-cancel').click();$('auto-backup-restore-previous').click();check($('backup-summary').textContent.includes('1 missões'),'Prévia anterior incorreta');
+ check(window.impulsoMissionSnapshot().tasks.length===2,'Prévia alterou dados');
+ let downloaded=false;HTMLAnchorElement.prototype.click=function(){downloaded=true;};
+ window.confirm=()=>true;sessionStorage.setItem('auto-test','restored');$('backup-restore').click();
+ await wait(700);check(!downloaded,'Exigiu download manual');result('FAIL: restauração não recarregou: '+$('backup-status').textContent);
+ }catch(e){result('FAIL: '+e.message);}
+});
+</script>

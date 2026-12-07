@@ -1,0 +1,31 @@
+<script>
+(()=>{
+const day=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const at=(offset,h)=>{const d=new Date();d.setDate(d.getDate()+offset);d.setHours(h,30,0,0);return d.getTime();};
+const stamp=(offset)=>day(new Date(at(offset,12)));
+const sessions=[[-1,19],[-2,20],[-3,19],[-4,21],[-5,8],[-29,19],[1,19]].map(([d,h],i)=>({id:'focus-test-'+i,finishedAt:at(d,h),minutes:25}));
+localStorage.setItem('impulso-v1',JSON.stringify({tasks:[{id:'task-future',title:'Futuro',nextStep:'',priorityDate:null,createdAt:at(-1,8),completedAt:at(1,8),quadrant:'inbox',due:'',estimate:null}],sessions,timer:{mode:'focus',focusMinutes:25,remaining:1500000,endAt:null,taskId:null}}));
+localStorage.setItem('impulso-routine-v1',JSON.stringify([{id:'old-habit',name:'Leitura',days:[stamp(-9)]},{id:'new-habit',name:'Caminhada',days:[]},{id:'recent-habit',name:'Organização',days:[stamp(-2)]}]));
+localStorage.setItem('impulso-discipline-v1',JSON.stringify({targets:{disciplina:1,foco:25,conhecimento:30,treino:30,produtividade:2,consistencia:1},plans:[{id:'p',trigger:'Distração',action:'Retomar por cinco minutos',archived:false}],attempts:[{id:'a',planId:'p',date:stamp(-2),result:'acted'},{id:'b',planId:'p',date:stamp(-3),result:'restart'}]}));
+})();
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+try{
+let m=window.impulsoBehaviorSummary();
+check(m.focusCount===5&&m.sampleDays===5&&m.signal===3,'Faixa ou amostra incorreta: '+JSON.stringify(m));
+check(m.bins[3].count===4&&m.bins[1].count===1,'Distribuição incorreta');
+check(m.stale.length===1&&m.stale[0].id==='old-habit','Hábitos incorretos');
+check(m.acted===1&&m.restarts===1,'Disciplina incorreta');
+check(window.impulsoStatusData().rows[0][1]===90,'XP incluiu registros futuros');
+go('relatorio');$('behavior-analysis').open=true;await wait(100);
+check($('behavior-window').textContent==='18h–00h'&&$('behavior-bands').children.length===4,'Painel não atualizado');
+check($('behavior-habits').textContent.includes('Leitura')&&!$('behavior-habits').textContent.includes('Caminhada'),'Painel de hábitos incorreto');
+check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+go('inicio');$('mentor-refresh').click();await wait(100);check(!$('mentor-pattern').hidden&&$('mentor-pattern').textContent.includes('faixa')||$('mentor-pattern').textContent.includes('18h–00h'),'Mentor sem padrão');
+go('ritual');$('ritual-evening').open=true;$('ritual-close').click();await wait(100);go('mentor');await wait(80);check($('mentor-pattern').hidden,'Sugestão indevida após encerrar dia');
+go('rotina');const row=[...$('routine-list').children].find(n=>n.dataset.id==='old-habit');row.querySelector('input').click();await wait(100);check(window.impulsoBehaviorSummary().stale.length===0,'Análise não atualizada ao registrar hábito');
+result('PASS: padrões, amostra mínima, datas futuras, hábitos, mentor, atualização e layout.');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

@@ -1,0 +1,32 @@
+<script>
+localStorage.setItem('impulso-preferences-v1',JSON.stringify({theme:'forest',density:'comfortable',motion:false,favorites:['agenda'],collapsed:[]}));
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p);};
+try{
+const ranks=window.impulsoRanks,root=document.documentElement;
+check(ranks.tiers.length===6,'Quantidade de ranks');
+for(const [xp,r,level] of [[0,'E',1],[199,'E',2],[200,'D',3],[499,'D',5],[500,'C',6],[899,'C',9],[900,'B',10],[1399,'B',14],[1400,'A',15],[1999,'A',20],[2000,'S',21],[10000,'S',101]]){const m=ranks.fromXP(xp);check(m.tier.name===r&&m.level===level,'Faixa incorreta '+xp);}
+check(window.impulsoPreferencesSnapshot().theme==='dark'&&root.dataset.theme==='dark','Migração do tema antigo');
+check($('pref-themes').querySelectorAll('button').length===2,'Cores manuais restantes');
+go('configuracoes');$('pref-themes').querySelector('[data-theme="light"]').click();check(root.dataset.theme==='light','Modo claro não aplicado');
+const first=getComputedStyle(root).getPropertyValue('--accent').trim();
+go('missoes');for(let i=0;i<8;i++){
+ $('task-title').value='Treino de evolução '+i;$('task-form').requestSubmit();
+ const btn=[...document.querySelectorAll('[data-action="complete"]')].find(b=>b.closest('.task-item')&&!b.closest('.task-item').classList.contains('is-done'));check(btn,'Missão não criada');btn.click();await wait(25);
+}
+await wait(120);
+check(window.impulsoStatusXP()===200&&root.dataset.rank==='D','XP ou cor não atualizada: '+window.impulsoStatusXP()+' '+root.dataset.rank);
+check(root.dataset.theme==='light'&&getComputedStyle(root).getPropertyValue('--accent').trim()!==first,'Mudança de rank não alterou destaque');
+go('rank-roadmap');await wait(80);
+check($('rank-roadmap').open&&$('rank-ladder').children.length===6&&$('rank-ladder').querySelector('[aria-current="step"]').dataset.tier==='D','Classificação incorreta');
+check($('rank-roadmap-next').textContent.includes('300 XP'),'XP para próximo rank incorreto');
+check($('player-rank').textContent==='D'&&$('system-rank').textContent==='D','Ranks divergentes');
+check($('strategy-strength').textContent==='Em descoberta','Amostra pequena apresentou talento');
+check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow modo claro');
+go('configuracoes');$('pref-themes').querySelector('[data-theme="dark"]').click();check(root.dataset.rank==='D'&&root.dataset.theme==='dark','Troca de base alterou rank');
+check(window.impulsoStatusXP()===200,'Visual alterou XP');
+result('PASS: seis ranks, limites de XP, migração, modo claro/escuro, cor automática e status unificado.');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

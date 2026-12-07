@@ -1,0 +1,26 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+try{
+if(sessionStorage.getItem('spiritual-test')==='restored'){
+const x=window.impulsoSpiritualToday();check(x.read&&x.minutes===5,'Prática não restaurada');check(window.impulsoStatusXP()===5,'XP após restauração incorreto');result('PASS: leitura, meditação, pausa, confirmação, gratidão, XP, privacidade e restauração.');return;}
+go('configuracoes');const checkbox=$('pref-panel-list').querySelector('[value="reflexao"]');checkbox.checked=true;checkbox.dispatchEvent(new Event('change'));go('reflexao');const panel=$('pref-body-reflexao'),toggle=$('reflexao').querySelector('.pref-panel-toggle');check(!panel.hidden,'Atalho não revelou painel');toggle.click();check(panel.hidden,'Recolhimento exigiu dois toques');toggle.click();check(!panel.hidden,'Painel não reabriu');$('spiritual-meditation').open=true;await wait(80);
+check(window.impulsoStatusXP()===0,'XP sem prática');
+$('spiritual-duration').value='5';$('spiritual-duration').dispatchEvent(new Event('change'));check($('spiritual-clock').textContent==='05:00','Duração incorreta');
+$('spiritual-start').click();toggle.click();await wait(80);check($('spiritual-timer-state').textContent!=='Em andamento. Respire naturalmente, sem forçar.','Não pausou ao recolher');toggle.click();$('spiritual-start').click();go('dados');await wait(80);check($('spiritual-timer-state').textContent==='Pausado'||$('spiritual-timer-state').textContent==='Pronto para começar','Não pausou ao sair');
+go('reflexao');$('spiritual-start').click();const realNow=Date.now;Date.now=()=>realNow()+301000;await wait(400);Date.now=realNow;
+check(!$('spiritual-record').hidden,'Sessão não concluída');
+check(window.impulsoStatusXP()===0,'XP antes de confirmar');$('spiritual-record').click();await wait(80);
+check(window.impulsoSpiritualToday().minutes===5&&window.impulsoStatusXP()===5,'Meditação não registrada');
+$('spiritual-read').click();await wait(80);check(window.impulsoSpiritualToday().read&&window.impulsoStatusXP()===5,'XP duplicado com leitura');
+$('spiritual-journal').click();$('journal-gratitude').value='Obrigado pelo dia';$('journal-form').requestSubmit();await wait(80);go('reflexao');
+check($('spiritual-gratitude').textContent.includes('registrada')&&window.impulsoStatusXP()===5,'Gratidão não integrada ou XP duplicado');
+check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+go('dados');let blob;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{blob=b;return orig(b)};HTMLAnchorElement.prototype.click=function(){};
+$('backup-download').click();await wait(50);check(blob instanceof Blob,'Backup não gerado');check(!Object.hasOwn(JSON.parse(await blob.text()),'spiritual'),'Privacidade incorreta');
+$('backup-journal').checked=true;$('backup-download').click();await wait(50);const full=await blob.text();check(JSON.parse(full).spiritual.entries.length===1,'Registro não exportado');
+const dt=new DataTransfer();dt.items.add(new File([full],'backup.json',{type:'application/json'}));$('backup-file').files=dt.files;$('backup-file').dispatchEvent(new Event('change'));await wait(100);check(!$('backup-restore').disabled,'Backup rejeitado '+$('backup-status').textContent);window.confirm=()=>true;sessionStorage.setItem('spiritual-test','restored');$('backup-restore').click();await wait(700);result('FAIL: reload não ocorreu');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

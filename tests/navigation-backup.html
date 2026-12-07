@@ -1,0 +1,41 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),nav=n=>document.querySelector('.app-nav [data-view="'+n+'"]').click(),norm=s=>s.replace(/\s/g,'');
+const visible=id=>!!$(id)&&!$(id).closest('[hidden]')&&getComputedStyle($(id)).display!=='none';
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+const go=async id=>{check(window.impulsoNavigate(id,{scroll:false}),'Rota inválida: '+id);await wait(40);};
+try{
+if(sessionStorage.getItem('polish-test')==='restored'){
+check(window.impulsoFinanceSnapshot().entries.length===1,'Lançamento perdido');
+check(window.impulsoSpendingSnapshot().wishes[0].status==='bought','Compra perdida');
+check(window.impulsoFinancialFutureSnapshot().series.length===1,'Recorrência perdida');
+check(window.impulsoPreferencesSnapshot().theme==='light','Tema perdido');
+result('PASS: navegação segmentada, rascunhos, caixa, compras, recorrências, tema, layout e backup. Largura '+innerWidth);return;
+}
+const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);check(new Set(ids).size===ids.length,'IDs duplicados');
+const panes={hoje:['mentor','ritual','plano','agenda','rotina','disciplina','compromisso','autocuidado','reflexao'],evolucao:['jogador','relatorio','semana','desafios'],jornada:['mapa','jornada','metas'],estudos:['estudos','carreira','conhecimento'],financas:['finance-resumo','lancamentos','planejamento-financeiro','assistente-financeiro','compras-conscientes','financeiro-futuro','patrimonio'],dados:['configuracoes','lembretes','dados']};
+for(const [group,items] of Object.entries(panes)){
+for(const id of items){await go(id);check(document.documentElement.dataset.screen===group&&visible(id),'Painel não abriu '+id);check(items.filter(visible).length===1,'Mais de um painel aberto '+group);check($('section-subnav').querySelector('[aria-current="page"]').dataset.pane===id,'Aba incorreta '+id);check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow '+id+' '+document.documentElement.scrollWidth+'/'+innerWidth);}
+}
+nav('hoje');check(!$('home-overview').hidden&&!$('section-subnav').hidden&&window.impulsoSubnav.active()==='mentor','Hoje incorreto');
+nav('executar');check(visible('missoes')&&visible('foco'),'Missões ou foco ocultos');
+nav('academia');check(visible('academia'),'Academia oculta');
+nav('diario');check(visible('diario'),'Diário oculto');
+nav('financas');await wait(80);check(visible('finance-resumo')&&!visible('finance-form'),'Resumo financeiro não isolado');
+await go('finance-form');check(visible('finance-form'),'Link profundo não abriu');$('finance-amount').value='87.50';await go('compras-conscientes');await go('lancamentos');check($('finance-amount').value==='87.50','Rascunho perdeu valor');
+$('finance-type').value='expense';$('finance-type').dispatchEvent(new Event('change'));$('finance-category').value='lazer';$('finance-form').requestSubmit();
+await go('assistente-financeiro');$('coach-cash').value='1000';$('coach-cash-form').requestSubmit();
+await go('financeiro-futuro');$('future-title').value='Assinatura teste';$('future-amount').value='100';$('future-form').requestSubmit();
+await go('finance-resumo');const m=window.impulsoCoachModel();check(m.available<100000&&norm($('finance-overview-cash').textContent)===norm(new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(m.available/100)),'Resumo não atualizou '+$('finance-overview-cash').textContent);
+await go('compras-conscientes');$('wish-title').value='Livro';$('wish-amount').value='50';$('wish-wait').value='0';$('wish-form').requestSubmit();window.confirm=()=>true;[...$('wish-list').querySelectorAll('button')].find(x=>x.textContent==='Comprei').click();check(!window.impulsoCoachModel().fresh,'Caixa não invalidado após compra');await go('finance-resumo');check($('finance-overview-cash').textContent==='—','Resumo apresentou caixa vencido');
+await go('configuracoes');$('pref-themes').querySelector('[data-theme="light"]').click();check(document.documentElement.dataset.theme==='light','Tema não aplicado');
+if(innerWidth<=835){$('mobile-more').click();check($('mobile-menu').open&&$('mobile-menu').querySelectorAll('.mobile-menu-category').length===4,'Menu não agrupado');$('mobile-menu').querySelector('[href="#carreira"]').click();await wait(80);check(!$('mobile-menu').open&&visible('carreira'),'Menu não navegou');}
+await go('relatorio');check($('review-metrics').children.length===10,'Relatório não atualizou');
+await go('dados');check(visible('backup-download'),'Backup não acessível');
+let blob;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{blob=b;return orig(b)};HTMLAnchorElement.prototype.click=function(){};
+$('backup-finance').checked=true;$('backup-download').click();check(blob instanceof Blob,'Backup falhou: '+$('backup-status').textContent);const full=await blob.text();const data=JSON.parse(full);check(data.spending.wishes.length===1&&data.financialFuture.series.length===1&&data.preferences.theme==='light','Backup incompleto');
+const dt=new DataTransfer();dt.items.add(new File([full],'backup.json',{type:'application/json'}));$('backup-file').files=dt.files;$('backup-file').dispatchEvent(new Event('change'));await wait(100);check(!$('backup-restore').disabled,'Backup rejeitado: '+$('backup-status').textContent);
+sessionStorage.setItem('polish-test','restored');$('backup-restore').click();await wait(800);result('FAIL: reload não ocorreu');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

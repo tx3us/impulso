@@ -1,0 +1,31 @@
+<script>
+window.ImpulsoAndroid={
+ beginExport(id,name){window.testExport={id,name,text:''};},
+ appendExport(id,text){if(window.testExport.id===id)window.testExport.text+=text;},
+ finishExport(id){window.testExport.finished=true;},
+ requestImport(id){window.testImport=id;}
+};
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+try{
+if(sessionStorage.getItem('native-test')==='restored'){
+check(window.impulsoMissionSnapshot().tasks[0].title==='Importado','Restauração incorreta');result('PASS: ponte simulada, seletor, cancelamento, exportação confirmada e restauração.');return;
+}
+go('missoes');$('task-title').value='Original';$('task-form').requestSubmit();go('dados');
+check(!$('backup-native-open').hidden,'Seletor nativo indisponível');
+$('backup-download').click();await wait(50);check(window.testExport.finished,'Exportação não solicitada');
+const backup=JSON.parse(window.testExport.text);window.impulsoNativeResult(window.testExport.id,true,'Salvo');await wait(50);
+backup.missions.tasks[0].title='Importado';
+const original=localStorage.getItem('impulso-v1');
+window.fetch=async(path)=>{check(path==='/import/'+window.testImport,'URL de importação inesperada');return new Response(JSON.stringify(backup),{status:200});};
+$('backup-native-open').click();await wait(50);window.impulsoNativeResult(window.testImport,true,'/import/'+window.testImport);await wait(80);
+check(!$('backup-restore').disabled,'Importação não validada: '+$('backup-status').textContent);
+window.confirm=()=>true;
+$('backup-restore').click();await wait(50);check(localStorage.getItem('impulso-v1')===original,'Alterou antes da cópia');
+window.impulsoNativeResult(window.testExport.id,false,'Exportação cancelada.');await wait(80);
+check(localStorage.getItem('impulso-v1')===original&&$('backup-status').textContent.includes('cancelada'),'Cancelamento não preservou dados');
+$('backup-restore').click();await wait(50);sessionStorage.setItem('native-test','restored');window.impulsoNativeResult(window.testExport.id,true,'Salvo');await wait(700);result('FAIL: não recarregou');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

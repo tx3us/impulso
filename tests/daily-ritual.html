@@ -1,0 +1,24 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+try{
+if(sessionStorage.getItem('ritual-test')==='restored'){
+go('mentor');await wait(80);check(window.impulsoRitualToday().closed&&window.impulsoRitualToday().mode==='gentle','Ritual não restaurado');check(window.impulsoStatusXP()===5,'XP restaurado incorreto');result('PASS: ritual, mentor, prioridades, reflexão sem duplicação, privacidade e restauração.');return;}
+go('missoes');$('task-title').value='Ler capítulo';$('task-priority').checked=true;$('task-estimate').value='25';$('task-form').requestSubmit();go('ritual');await wait(100);
+check($('ritual-open-count').textContent==='1 / 3'&&$('ritual-priorities').textContent.includes('Ler capítulo'),'Prioridade não vinculada');
+$('ritual-mode').value='gentle';$('ritual-mode').dispatchEvent(new Event('change'));$('ritual-start').click();await wait(100);
+go('mentor');await wait(80);check(window.impulsoRitualToday().started&&$('mentor-mode').value==='gentle','Ritmo não aplicado');check($('mentor-action-title').textContent==='Um passo de cinco minutos','Mentor não adaptado');
+go('ritual');$('ritual-evening').open=true;$('ritual-tomorrow').value='Revisar conceitos';$('ritual-tomorrow').dispatchEvent(new Event('input'));$('ritual-close').click();await wait(100);
+go('mentor');await wait(80);check(window.impulsoRitualToday().closed&&$('mentor-action-title').textContent==='Dia encerrado','Encerramento não integrado');check(window.impulsoStatusXP()===5,'Reflexão sem XP');
+go('ritual');$('ritual-reopen').click();await wait(100);check(!window.impulsoRitualToday().closed&&window.impulsoStatusXP()===0,'Reabertura incorreta');
+go('diario');$('journal-today').click();$('journal-learned').value='Aprendi algo';$('journal-form').requestSubmit();await wait(100);check(window.impulsoStatusXP()===5,'Diário sem XP');
+go('ritual');$('ritual-tomorrow').value='Revisar conceitos';$('ritual-close').click();await wait(100);check(window.impulsoStatusXP()===5,'XP duplicado');
+check(window.impulsoMissionSnapshot().tasks.length===1,'Missão duplicada');check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+go('dados');let blob;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{blob=b;return orig(b)};HTMLAnchorElement.prototype.click=function(){};
+$('backup-download').click();await wait(30);check(blob instanceof Blob,'Backup falhou');check(!Object.hasOwn(JSON.parse(await blob.text()),'ritual'),'Ritual privado no backup comum');
+$('backup-journal').checked=true;$('backup-download').click();await wait(30);const full=await blob.text();check(JSON.parse(full).ritual.entries.length===1,'Ritual ausente');
+const dt=new DataTransfer();dt.items.add(new File([full],'backup.json',{type:'application/json'}));$('backup-file').files=dt.files;$('backup-file').dispatchEvent(new Event('change'));await wait(100);check(!$('backup-restore').disabled,'Backup rejeitado '+$('backup-status').textContent);window.confirm=()=>true;sessionStorage.setItem('ritual-test','restored');$('backup-restore').click();await wait(700);result('FAIL: reload não ocorreu');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

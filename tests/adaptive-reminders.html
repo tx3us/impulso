@@ -1,0 +1,29 @@
+<script>
+window.ImpulsoAndroid={syncReminders(s){window.nativeReminderPayload=JSON.parse(s);},requestReminderPermission(){window.permissionAsked=true;}};
+(()=>{
+ const d=new Date(),day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ localStorage.setItem('impulso-agenda-v1',JSON.stringify([
+ {id:'work',title:'Trabalho privado',category:'trabalho',date:day,start:'07:00',end:'17:00',repeat:'daily',done:[]},
+ {id:'gym',title:'Treino privado',category:'treino',date:day,start:'17:00',end:'19:00',repeat:'daily',done:[]},
+ {id:'study',title:'Estudo privado',category:'estudos',date:day,start:'19:00',end:'20:00',repeat:'daily',done:[]}
+ ]));
+})();
+window.addEventListener('DOMContentLoaded',async()=>{
+ const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+ const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p);};
+ try{
+ go('lembretes');$('reminder-time').value='08:00';$('reminder-title').value='Privado';$('reminder-form').requestSubmit();await wait(80);
+ check(window.impulsoReminderPlan(new Date(),480)===1200,'Agenda não respeitada');
+ check(window.nativeReminderPayload.times[0]===480&&window.nativeReminderPayload.blocks.length===3&&!JSON.stringify(window.nativeReminderPayload).includes('privado'),'Ponte não minimiza dados');
+ check($('reminder-list').textContent.includes('20:00'),'Horário ajustado não exibido');
+ $('reminder-quiet').checked=true;$('reminder-policy-form').requestSubmit();await wait(80);
+ check(window.impulsoReminderPlan(new Date(),180)===360&&window.impulsoReminderPlan(new Date(),1380)===-1,'Silêncio noturno incorreto');
+ $('reminder-adapt').checked=false;$('reminder-policy-form').requestSubmit();check(window.impulsoReminderPlan(new Date(),480)===480&&window.nativeReminderPayload.blocks.length===0,'Desativação não sincronizada');
+ $('reminder-permission').click();check(window.permissionAsked,'Permissão não solicitada');
+ check(window.impulsoReminderSnapshot().policy.quiet,'Preferência não salva');
+ $('reminder-list').querySelector('button').click();check(window.nativeReminderPayload.times.length===0,'Pausa não sincronizada');
+ check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+ result('PASS: adaptação de agenda, silêncio, sincronização mínima, pausa e permissão simulada.');
+ }catch(e){result('FAIL: '+e.message);}
+});
+</script>

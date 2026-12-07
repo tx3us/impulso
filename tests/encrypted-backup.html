@@ -1,0 +1,35 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const until=async(fn,msg)=>{for(let i=0;i<80;i++){if(fn())return;await wait(50);}throw Error(msg);};
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+try{
+if(sessionStorage.getItem('crypto-test')==='restored'){check(window.impulsoMissionSnapshot().tasks[0].title==='Conteúdo protegido','Restauração incorreta');result('PASS: AES-GCM, senha incorreta, adulteração, cópia de segurança protegida, cancelamento e restauração.');return;}
+check(window.impulsoCrypto.available(),'Web Crypto indisponível');
+go('missoes');$('task-title').value='Conteúdo protegido';$('task-form').requestSubmit();go('dados');
+let blob,files=[];const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{blob=b;files.push(b);return orig(b)};HTMLAnchorElement.prototype.click=function(){};
+const pass='Senha-de-teste-123';
+$('backup-encrypt').checked=true;$('backup-encrypt').dispatchEvent(new Event('change'));$('backup-password').value=pass;$('backup-password-confirm').value='diferente';$('backup-download').click();await wait(100);
+check(!blob&&$('backup-status').textContent.includes('não coincidem'),'Senha divergente aceita');
+$('backup-password-confirm').value=pass;$('backup-download').click();await until(()=>!!blob,'Exportação não concluída');
+const raw=await blob.text(),doc=JSON.parse(raw);check(doc.format==='impulso-encrypted-backup'&&!raw.includes('Conteúdo protegido')&&!raw.includes(pass),'Conteúdo exposto');
+const decoded=JSON.parse(await window.impulsoCrypto.decrypt(doc,pass));check(decoded.missions.tasks[0].title==='Conteúdo protegido','Descriptografia incorreta');
+await until(()=>$('backup-password').value==='','Senha não limpa');
+const another=JSON.parse(await window.impulsoCrypto.encrypt(JSON.stringify(decoded),pass));check(another.salt!==doc.salt&&another.iv!==doc.iv,'Salt ou IV reutilizado');
+const original=localStorage.getItem('impulso-v1');
+const load=async obj=>{const dt=new DataTransfer();dt.items.add(new File([JSON.stringify(obj)],'backup.json',{type:'application/json'}));$('backup-file').files=dt.files;$('backup-file').dispatchEvent(new Event('change'));await until(()=>!$('backup-unlock').hidden,'Arquivo não reconhecido');};
+const unlock=async p=>{$('backup-import-password').value=p;$('backup-unlock-button').click();await until(()=>!$('backup-unlock-button').disabled,'Desbloqueio não concluído');};
+await load(doc);await unlock('senha-incorreta');check($('backup-restore').disabled&&$('backup-status').textContent.includes('Senha incorreta'),'Senha errada aceita');
+check(localStorage.getItem('impulso-v1')===original,'Importação alterou dados');
+const altered={...doc,data:(doc.data[0]==='A'?'B':'A')+doc.data.slice(1)};await load(altered);await unlock(pass);check($('backup-restore').disabled&&$('backup-status').textContent.includes('arquivo alterado'),'Adulteração aceita');
+$('backup-unlock-cancel').click();check($('backup-unlock').hidden&&$('backup-restore').disabled,'Cancelamento falhou');
+await load(doc);await unlock(pass);check(!$('backup-restore').disabled,'Backup não validado');$('backup-cancel').click();check(localStorage.getItem('impulso-v1')===original,'Cancelamento alterou dados');
+await load(doc);await unlock(pass);
+const originalCreate=URL.createObjectURL;let safety=null;URL.createObjectURL=b=>{safety=b;const u=originalCreate(b);$('backup-cancel').click();return u;};
+window.confirm=()=>true;$('backup-restore').click();await until(()=>safety&&$('backup-status').textContent.includes('cancelada'),'Cancelamento durante cópia não verificado');
+check(JSON.parse(await safety.text()).format==='impulso-encrypted-backup','Cópia de segurança não criptografada');check(localStorage.getItem('impulso-v1')===original,'Cancelamento durante cópia alterou dados');
+URL.createObjectURL=originalCreate;
+await load(doc);await unlock(pass);sessionStorage.setItem('crypto-test','restored');$('backup-restore').click();await wait(1800);result('FAIL: reload não ocorreu');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

@@ -1,0 +1,27 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const visible=n=>!n.closest('[hidden]')&&getComputedStyle(n).display!=='none';
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p);};
+try{
+await wait(100);const mobile=innerWidth<=610;
+check(visible($('section-picker'))===mobile,'Seletor mobile incorreto');
+check(visible($('section-subnav'))!==mobile,'Navegação duplicada');
+const select=$('section-picker-select');check(select.options.length===9&&select.value==='mentor','Seções iniciais incorretas');
+select.value='agenda';select.dispatchEvent(new Event('change'));check(!$('agenda').hidden&&$('mentor').hidden,'Seletor não navegou');
+go('financas');check(select.options.length===7&&select.value==='finance-resumo','Seletor financeiro incorreto');
+go('estudos');check($('section-picker').hidden&&visible($('section-subnav')),'Poucas abas não preservadas');
+go('missoes');check($('section-picker').hidden&&$('section-subnav').hidden,'Seletor indevido');
+if(innerWidth<=835){
+$('mobile-more').click();const menu=$('mobile-menu'),search=$('mobile-search');check(menu.open,'Menu não abriu');
+search.value='habitos';search.dispatchEvent(new Event('input'));check(visible(menu.querySelector('[href="#rotina"]'))&&!visible(menu.querySelector('[href="#carreira"]')),'Busca sem acentos falhou');
+search.value='nofap';search.dispatchEvent(new Event('input'));check(visible(menu.querySelector('[href="#compromisso"]')),'Alias não encontrado');
+search.value='zzzxyz';search.dispatchEvent(new Event('input'));check(!$('mobile-search-empty').hidden,'Estado vazio ausente');
+search.value='google';search.dispatchEvent(new Event('input'));menu.querySelector('[href="#dados"]').click();await wait(50);check(!menu.open&&!$('dados').hidden&&$('mobile-more').classList.contains('is-area-active'),'Navegação de busca incorreta');
+$('mobile-more').click();check(search.value===''&&visible(menu.querySelector('[href="#carreira"]')),'Busca não reiniciada');$('mobile-close').click();
+}
+go('inicio');check(window.impulsoStatusXP()===0,'Design gerou XP');check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+result('PASS: seletor responsivo, busca por área, navegação, acessibilidade básica e XP preservado.');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

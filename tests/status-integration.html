@@ -1,0 +1,36 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+try{
+if(sessionStorage.getItem('integration-test')==='restored'){
+check(window.impulsoNoFapSummary().restarts===1&&window.impulsoNoFapSummary().checkins.length===1,'Compromisso não restaurado');
+check(window.impulsoStatusXP()===56,'XP restaurado incorreto '+window.impulsoStatusXP());
+result('PASS: NoFap, recomeço, marcos, XP sem duplicação, radar, especializações, navegação, backup e restauração.');return;}
+check(window.impulsoStatusXP()===0,'Status inicial incorreto '+window.impulsoStatusXP());
+go('compromisso');$('nofap-panel').open=true;const d=new Date(Date.now()-8*86400000);$('nofap-start').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('nofap-form').requestSubmit();await wait(100);
+check(window.impulsoNoFapSummary().best===8&&window.impulsoStatusXP()===30,'Marcos não computados '+window.impulsoStatusXP());
+$('nofap-checkin').click();await wait(80);check(window.impulsoStatusXP()===38,'Prática não computada');
+$('nofap-checkin').click();await wait(80);check(window.impulsoStatusXP()===38,'Prática duplicada');
+window.confirm=()=>true;$('nofap-restart').click();await wait(80);check(window.impulsoStatusXP()===38&&window.impulsoNoFapSummary().current===0&&window.impulsoNoFapSummary().best===8,'Recomeço descontou XP ou perdeu marco');
+go('jogador');await wait(80);$('player-periods').querySelector('[data-period="1"]').click();
+check($('commitment-restarts').textContent==='1'&&$('commitment-marks').querySelectorAll('.is-restart').length===1,'Marca não chegou ao status');
+check($('specialization-list').children.length===6&&$('achievement-list').children.length===14,'Especializações ou conquistas ausentes');
+const value=name=>[...$('player-attributes').querySelectorAll('li')].find(x=>x.querySelector('strong').textContent===name).querySelector('progress').value;
+check(value('Disciplina')===100,'Radar não reconheceu compromisso');
+go('rotina');$('routine-name').value='Leitura';$('routine-form').requestSubmit();$('routine-list').querySelector('input').click();await wait(80);check(window.impulsoStatusXP()===38,'Disciplina duplicada');
+go('compras-conscientes');$('finance-review-today').click();await wait(80);check(window.impulsoStatusXP()===46,'Revisão financeira não computada');
+go('lancamentos');$('finance-type').value='expense';$('finance-type').dispatchEvent(new Event('change'));$('finance-category').value='reserva';$('finance-amount').value='100';$('finance-form').requestSubmit();await wait(80);check(window.impulsoStatusXP()===46,'Finanças duplicadas');
+go('conhecimento');$('knowledge-title').value='Fundamentos';$('knowledge-body').value='Prática de aprendizagem';$('knowledge-note-form').requestSubmit();await wait(80);check(window.impulsoStatusXP()===56,'Nota não computada '+window.impulsoStatusXP());
+$('flash-front').value='Pergunta';$('flash-back').value='Resposta';$('knowledge-card-form').requestSubmit();$('flash-reveal').click();$('flash-grade').querySelector('[data-grade="good"]').click();await wait(80);check(window.impulsoStatusXP()===56,'Conhecimento duplicado');
+go('jogador');await wait(80);check(value('Conhecimento')===100&&value('Finanças')===100,'Radar não integrado');
+check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+go('dados');let blob;const orig=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{blob=b;return orig(b)};HTMLAnchorElement.prototype.click=function(){};
+$('backup-download').click();check(blob instanceof Blob,'Backup falhou: '+$('backup-status').textContent);const normal=JSON.parse(await blob.text());check(!Object.hasOwn(normal,'nofap')&&!Object.hasOwn(normal,'spending'),'Privacidade perdida');
+$('backup-private').checked=true;$('backup-finance').checked=true;$('backup-download').click();const full=await blob.text(),data=JSON.parse(full);check(data.nofap.checkins.length===1&&data.spending.reviews.length===1,'Novos registros ausentes do backup');
+const dt=new DataTransfer();dt.items.add(new File([full],'backup.json',{type:'application/json'}));$('backup-file').files=dt.files;$('backup-file').dispatchEvent(new Event('change'));await wait(100);check(!$('backup-restore').disabled,'Backup rejeitado: '+$('backup-status').textContent);
+sessionStorage.setItem('integration-test','restored');$('backup-restore').click();await wait(700);result('FAIL: reload não ocorreu');
+}catch(e){result('FAIL: '+e.message+' '+e.stack);}
+});
+</script>

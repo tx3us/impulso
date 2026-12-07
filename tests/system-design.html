@@ -1,0 +1,22 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+try{
+await wait(100);
+check(document.documentElement.dataset.landing==='true'&&!$('mentor').hidden,'Entrada inválida');
+check($('mentor-action').getBoundingClientRect().bottom<=innerHeight-60||innerWidth>835,'Ação principal abaixo da área útil: '+$('mentor-action').getBoundingClientRect().bottom);
+check(!$('mentor-action').closest('details'),'Ação escondida');
+check($('mentor-mode').closest('details')&&!$('mentor-mode').closest('details').open,'Contexto não recolhido');
+check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+go('rotina');$('routine-name').value='Leitura';$('routine-form').requestSubmit();$('routine-list').querySelector('input').click();await wait(100);
+go('inicio');await wait(100);
+check($('system-xp').textContent===window.impulsoStatusXP()+' XP total'&&$('system-xp-bar').value===window.impulsoStatusXP()%100,'XP inicial desatualizado');
+go('compromisso');check(!$('compromisso').hidden&&$('mentor').hidden&&$('home-overview').hidden,'Compromisso não isolado');
+go('reflexao');check(!$('reflexao').hidden&&$('compromisso').hidden,'Reflexão não isolada');
+go('configuracoes');$('pref-themes').querySelector('[data-theme="light"]').click();check(document.documentElement.dataset.theme==='light','Tema alternativo não preservado');
+go('inicio');check(!$('favorite-panel').hidden&&!document.querySelector('.system-extra').hidden,'Atalhos indisponíveis');check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+result('PASS: hierarquia mobile, ação principal, XP vivo, abas, temas e atalhos.');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

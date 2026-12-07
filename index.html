@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Defina metas pessoais, acompanhe sua evolução e transforme o próximo passo em uma missão.">
+  <title>Impulso | Metas, missões e foco</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="interface.css">
+  <link rel="stylesheet" href="system-ui.css">
+<link rel="stylesheet" href="rank-ui.css">
+  <script src="storage.js" defer></script>
+  <script src="ranks.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="goals.js" defer></script>
+  <script src="daily.js" defer></script>
+  <script src="agenda.js" defer></script>
+  <script src="week.js" defer></script>
+  <script src="study.js" defer></script>
+  <script src="journey.js" defer></script>
+  <script src="discipline.js" defer></script>
+  <script src="gym.js" defer></script>
+  <script src="lifemap.js" defer></script>
+  <script src="challenges.js" defer></script>
+  <script src="nofap.js" defer></script>
+  <script src="care.js" defer></script>
+  <script src="finance.js" defer></script>
+  <script src="moneyplan.js" defer></script>
+  <script src="journal.js" defer></script>
+  <script src="reminders.js" defer></script>
+  <script src="preferences.js" defer></script>
+  <script src="career.js" defer></script>
+  <script src="knowledge.js" defer></script>
+  <script src="financialfuture.js" defer></script>
+  <script src="financecoach.js" defer></script>
+  <script src="spending.js" defer></script>
+  <script src="recovery.js" defer></script>
+  <script src="nativefiles.js" defer></script>
+  <script src="ritual.js" defer></script>
+  <script src="spiritual.js" defer></script>
+  <script src="backupcrypto.js" defer></script>
+  <script src="backup.js" defer></script>
+  <script src="autobackup.js" defer></script>
+  <script src="cloud.js" defer></script>
+  <script src="status.js" defer></script>
+  <script src="player.js" defer></script>
+  <script src="progress.js" defer></script>
+  <script src="navigation.js" defer></script>
+  <script src="shell.js" defer></script>
+  <script src="mobile.js" defer></script>
+  <script src="behavior.js" defer></script>
+  <script src="mentor.js" defer></script>
+  <script src="reflection.js" defer></script>
+  <script src="review.js" defer></script>
+  <script src="productivity.js" defer></script>
+  <script src="system-ui.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="Impulso, início">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 108 108" aria-hidden="true" focusable="false"><path fill="#081323" d="M0 0H108V108H0Z"/><path d="M54 10 94 33 94 75 54 98 14 75 14 33Z" fill="#101f3d" stroke="#486bbf" stroke-width="2"/><path d="M14 33 54 10 94 33M14 75 54 98 94 75" stroke="#72e5ff" stroke-width="2" fill="none"/><path d="M31 77 48 42 40 42 63 24 77 32 60 66 69 66 46 84Z" fill="#76e6ff"/><path d="M48 42 63 24 77 32 59 43 46 84 31 77Z" fill="#b7a8ff"/><path d="M24 54H30M78 54H84M54 15V20M54 88V93" stroke="#b0e6ff" stroke-width="2"/></svg></span>
+        <span class="brand-label">Impulso</span>
+      </a>
+      <nav class="app-nav" aria-label="Navegação principal">
+<a class="nav-link" href="#inicio" data-view="hoje"><span class="icon" aria-hidden="true">⌂</span><span>Hoje</span></a>
+<a class="nav-link" href="#missoes" data-view="executar"><span class="icon" aria-hidden="true">◴</span><span>Missões e foco</span></a>
+<a class="nav-link" href="#jogador" data-view="evolucao"><span class="icon" aria-hidden="true">◇</span><span>Evolução</span></a>
+<a class="nav-link" href="#mapa" data-view="jornada"><span class="icon" aria-hidden="true">◎</span><span>Projetos e metas</span></a>
+<a class="nav-link" href="#estudos" data-view="estudos"><span class="icon" aria-hidden="true">▤</span><span>Estudos</span></a>
+<a class="nav-link" href="#academia" data-view="academia"><span class="icon" aria-hidden="true">◈</span><span>Academia</span></a>
+<a class="nav-link" href="#financas" data-view="financas"><span class="icon" aria-hidden="true">$</span><span>Finanças</span></a>
+<a class="nav-link" href="#diario" data-view="diario"><span class="icon" aria-hidden="true">▧</span><span>Diário</span></a>
+<a class="nav-link" href="#configuracoes" data-view="dados"><span class="icon" aria-hidden="true">⚙</span><span>Meus dados</span></a></nav>
+      <p class="sidebar-foot"><span class="status-dot" aria-hidden="true"></span> Progresso pessoal</p>
+    </aside>
+    <main class="main-content" id="inicio"><section class="storage-warning" id="storage-warning" role="alert" hidden><strong>Atenção ao salvamento</strong><p id="storage-warning-text"></p><div class="form-actions"><button id="storage-retry" class="button button-primary" type="button">Tentar salvar novamente</button><button id="storage-open-backup" class="button button-ghost" type="button">Abrir backup</button></div></section>
+      <header class="topbar">
+        <span class="eyebrow">SISTEMA / IMPULSO</span>
+        <div class="header-status">
+          <span id="rank-label" class="rank-badge">Rank E</span>
+          <time id="today-date" class="date-label"></time>
+        </div>
+      </header>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <h1 id="welcome-title">Sua jornada</h1>
+          <p>Um passo de cada vez.</p>
+        </div>
+        <a href="#jogador" class="system-profile" aria-label="Abrir meu status"><div class="system-rank"><span>RANK</span><strong id="system-rank">E</strong></div><div class="system-profile-copy"><div class="system-profile-head"><strong id="system-level">Nível 1</strong><span id="system-xp">0 XP total</span></div><progress id="system-xp-bar" class="daily-progress" max="100" value="0" aria-label="XP do nível atual"></progress><div class="system-profile-meta"><span id="system-next">0 / 100 XP</span><span id="system-rank-next">Rank D · 200 XP</span></div></div></a><details class="system-extra"><summary>Atalhos de missão e retomada</summary><div class="next-action">
+          <div>
+            <span class="next-action-kicker">Próxima ação</span>
+            <strong id="next-mission-name">Escolha a primeira missão</strong>
+            <p id="next-mission-step">Dê um nome ao que você quer fazer hoje.</p>
+          </div>
+          <a id="next-mission-action" class="button button-primary next-action-button" href="#task-title">Criar missão</a>
+          <a class="home-restart data-link" href="#sprint-toggle">Pouca energia? Comece com 5 minutos</a> <a class="home-restart data-link" href="#disciplina">Meus planos de disciplina</a> <a class="home-restart data-link" href="#autocuidado">Autocuidado</a> <a class="home-restart data-link" href="#compromisso">Compromisso</a>
+        </div></details>
+      </section>
+      <noscript>
+        <p class="card">Ative o JavaScript para registrar suas missões e usar o temporizador.</p>
+      </noscript>
+      <section id="home-overview" class="home-overview" aria-label="Resumo de hoje">
+<a class="home-stat" href="#missoes"><span class="home-stat-icon" aria-hidden="true">✓</span><span><small>Missões concluídas</small><strong id="home-missions">0</strong></span><span class="home-arrow" aria-hidden="true">›</span></a>
+<a class="home-stat" href="#rotina"><span class="home-stat-icon" aria-hidden="true">◈</span><span><small>Hábitos de hoje</small><strong id="home-habits">0 de 0</strong></span><span class="home-arrow" aria-hidden="true">›</span></a>
+<a class="home-stat" href="#foco"><span class="home-stat-icon" aria-hidden="true">◴</span><span><small>Sessões de foco</small><strong id="home-focus">0</strong></span><span class="home-arrow" aria-hidden="true">›</span></a>
+<span id="home-xp" hidden>Nível 1</span></section>
+<section id="favorite-panel" class="favorite-panel" aria-labelledby="favorites-heading"><header><h2 id="favorites-heading">Meus atalhos</h2><a href="#configuracoes" class="data-link">Personalizar</a></header><div id="favorite-links" class="favorite-links"></div></section>
+<header id="section-heading" class="screen-heading" hidden><h1 id="screen-title"></h1><p id="screen-description"></p></header>
+      <section class="card reminder-card" id="reminder-notices" hidden aria-live="polite"><h2>Lembretes de agora</h2><ul id="reminder-notice-list" class="study-courses"></ul></section>
+<div class="dashboard">
+<section id="reflexao" class="card reflection-card" aria-labelledby="reflection-heading"><div><span class="agenda-kicker">FÉ E REFLEXÃO · HOJE</span><h2 id="reflection-heading">Uma palavra para o caminho</h2><p id="reflection-verse"></p><p id="reflection-ref" class="card-kicker"></p><p id="reflection-thought"></p></div><a class="button button-ghost" href="#journey-checkin">Refletir no check-in</a> <a class="button button-ghost" href="#diario">Abrir diário</a><div class="spiritual-panel" id="spiritual-practice"><div class="spiritual-summary"><div class="agenda-stat"><span>Leitura e reflexão</span><strong id="spiritual-read-status">—</strong></div><div class="agenda-stat"><span>Meditação hoje</span><strong id="spiritual-minutes">0 min</strong></div></div><button id="spiritual-read" type="button" class="button button-ghost" aria-pressed="false">Registrar leitura ou reflexão bíblica</button><details class="player-method" id="spiritual-meditation"><summary>Momento de silêncio e meditação</summary><p class="card-kicker">Escolha um local tranquilo, respire naturalmente e volte sua atenção à oração, à leitura ou ao momento presente. Se preferir, encerre antes do tempo.</p><label class="form-field"><span>Duração</span><select id="spiritual-duration"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="15">15 minutos</option></select></label><div class="spiritual-timer"><strong id="spiritual-clock">10:00</strong><p id="spiritual-timer-state" class="card-kicker">Pronto para começar</p><div class="form-actions"><button id="spiritual-start" type="button" class="button button-primary">Começar</button><button id="spiritual-reset" type="button" class="button button-ghost">Reiniciar</button><button id="spiritual-record" type="button" class="button button-primary" hidden>Registrar prática concluída</button></div></div><button id="spiritual-undo" type="button" class="button button-ghost" hidden>Corrigir tempo registrado hoje</button><p class="card-kicker">O temporizador pausa ao sair da tela ou deixar o app em segundo plano. A prática só conta quando confirmada. Não é necessário atingir uma duração específica todos os dias.</p></details><div class="finance-panel"><h3>Gratidão</h3><p id="spiritual-gratitude" class="card-kicker"></p><button id="spiritual-journal" type="button" class="button button-ghost">Registrar no diário de hoje</button></div><details class="player-method"><summary>Histórico de práticas</summary><p id="spiritual-history-empty" class="card-kicker">Ainda não há registros.</p><ul id="spiritual-history" class="study-logs"></ul></details><p id="spiritual-status" class="backup-status" role="status"></p><p class="card-kicker">Reflexões bíblicas são paráfrases identificadas pela referência, não transcrições de uma tradução. O XP de reflexão é compartilhado com o diário e o encerramento. Não há pontuação por quantidade de orações, crença ou tempo de meditação. Backup opcional junto ao diário.</p></div></section>
+<section id="ritual" class="card ritual-card" aria-labelledby="ritual-heading"><header class="agenda-header"><div><span class="agenda-kicker">COMECE COM INTENÇÃO</span><h2 id="ritual-heading">Meu dia</h2><p id="ritual-date" class="card-kicker"></p></div><span id="ritual-state" class="mentor-energy">Dia por organizar</span></header>
+<div id="ritual-carry" class="finance-panel" hidden><span class="agenda-kicker">PRÓXIMO PASSO ANOTADO</span><strong id="ritual-carry-text"></strong><p id="ritual-carry-date" class="card-kicker"></p><button id="ritual-carry-action" type="button" class="button button-ghost">Preparar missão</button></div>
+<div class="ritual-stats"><div class="agenda-stat"><span>Prioridades abertas</span><strong id="ritual-open-count">0 / 3</strong></div><div class="agenda-stat"><span>Agenda concluída</span><strong id="ritual-agenda-count">0 / 0</strong></div><div class="agenda-stat"><span>Tempo estimado de prioridades</span><strong id="ritual-time">—</strong></div></div>
+<div class="finance-panel"><h3>Início do dia</h3><ul id="ritual-priorities" class="study-logs"></ul><p id="ritual-capacity" class="card-kicker"></p><a href="#produtividade" class="button button-ghost">Organizar prioridades</a><label class="form-field"><span>Ritmo desejado</span><select id="ritual-mode"><option value="balanced">Equilíbrio</option><option value="learning">Aprendizado</option><option value="gentle">Ritmo leve</option></select></label><button id="ritual-start" type="button" class="button button-primary">Iniciar meu dia</button><a href="#reflexao" class="button button-ghost">Momento de fé e reflexão</a><p class="card-kicker">Escolha o ritmo e o mentor adaptará suas sugestões. Não altera seus compromissos nem inicia temporizadores.</p></div>
+<details class="player-method" id="ritual-evening"><summary>Encerramento e preparação de amanhã</summary><div class="ritual-stats"><div class="agenda-stat"><span>Missões concluídas</span><strong id="ritual-missions-done">0</strong></div><div class="agenda-stat"><span>Foco registrado</span><strong id="ritual-focus-done">0 min</strong></div><div class="agenda-stat"><span>Estudo registrado</span><strong id="ritual-study-done">0 min</strong></div><div class="agenda-stat"><span>Hábitos registrados</span><strong id="ritual-habits-done">0 / 0</strong></div></div><p id="ritual-close-note" class="card-kicker"></p><label class="form-field"><span>Uma próxima ação para amanhã (opcional)</span><textarea id="ritual-tomorrow" rows="2" maxlength="160" placeholder="Um passo pequeno e possível"></textarea></label><div class="form-actions"><button id="ritual-close" type="button" class="button button-primary">Encerrar meu dia</button><button id="ritual-reopen" type="button" class="button button-ghost" hidden>Reabrir dia</button><a href="#diario" class="button button-ghost">Escrever no diário</a></div></details>
+<details class="player-method"><summary>Histórico dos últimos registros</summary><ul id="ritual-history" class="study-logs"></ul></details><p id="ritual-status" class="backup-status" role="status"></p><p class="card-kicker">O encerramento integra o XP diário de reflexão, sem duplicar os pontos do diário. Reabrir corrige esse registro. Nenhum dia é encerrado automaticamente. Inclua o diário e ritual no backup se quiser exportar suas anotações.</p></section>
+<section id="mentor" class="card mentor-card" aria-labelledby="mentor-heading">
+  <header class="agenda-header"><div><span class="agenda-kicker">BÚSSOLA DO DIA</span><h2 id="mentor-heading">Mentor pessoal</h2><p class="card-kicker">Uma próxima ação baseada nos seus registros e no ritmo escolhido.</p></div><span class="mentor-energy" id="mentor-energy">Sem check-in hoje</span></header>
+  <div class="mentor-context" aria-label="Contexto de hoje"><div class="agenda-stat"><span>Prioridades abertas</span><strong id="mentor-context-priorities">0 de 3</strong></div><div class="agenda-stat"><span>Até próximo bloco</span><strong id="mentor-context-gap">—</strong></div><div class="agenda-stat"><span>Revisões disponíveis</span><strong id="mentor-context-review">0</strong></div><div class="agenda-stat"><span>Contas a conferir</span><strong id="mentor-context-bills">0</strong></div></div>
+<label class="form-field mentor-mode"><span>Como quer conduzir o dia?</span><select id="mentor-mode"><option value="balanced">Equilíbrio e prioridades</option><option value="learning">Priorizar aprendizado</option><option value="gentle">Ritmo leve e retomada</option></select></label>
+<div class="mentor-main"><div class="mentor-action-copy"><span class="agenda-kicker" id="mentor-kind">COMEÇO</span><h3 id="mentor-action-title">Escolha uma prioridade</h3><p id="mentor-action-detail"></p><p id="mentor-why" class="mentor-why"></p><p id="mentor-pattern" hidden></p></div><div class="mentor-buttons"><button id="mentor-action" class="button button-primary" type="button">Abrir</button><button id="mentor-skip" type="button" class="button button-ghost" hidden>Outra sugestão</button></div></div>
+  <details id="mentor-alternatives-wrap" class="player-method" hidden><summary>Outras possibilidades, se houver espaço no seu dia</summary><ul id="mentor-alternatives" class="study-courses"></ul></details>
+  <footer class="mentor-footer"><a href="#journey-checkin" class="data-link">Atualizar energia de hoje</a><button type="button" id="mentor-refresh" class="button button-ghost agenda-small">Revisar sugestões</button><span id="mentor-updated" class="card-kicker" role="status"></span></footer>
+  <details class="player-method"><summary>Como o mentor decide</summary><p class="card-kicker">Sugestões por regras locais. Nenhuma tarefa é criada ou concluída automaticamente. Você decide o ritmo e pode revisar as sugestões.</p></details>
+</section>
+                        <section id="desafios" class="card challenge-card" aria-labelledby="challenge-heading">
+<header class="agenda-header"><div><span class="agenda-kicker">MISSÕES SEMANAIS</span><h2 id="challenge-heading">Desafios pessoais</h2><p class="card-kicker">Escolha um desafio possível de sete dias. O progresso vem das atividades registradas.</p></div><a class="button button-ghost" href="#jogador">Meu jogador</a></header>
+<div class="study-stats"><div class="agenda-stat"><span>Em andamento</span><strong id="challenge-active">0</strong></div><div class="agenda-stat"><span>Medalhas</span><strong id="challenge-earned">0</strong></div><div class="agenda-stat"><span>Desafios simultâneos</span><strong>Até 3</strong></div></div>
+<div class="study-layout"><div><h3 class="study-subhead">Meus desafios</h3><p id="challenge-empty" class="agenda-empty">Escolha um desafio para começar.</p><ul id="challenge-list" class="study-courses"></ul></div>
+<form id="challenge-form" class="agenda-form"><h3 id="challenge-form-title">Novo desafio de 7 dias</h3><label class="form-field" for="challenge-title"><span>Nome (opcional)</span><input id="challenge-title" maxlength="100" placeholder="Ex.: Semana de aprendizado"></label>
+<label class="form-field" for="challenge-type"><span>Tipo</span><select id="challenge-type"><option value="missions">Missões concluídas</option><option value="focus">Sessões de foco</option><option value="study">Minutos de estudo</option><option value="gym">Dias de treino registrados</option><option value="habits">Hábitos concluídos</option><option value="discipline">Dias de disciplina praticada</option></select></label>
+<label class="form-field" for="challenge-target"><span>Meta (<span id="challenge-unit">missões</span>)</span><input id="challenge-target" type="number" min="1" max="100" step="1" required></label><label class="form-field" for="challenge-start"><span>Início</span><input id="challenge-start" type="date" required></label><div class="form-actions"><button id="challenge-submit" class="button button-primary" type="submit">Aceitar desafio</button><button id="challenge-cancel" class="button" type="button" hidden>Cancelar</button></div></form></div>
+<p id="challenge-status" class="backup-status" role="status"></p><p class="card-kicker">Medalhas simbólicas ficam registradas após o objetivo alcançado. Não há perda de XP ao encerrar um desafio.</p></section>
+<section id="jogador" class="card player-card" aria-labelledby="player-heading">
+          <header class="agenda-header"><div><span class="agenda-kicker">PERFIL DE EVOLUÇÃO</span><h2 id="player-heading">Seu jogador</h2><p class="card-kicker">Atributos de atividade, conquistados na vida real.</p></div><a href="#progresso" class="button button-ghost">Ver progresso</a></header>
+          <div class="player-layout">
+            <div class="player-profile">
+              <div class="player-profile-top"><div class="player-rank"><span>RANK</span><strong id="player-rank">E</strong></div><div><span id="player-level" class="agenda-kicker">Nível 1</span><h3 id="player-title">Aprendiz</h3><p class="card-kicker" id="player-active">0 / 7 dias ativos</p></div></div>
+              <div class="player-xp-line"><span>Experiência</span><strong id="player-xp">0 / 100 XP</strong></div><progress id="player-xp-bar" class="daily-progress" value="0" max="100" aria-label="XP do nível"></progress><details class="player-method rank-roadmap" id="rank-roadmap"><summary>Classificação · 6 ranks</summary><p class="card-kicker">E até S. Cada nível exige 100 XP. A cor muda automaticamente conforme o total registrado, inclusive quando você corrige um registro. Não há limite de nível no rank S.</p><p id="rank-roadmap-next"></p><progress id="rank-roadmap-progress" class="daily-progress" max="100" value="0"></progress><ol id="rank-ladder"></ol></details>
+              <div class="player-radar-wrap"><svg id="player-radar" viewBox="-32 -8 424 296" role="img" aria-label="Gráfico radar de oito atributos"></svg></div>
+              <div class="player-legend"><span><i></i> Período atual</span><span><i></i> Período anterior</span></div>
+              <div id="player-periods" class="journey-energy" role="group" aria-label="Período dos atributos"><button class="button" type="button" data-period="1" aria-pressed="false">Hoje</button><button class="button" type="button" data-period="7" aria-pressed="true">7 dias</button><button class="button" type="button" data-period="30" aria-pressed="false">30 dias</button></div>
+              <p id="player-period-label" class="card-kicker"></p>
+            </div>
+            <div class="player-details"><h3>Meus atributos</h3><p class="card-kicker">Pontuação / 100 e variação em relação ao período anterior.</p><ul id="player-attributes" class="player-attributes"></ul><p id="player-empty" class="card-kicker">Seu radar começa a ganhar forma conforme você registra atividades.</p></div>
+          </div>
+          <details class="player-method attribute-settings"><summary>De onde vem meu XP? <strong id="status-total">0 XP</strong></summary><ul id="status-breakdown" class="study-courses"></ul><p class="card-kicker">O XP deriva de atividades registradas, não da abertura de telas, valor gasto ou quantidade ingerida. Descanso e recomeços não descontam pontos. Corrigir ou excluir registros pode alterar o total.</p></details>
+<details class="player-method"><summary>Como os atributos são calculados?</summary><p>Disciplina: hábitos ou dias de prática. Foco: minutos de sessões de foco. Conhecimento: maior percentual entre minutos de estudo e dias de prática, anotação ou revisão. Treino: maior percentual entre minutos planejados concluídos e proporção de dias com treino registrado na academia. Produtividade: missões e blocos concluídos (sem descanso), ou dias de avanço em objetivos. Autocuidado e finanças: proporção de dias com registros de cuidado e reserva ou revisão financeira, respectivamente. Consistência: dias ativos nos módulos. O radar mede registros de atividade, não habilidades reais. Pontuações limitadas a 100. Os indicadores não medem força muscular, resistência física, inteligência nem valor pessoal. Dias de descanso podem reduzir a média do período, sem penalidade de XP.</p></details>
+<details class="player-method attribute-settings"><summary>Personalizar referências dos atributos</summary>
+<p>Escolha metas diárias realistas. A mesma referência será usada para os períodos atual e anterior; consistência é a proporção de dias ativos.</p>
+<form id="attribute-target-form" class="attribute-target-grid">
+<label class="form-field" for="target-disciplina"><span>Hábitos/dia</span><input type="number" id="target-disciplina" min="1" max="30" step="1" required></label>
+<label class="form-field" for="target-foco"><span>Foco (min/dia)</span><input type="number" id="target-foco" min="1" max="720" step="1" required></label>
+<label class="form-field" for="target-conhecimento"><span>Estudo (min/dia)</span><input type="number" id="target-conhecimento" min="1" max="720" step="1" required></label>
+<label class="form-field" for="target-treino"><span>Treino (min/dia)</span><input type="number" id="target-treino" min="1" max="720" step="1" required></label>
+<label class="form-field" for="target-produtividade"><span>Ações/dia</span><input type="number" id="target-produtividade" min="1" max="100" step="1" required></label>
+<div class="form-actions"><button type="submit" class="button button-primary">Salvar</button><button type="button" id="target-defaults" class="button">Padrão</button></div></form><p id="target-status" class="backup-status" role="status"></p></details>
+<details class="player-method" id="status-compromisso"><summary>Marcos pessoais · discreto</summary><p class="card-kicker">O melhor período preserva os marcos já alcançados. As marcas de recomeço são informativas, sem penalidade. Apenas seus registros locais.</p><div class="study-stats"><div class="agenda-stat"><span>Período atual</span><strong id="commitment-current">—</strong></div><div class="agenda-stat"><span>Melhor período</span><strong id="commitment-best">—</strong></div><div class="agenda-stat"><span>Recomeços registrados</span><strong id="commitment-restarts">0</strong></div></div><div id="commitment-milestones" class="achievement-grid"></div><div id="commitment-marks" class="commitment-marks"></div><p class="card-kicker">◆ Recomeço registrado · últimos 30 dias. O contador pode ser apagado; nesse caso os marcos derivados também serão removidos.</p><a href="#compromisso" class="button button-ghost">Abrir compromisso</a></details>
+<section id="player-strategy" class="player-method player-strategy" aria-labelledby="strategy-title"><span class="agenda-kicker">ANÁLISE INDIVIDUAL</span><h3 id="strategy-title">Minha estratégia de evolução</h3><p class="card-kicker" id="strategy-period"></p><div class="strategy-grid"><div><span class="agenda-kicker">PONTO FORTE</span><strong id="strategy-strength">Em descoberta</strong><p id="strategy-strength-note" class="card-kicker"></p></div><div><span class="agenda-kicker">EVOLUÇÃO</span><strong id="strategy-growth">Em descoberta</strong><p id="strategy-growth-note" class="card-kicker"></p></div></div><div class="strategy-next"><div><span class="agenda-kicker">PRÓXIMO TREINO</span><strong id="strategy-action-title">Escolha uma área</strong><p id="strategy-action-note" class="card-kicker"></p></div><a id="strategy-action" class="button button-ghost" href="#ritual">Organizar dia</a></div><p class="card-kicker">Baseado nos seus registros e referências do radar. Não é uma avaliação de talento, nem uma competição com outras pessoas.</p></section><div class="achievement-section"><header class="agenda-header"><div><span class="agenda-kicker">PROGRESSO POR ÁREA</span><h3>Especializações</h3><p class="card-kicker">Níveis de experiência por registros, não habilidades reais.</p></div></header><div id="specialization-list" class="achievement-grid"></div></div>
+<div class="achievement-section"><header class="agenda-header"><div><span class="agenda-kicker">MARCOS DA JORNADA</span><h3>Conquistas</h3><p class="card-kicker">Reconhecimento pelo que você fez, sem prêmios aleatórios.</p></div><strong id="achievement-count">0 / 6</strong></header><ul id="achievement-list" class="achievement-grid"></ul><p class="card-kicker">Marcos calculados a partir dos registros atuais; excluir registros pode alterar os resultados.</p></div>
+        </section>
+        <section class="card map-card" id="mapa" aria-labelledby="map-heading">
+<header class="agenda-header"><div><span class="agenda-kicker">VISÃO DE FUTURO</span><h2 id="map-heading">Mapa da vida</h2><p class="card-kicker">Conecte seus sonhos de longo prazo às ações que você pode realizar hoje.</p></div><a href="#project-list" class="button button-ghost">Meus projetos</a></header>
+<div class="study-stats"><div class="agenda-stat"><span>Objetivos no mapa</span><strong id="map-total">0</strong></div><div class="agenda-stat"><span>Objetivos concluídos</span><strong id="map-done">0</strong></div><div class="agenda-stat"><span>Vinculados a projetos</span><strong id="map-linked">0</strong></div></div>
+<div id="map-filters" class="journey-energy" role="group" aria-label="Filtrar horizontes"><button type="button" class="button" data-horizon="all" aria-pressed="true">Todos</button><button type="button" class="button" data-horizon="30">30 dias</button><button type="button" class="button" data-horizon="90">90 dias</button><button type="button" class="button" data-horizon="365">1 ano</button><button type="button" class="button" data-horizon="1825">5 anos</button></div>
+<div id="map-lanes" class="map-lanes"></div>
+<form id="map-form" class="agenda-form map-form"><h3 id="map-form-title">Novo objetivo</h3><div class="map-fields">
+<label class="form-field" for="map-title"><span>O que quero alcançar?</span><input id="map-title" required maxlength="100" placeholder="Ex.: Construir meu portfólio"></label>
+<label class="form-field" for="map-horizon"><span>Horizonte</span><select id="map-horizon"><option value="30">30 dias</option><option value="90">90 dias</option><option value="365">1 ano</option><option value="1825">5 anos</option></select></label>
+<label class="form-field" for="map-area"><span>Área da vida</span><select id="map-area"><option value="carreira">Carreira</option><option value="estudos">Estudos</option><option value="saude">Saúde e treino</option><option value="pessoal">Vida pessoal</option><option value="financas">Finanças</option></select></label>
+<label class="form-field" for="map-deadline"><span>Data de referência</span><input type="date" id="map-deadline" required></label>
+<label class="form-field" for="map-project"><span>Vincular a um projeto (opcional)</span><select id="map-project"></select></label>
+<label class="form-field" for="map-next"><span>Próximo passo</span><input id="map-next" maxlength="180" placeholder="Ex.: Escolher meu primeiro projeto"></label>
+<label class="form-field map-full" for="map-why"><span>Por que isso importa?</span><textarea id="map-why" maxlength="240" rows="2" placeholder="O significado desse objetivo para mim"></textarea></label></div><div class="form-actions"><button type="submit" id="map-submit" class="button button-primary">Adicionar objetivo</button><button type="button" id="map-cancel" class="button" hidden>Cancelar</button></div></form>
+<p id="map-status" class="backup-status" role="status"></p><p class="card-kicker">Datas são referências ajustáveis, não punições. O progresso do projeto vinculado é exibido automaticamente; você decide quando o objetivo foi alcançado.</p>
+</section>
+<section class="card journey-card" id="jornada" aria-labelledby="journey-title">
+          <header class="agenda-header"><div><span class="agenda-kicker">SEU NORTE</span><h2 id="journey-title">Minha jornada</h2><p class="card-kicker">Avance nos seus objetivos, inclusive nos dias em que começar parece difícil.</p></div><a class="button button-ghost" href="#agenda">Planejar meu dia</a></header>
+          <div class="journey-top">
+            <form id="journey-checkin" class="journey-panel"><h3>Como está sua energia hoje?</h3><div id="journey-energy" class="journey-energy" role="group" aria-label="Energia de hoje"><button type="button" class="button" data-energy="low" aria-pressed="false">Baixa</button><button type="button" class="button" data-energy="medium" aria-pressed="true">Moderada</button><button type="button" class="button" data-energy="high" aria-pressed="false">Alta</button></div><p id="journey-guide" class="journey-guide" aria-live="polite"></p><label class="form-field" for="journey-note"><span>O que pode ajudar? (opcional)</span><textarea id="journey-note" maxlength="240" rows="2" placeholder="Um passo possível ou algo de que preciso"></textarea></label><button type="submit" class="button">Salvar check-in</button><p id="journey-checkin-saved" class="card-kicker"></p></form>
+            <div class="journey-panel sprint-panel"><span class="agenda-kicker">MODO RETOMADA</span><h3>Só cinco minutos</h3><strong id="sprint-clock" role="timer" class="sprint-clock">05:00</strong><p id="sprint-message" class="card-kicker" aria-live="polite">Um pequeno começo vale mais que um plano perfeito.</p><div class="form-actions"><button id="sprint-toggle" class="button button-primary" type="button">Começar</button><button id="sprint-reset" class="button" type="button">Reiniciar</button></div><p class="card-kicker">Sem perda de pontos. Pare quando precisar.</p></div>
+          </div>
+          <div class="study-stats"><div class="agenda-stat"><span>Projetos</span><strong id="journey-project-count">0</strong></div><div class="agenda-stat"><span>Etapas realizadas</span><strong id="journey-step-count">0 / 0</strong></div><div class="agenda-stat"><span>Vitórias reconhecidas</span><strong id="win-total">0</strong></div></div>
+          <div class="study-layout"><div><h3 class="study-subhead">Meus grandes projetos</h3><p id="project-empty" class="agenda-empty">Escolha um objetivo importante e divida em passos menores.</p><ul id="project-list" class="study-courses"></ul></div>
+            <form id="project-form" class="agenda-form"><h3>Definir meu projeto</h3><label class="form-field" for="project-title"><span>Objetivo</span><input id="project-title" required maxlength="100" placeholder="Ex.: Construir meu portfólio"></label><label class="form-field" for="project-area"><span>Área</span><select id="project-area"><option value="carreira">Carreira</option><option value="estudos">Estudos</option><option value="saude">Saúde e treino</option><option value="pessoal">Pessoal</option><option value="financas">Finanças</option></select></label><label class="form-field" for="project-why"><span>Por que isso importa para mim?</span><textarea id="project-why" maxlength="240" rows="2"></textarea></label><label class="form-field" for="project-deadline"><span>Prazo (opcional)</span><input id="project-deadline" type="date"></label><div class="form-actions"><button id="project-submit" type="submit" class="button button-primary">Criar projeto</button><button id="project-cancel" type="button" class="button" hidden>Cancelar</button></div></form>
+          </div>
+          <div class="journey-top">
+            <div class="journey-panel"><h3>Pequenas vitórias</h3><p class="card-kicker">Registre algo que você fez, aprendeu ou superou. Não precisa ser grandioso.</p><form id="win-form" class="journey-step-form"><input id="win-title" maxlength="180" required aria-label="Vitória de hoje" placeholder="Hoje consegui..."><button class="button button-primary" type="submit">Registrar</button></form><p id="win-empty" class="card-kicker">Suas vitórias aparecerão aqui.</p><ul id="win-list" class="study-logs"></ul></div>
+            <div class="journey-panel"><h3>Círculo de apoio</h3><p class="card-kicker">Guarde pessoas, grupos e comunidades que ajudam você a evoluir. Priorize relações reais e saudáveis.</p><form id="circle-form" class="agenda-form"><label class="form-field" for="circle-name"><span>Pessoa ou comunidade</span><input id="circle-name" required maxlength="100" placeholder="Ex.: Grupo de estudos"></label><label class="form-field" for="circle-link"><span>Link HTTPS (opcional)</span><input id="circle-link" type="url" maxlength="500" placeholder="https://"></label><label class="form-field" for="circle-intent"><span>Como me ajuda?</span><input id="circle-intent" maxlength="180" placeholder="Ex.: Estudar juntos semanalmente"></label><button type="submit" class="button">Adicionar ao círculo</button></form><p id="circle-empty" class="card-kicker">Nenhum contato ou grupo adicionado.</p><ul id="circle-list" class="study-logs"></ul></div>
+          </div><p id="journey-status" class="backup-status" role="status"></p><p class="card-kicker">Este painel é uma ferramenta de organização pessoal, não uma avaliação de saúde. Seus registros ficam neste dispositivo.</p>
+        </section>
+        <section class="card agenda-card" id="agenda" aria-labelledby="agenda-heading">
+          <header class="agenda-header">
+            <div><span class="agenda-kicker">SEU DIA EM FOCO</span><h2 id="agenda-heading">Meu dia</h2><p class="card-kicker">Transforme seus horários em ações concretas.</p></div>
+            <div class="agenda-navigation" aria-label="Navegar pela agenda">
+              <button id="agenda-prev" type="button" class="button button-ghost" aria-label="Dia anterior">‹</button>
+              <input id="agenda-date" type="date" aria-label="Data da agenda">
+              <button id="agenda-next" type="button" class="button button-ghost" aria-label="Próximo dia">›</button>
+              <button id="agenda-today" type="button" class="button">Hoje</button>
+            </div>
+          </header>
+          <div class="agenda-summary">
+            <div class="agenda-now"><span class="agenda-kicker">PRÓXIMO PASSO</span><strong id="agenda-next-name">Planeje seu dia</strong><span id="agenda-next-meta">Adicione seu primeiro bloco de tempo.</span></div>
+            <div class="agenda-stat"><span>Blocos concluídos</span><strong id="agenda-count">0 / 0</strong><progress id="agenda-progress" class="daily-progress" max="1" value="0" aria-label="Blocos concluídos"></progress></div>
+            <div class="agenda-stat"><span>Tempo planejado</span><strong id="agenda-time">0min</strong><small>Soma dos blocos</small></div>
+          </div>
+          <div class="agenda-layout">
+            <div class="agenda-timeline">
+              <h3 id="agenda-day-label">Hoje</h3><div id="agenda-breakdown" class="agenda-breakdown" aria-label="Tempo planejado por área" hidden></div>
+              <ul id="agenda-list" class="agenda-list" aria-label="Blocos de tempo"></ul>
+              <div id="agenda-empty" class="agenda-empty"><span aria-hidden="true" class="empty-mark">◷</span><strong>Nenhum bloco neste dia</strong><p>Planeje estudos, trabalho, treino ou um momento de descanso.</p></div>
+            </div>
+            <form id="agenda-form" class="agenda-form" aria-labelledby="agenda-form-title">
+              <h3 id="agenda-form-title">Novo bloco</h3>
+              <label class="form-field" for="agenda-title"><span>O que você vai fazer?</span><input id="agenda-title" maxlength="100" required placeholder="Ex.: Estudar programação"></label>
+              <label class="form-field" for="agenda-category"><span>Área da vida</span><select id="agenda-category"><option value="estudos">Estudos</option><option value="trabalho">Trabalho</option><option value="treino">Treino</option><option value="pessoal">Pessoal</option><option value="descanso">Descanso</option><option value="financas">Finanças</option></select></label>
+              <label class="form-field" for="agenda-form-date"><span>Data de início</span><input id="agenda-form-date" type="date" required></label>
+              <div class="agenda-time-fields"><label class="form-field" for="agenda-start"><span>Início</span><input id="agenda-start" type="time" required></label><label class="form-field" for="agenda-end"><span>Fim</span><input id="agenda-end" type="time" required></label></div>
+              <label class="form-field" for="agenda-repeat"><span>Repetição</span><select id="agenda-repeat"><option value="once">Somente uma vez</option><option value="daily">Todos os dias</option><option value="weekdays">Segunda a sexta</option></select></label>
+              <div class="form-actions"><button id="agenda-submit" class="button button-primary" type="submit">Adicionar bloco</button><button id="agenda-cancel" type="button" class="button" hidden>Cancelar</button></div>
+            </form>
+          </div>
+          <p id="agenda-status" class="backup-status" role="status"></p>
+        </section>
+
+                <section id="relatorio" class="card review-card" aria-labelledby="review-title"><header class="agenda-header"><div><span class="agenda-kicker">OLHAR PARA O CAMINHO</span><h2 id="review-title">Revisão de evolução</h2><p class="card-kicker">Compare seus registros, reconheça o que funcionou e escolha o próximo passo.</p></div><a href="#diario" class="button button-ghost">Escrever reflexão</a></header>
+<div class="review-controls"><div id="review-periods" class="journey-energy" role="group" aria-label="Período"><button type="button" class="button" data-review-period="7" aria-pressed="true">7 dias</button><button type="button" class="button" data-review-period="30" aria-pressed="false">30 dias</button></div><div class="form-actions"><button id="review-prev" type="button" class="button button-ghost">Anterior</button><button id="review-today" type="button" class="button button-ghost">Atual</button><button id="review-next" type="button" class="button button-ghost">Próximo</button></div></div><div><h3 id="review-range"></h3><p id="review-previous-range" class="card-kicker"></p></div>
+<div class="review-stats"><div class="agenda-stat"><span>Dias ativos</span><strong id="review-active">0 / 7</strong></div><div class="agenda-stat"><span>Missões</span><strong id="review-missions">0</strong></div><div class="agenda-stat"><span>Foco</span><strong id="review-focus">0 min</strong></div><div class="agenda-stat"><span>Estudos</span><strong id="review-study">0 min</strong></div></div>
+<div class="finance-panel"><h3>Calendário de atividade</h3><div id="review-calendar" class="review-calendar"></div><p class="card-kicker">Destaque: dia com alguma atividade registrada. Um dia sem registro não significa falta de progresso.</p></div>
+<div class="review-comparison"><h3>Comparação por área</h3><div class="player-legend"><span><i></i> Período atual</span><span><i></i> Período anterior</span></div><ul id="review-metrics" class="review-metrics"></ul></div><div class="finance-panel"><h3>Próximos passos possíveis</h3><ul id="review-suggestions" class="study-courses"></ul></div><p class="card-kicker">Períodos móveis de 7 ou 30 dias, terminando na data indicada. As sugestões são regras locais, sem diagnóstico ou previsão. O relatório usa registros atuais e não guarda versões antigas; corrigir registros altera a comparação. O contador pessoal não é exibido individualmente; práticas registradas podem integrar os totais de disciplina.</p><details class="player-method behavior-card" id="behavior-analysis"><summary>Inteligência comportamental</summary><p class="card-kicker" id="behavior-range"></p><h3>Quando minhas sessões de foco terminam?</h3><div class="study-stats"><div class="agenda-stat"><span>Registros de foco</span><strong id="behavior-sessions">0</strong></div><div class="agenda-stat"><span>Dias com sessões</span><strong id="behavior-days">0</strong></div><div class="agenda-stat"><span>Faixa mais registrada</span><strong id="behavior-window">—</strong></div></div><div id="behavior-bands" class="behavior-bands"></div><p id="behavior-window-note" class="card-kicker"></p><h3>Consistência e retomada</h3><div class="study-stats"><div class="agenda-stat"><span>Últimos 7 dias completos</span><strong id="behavior-active-week">0 / 7</strong></div><div class="agenda-stat"><span>7 dias anteriores</span><strong id="behavior-active-prev">0 / 7</strong></div><div class="agenda-stat"><span>Práticas de disciplina</span><strong id="behavior-acted">0</strong></div><div class="agenda-stat"><span>Retomadas registradas</span><strong id="behavior-restarts">0</strong></div></div><p class="card-kicker">Dias sem registros não significam dias improdutivos. As retomadas são declarações suas, não uma detecção automática de procrastinação.</p><h3>Hábitos para reconsiderar</h3><p class="card-kicker">Hábitos com registro anterior e sem marcação nos últimos sete dias completos ou hoje. Revise apenas os que ainda fazem sentido.</p><p id="behavior-habits-empty" class="card-kicker">Nenhum hábito identificado com esse critério.</p><ul id="behavior-habits" class="study-logs"></ul><h3>Estratégias praticadas</h3><p id="behavior-plans-empty" class="card-kicker">Ainda não há práticas ou retomadas de planos ativos neste período.</p><ul id="behavior-plans" class="study-logs"></ul><p class="card-kicker">Análise local, calculada dos registros existentes; não cria XP nem exige novos registros.</p></details>
+</section>
+<section id="semana" class="card week-card" aria-labelledby="week-title">
+          <header class="agenda-header">
+            <div><span class="agenda-kicker">VISÃO SEMANAL</span><h2 id="week-title">Sua semana</h2><p class="card-kicker">Veja como seu tempo está distribuído entre as áreas da vida.</p></div>
+            <div class="week-navigation">
+              <button id="week-prev" class="button button-ghost" type="button" aria-label="Semana anterior">‹</button>
+              <strong id="week-range"></strong>
+              <button id="week-next" class="button button-ghost" type="button" aria-label="Próxima semana">›</button>
+              <button id="week-current" class="button" type="button">Esta semana</button>
+            </div>
+          </header>
+          <div class="week-stats">
+            <div class="agenda-stat"><span>Planejado</span><strong id="week-planned">0min</strong></div>
+            <div class="agenda-stat"><span>Blocos realizados</span><strong id="week-done">0min</strong><small>Duração planejada</small></div>
+            <div class="agenda-stat"><span>Blocos concluídos</span><strong id="week-blocks">0 / 0</strong></div>
+            <div class="agenda-stat"><span>Adesão até hoje</span><strong id="week-rate">—</strong><small>Exclui dias futuros</small></div>
+          </div>
+          <div class="week-layout">
+            <div class="week-chart-panel">
+              <h3>Distribuição diária</h3>
+              <div class="week-legend"><span><i class="week-legend-plan"></i> Planejado</span><span><i class="week-legend-done"></i> Concluído</span></div>
+              <div id="week-days" class="week-days" aria-label="Tempo planejado e concluído por dia"></div>
+              <p class="card-kicker">Selecione um dia para abrir sua agenda.</p>
+            </div>
+            <div class="week-chart-panel">
+              <h3>Equilíbrio por área</h3>
+              <p class="card-kicker">Tempo concluído / planejado</p>
+              <ul id="week-areas" class="week-areas"></ul>
+            </div>
+          </div>
+          <p id="week-empty" class="week-empty" hidden>Seu planejamento começa quando você adiciona blocos à agenda. <a href="#agenda">Planejar um bloco</a></p>
+          <p id="week-note" class="week-note"></p>
+        </section>
+        <section id="rotina" class="card routine-card" aria-labelledby="routine-title">
+<header class="card-header"><div><h2 id="routine-title">Minha rotina diária</h2><p class="card-kicker">Pequenos hábitos, todos os dias. Marque o que já fez.</p></div><span id="routine-count" class="priority-count">0 de 0 hoje</span></header>
+<progress id="routine-progress" class="daily-progress" max="1" value="0" aria-label="Hábitos concluídos hoje"></progress>
+<form id="routine-form" class="routine-form"><label class="form-field" for="routine-name"><span>Novo hábito</span><input id="routine-name" required maxlength="80" placeholder="Ex.: Ler, estudar, treinar"></label><button type="submit" class="button button-primary">Adicionar</button></form>
+<p id="routine-empty" class="card-kicker">Crie seus hábitos. A lista se renova diariamente, mantendo seu histórico.</p>
+<ul id="routine-list" class="routine-list" aria-label="Hábitos e histórico de sete dias"></ul><p id="routine-status" class="backup-status" role="status"></p>
+</section>
+<section id="compromisso" class="card nofap-card" aria-labelledby="nofap-heading">
+<details id="nofap-panel"><summary><span class="agenda-kicker">COMPROMISSO PESSOAL · DISCRETO</span><h2 id="nofap-heading">Meu compromisso</h2><span class="card-kicker">Abra para acompanhar seu contador NoFap.</span></summary>
+<div class="nofap-inner"><p class="card-kicker">Uma escolha pessoal, não uma obrigação de saúde. O contador não mede dopamina e não define seu valor.</p>
+<div class="study-stats"><div class="agenda-stat"><span>Dias completos no período atual</span><strong id="nofap-days">—</strong><small id="nofap-clock"></small></div><div class="agenda-stat"><span>Maior período</span><strong id="nofap-best">0 dias</strong></div><div class="agenda-stat"><span>Recomeços registrados</span><strong id="nofap-restarts">0</strong></div></div>
+<p id="nofap-since" class="card-kicker"></p>
+<form id="nofap-form" class="agenda-form"><label class="form-field" for="nofap-start"><span>Data e hora inicial</span><input id="nofap-start" type="datetime-local" required></label><div class="form-actions"><button type="submit" class="button button-primary">Salvar início</button><button id="nofap-restart" type="button" class="button">Registrar recomeço</button></div></form>
+<div class="nofap-calendar-panel"><h3>Marcas da jornada · últimos 30 dias</h3><div id="nofap-calendar" class="nofap-calendar" aria-label="Calendário de compromisso"></div><p class="card-kicker">● Período registrado · ◆ Recomeço · ○ Sem registro. As marcas não retiram XP nem alteram seu rank.</p></div>
+<div class="nofap-reflection"><span class="agenda-kicker">RETOMAR É POSSÍVEL</span><p>“Sete vezes cairá o justo, e se levantará.”</p><small>Provérbios 24:16 · trecho</small><p class="card-kicker">O que aconteceu antes? Qual alternativa posso escolher da próxima vez?</p><a class="button button-ghost" href="#disciplina">Preparar uma alternativa</a></div>
+<details class="player-method"><summary>Histórico de períodos</summary><p id="nofap-empty" class="card-kicker">Nenhum recomeço registrado.</p><ul id="nofap-history" class="study-logs"></ul></details>
+<div class="finance-panel"><h3>Prática consciente</h3><p class="card-kicker">Registre uma escolha consciente por dia. Recomeçar não desconta XP. Os marcos do melhor período aparecem discretamente no Status.</p><button id="nofap-checkin" type="button" class="button button-primary">Registrar prática de hoje</button><a href="#status-compromisso" class="button button-ghost">Ver marcos pessoais</a></div><p id="nofap-status" class="backup-status" role="status"></p><button type="button" id="nofap-clear" class="button button-ghost agenda-small">Apagar contador e histórico</button><p class="card-kicker">Dados locais, não criptografados. O contador é excluído do backup comum por padrão.</p>
+</div></details></section>
+<section class="card care-card" id="autocuidado" aria-labelledby="care-heading">
+<header class="agenda-header"><div><span class="agenda-kicker">CUIDE DA BASE</span><h2 id="care-heading">Alimentação e hidratação</h2><p class="card-kicker" id="care-tip"></p></div></header>
+<div class="study-layout"><div class="agenda-form"><h3>Água hoje</h3><strong class="care-water-number" id="care-water-total">0 ml</strong><p class="card-kicker" id="care-water-goal"></p><progress id="care-water-progress" class="daily-progress" max="1" value="0" aria-label="Referência de água"></progress>
+<div id="care-water-buttons" class="form-actions"><button type="button" class="button" data-ml="200">+200 ml</button><button type="button" class="button" data-ml="300">+300 ml</button><button type="button" class="button" data-ml="500">+500 ml</button></div>
+<form id="care-water-form" class="journey-step-form"><input id="care-water-input" type="number" min="1" max="2000" step="1" required placeholder="Outro volume (ml)" aria-label="Volume em ml"><button class="button" type="submit">Registrar</button></form>
+<form id="care-target-form" class="journey-step-form"><input id="care-target" type="number" min="0" max="20000" step="1" placeholder="Referência pessoal em ml" aria-label="Referência diária em ml"><button class="button" type="submit">Salvar referência</button></form><p class="card-kicker">Meta opcional. Respeite sua sede e orientações de saúde; não force água para preencher a barra.</p><details class="player-method"><summary>Registros de hoje</summary><ul id="care-water-list" class="study-logs"></ul></details></div>
+<div class="agenda-form"><h3>Refeições hoje · <span id="care-meal-count">0</span></h3><label class="routine-label"><input id="care-planned" type="checkbox"> Planejei minhas refeições de hoje</label><form id="care-meal-form" class="agenda-form"><label class="form-field" for="care-meal-type"><span>Refeição</span><select id="care-meal-type"><option value="manha">Café da manhã</option><option value="almoco">Almoço</option><option value="lanche">Lanche</option><option value="jantar">Jantar</option><option value="outro">Outra refeição</option></select></label>
+<div class="care-groups"><span class="card-kicker">O que incluí? (opcional)</span><label class="routine-label"><input type="checkbox" id="care-vegetais"> Frutas, verduras ou legumes</label><label class="routine-label"><input type="checkbox" id="care-proteina"> Fonte de proteína</label><label class="routine-label"><input type="checkbox" id="care-carboidrato"> Fonte de carboidrato</label></div><label class="form-field" for="care-meal-note"><span>Observação opcional</span><textarea id="care-meal-note" maxlength="300" rows="2"></textarea></label><button type="submit" class="button button-primary">Registrar refeição</button></form><p id="care-empty" class="card-kicker">Nenhuma refeição registrada hoje.</p><ul id="care-meals-list" class="study-logs"></ul></div></div>
+<p id="care-status" class="backup-status" role="status"></p><p class="card-kicker">Registro e sugestões gerais, sem contagem de calorias ou avaliação clínica. Sem notificações fora do app.</p></section>
+<section id="disciplina" class="card discipline-card" aria-labelledby="discipline-heading">
+<header class="agenda-header"><div><span class="agenda-kicker">MENOS ATRITO, MAIS AÇÃO</span><h2 id="discipline-heading">Modo disciplina</h2><p class="card-kicker">Prepare alternativas para as distrações antes de elas aparecerem.</p></div><a href="#sprint-toggle" class="button button-ghost">Retomada de 5 minutos</a></header>
+<div class="study-stats"><div class="agenda-stat"><span>Planos ativos</span><strong id="discipline-active">0</strong></div><div class="agenda-stat"><span>Alternativas praticadas hoje</span><strong id="discipline-today">0</strong></div><div class="agenda-stat"><span>Retomadas escolhidas</span><strong id="discipline-restarts">0</strong></div></div>
+<div class="study-layout"><div><h3 class="study-subhead">Meus planos de ação</h3><p id="discipline-empty" class="agenda-empty">Comece com uma situação que costuma atrapalhar seu dia e escolha uma resposta pequena e possível.</p><ul id="discipline-plans" class="study-courses"></ul></div>
+<form id="discipline-form" class="agenda-form"><h3>Novo plano se/então</h3><label class="form-field" for="discipline-trigger"><span>Se eu...</span><input id="discipline-trigger" required maxlength="120" placeholder="Ex.: sentir vontade de adiar o estudo"></label><label class="form-field" for="discipline-action"><span>Então vou...</span><textarea id="discipline-action" required maxlength="180" rows="2" placeholder="Ex.: afastar o celular e estudar por 5 minutos"></textarea></label><button type="submit" class="button button-primary">Salvar plano</button></form></div>
+<details class="player-method"><summary>Histórico de escolhas</summary><p id="discipline-history-empty" class="card-kicker">Sem registros ainda.</p><ul id="discipline-history" class="study-logs"></ul></details>
+<p id="discipline-status" class="backup-status" role="status"></p><p class="card-kicker">Uma tentativa difícil não apaga as anteriores. O app não controla outros aplicativos e não mede dopamina. Seus registros ficam no dispositivo e fazem parte dos backups.</p>
+</section>
+
+        <section id="plano" class="card daily-card" aria-labelledby="daily-title">
+          <div class="daily-overview">
+            <div>
+              <h2 id="daily-title">Plano do dia</h2>
+              <p class="card-kicker">Três ações para transformar intenção em progresso.</p>
+            </div>
+            <div class="daily-meter">
+              <span id="daily-progress-text">0 de 3</span>
+              <progress id="daily-progress" class="daily-progress" aria-label="Ações do plano concluídas" max="3" value="0"></progress>
+            </div>
+          </div>
+          <ul class="daily-list" aria-label="Ações do plano">
+            <li id="daily-plan" class="daily-item">
+              <span class="daily-check" aria-hidden="true">○</span>
+              <div class="daily-copy"><strong>Escolha uma prioridade</strong><p>Defina o que merece sua atenção hoje.</p><span class="daily-status sr-only">Pendente</span></div>
+            </li>
+            <li id="daily-mission" class="daily-item">
+              <span class="daily-check" aria-hidden="true">○</span>
+              <div class="daily-copy"><strong>Conclua uma missão</strong><p>Marque uma ação que você terminou.</p><span class="daily-status sr-only">Pendente</span></div>
+            </li>
+            <li id="daily-focus" class="daily-item">
+              <span class="daily-check" aria-hidden="true">○</span>
+              <div class="daily-copy"><strong>Complete um bloco de foco</strong><p>Proteja alguns minutos para avançar.</p><span class="daily-status sr-only">Pendente</span></div>
+            </li>
+          </ul>
+        </section>
+        <section id="produtividade" class="card productivity-card" aria-labelledby="matrix-title">
+<header class="agenda-header"><div><span class="agenda-kicker">CLAREZA ANTES DE AÇÃO</span><h2 id="matrix-title">Central de produtividade</h2><p class="card-kicker">Organize as missões existentes, sem duplicar tarefas.</p></div><a href="#task-title" class="button button-primary">Nova missão</a></header>
+<div class="matrix-stats"><div class="agenda-stat"><span>Missões abertas</span><strong id="matrix-total">0</strong></div><div class="agenda-stat"><span>Prazo hoje ou anterior</span><strong id="matrix-due">0</strong></div><div class="agenda-stat"><span>Prioridades abertas hoje</span><strong id="matrix-planned">0 / 3</strong></div><div class="agenda-stat"><span>Tempo previsto</span><strong id="matrix-minutes">0 min</strong></div></div>
+<div class="finance-panel"><h3>Meu plano de hoje</h3><p id="matrix-plan-empty" class="card-kicker">Escolha até três prioridades. Deixe espaço para compromissos e descanso.</p><ul id="matrix-plan" class="study-courses"></ul><p class="card-kicker">O tempo é uma estimativa das missões prioritárias abertas, não uma previsão da agenda completa.</p></div>
+<div class="matrix-toolbar"><label class="form-field"><span>Buscar missão</span><input id="matrix-search" type="search" placeholder="Nome ou próximo passo"></label><label class="form-field"><span>Mostrar</span><select id="matrix-filter"><option value="all">Todas as abertas</option><option value="due">Prazos até hoje</option><option value="today">Prioridades de hoje</option></select></label></div>
+<div id="matrix-grid" class="matrix-grid"></div><p class="card-kicker">A classificação é sua escolha, inspirada na matriz de Eisenhower. Prazos não mudam automaticamente a categoria. Nenhuma missão é excluída ou marcada como feita pelo planejamento.</p></section>
+<div class="top-grid">
+          <section class="card priority-card" id="prioridades" aria-labelledby="priority-title">
+            <header class="card-header">
+              <div>
+                <h2 id="priority-title">Prioridades de hoje</h2>
+                <p class="card-kicker">Escolha até três missões para concentrar seu esforço.</p>
+              </div>
+              <span id="priority-count" class="priority-count">0 / 3</span>
+            </header>
+            <ol id="priority-list" class="priority-list" aria-label="Missões prioritárias"></ol>
+            <div id="priority-empty" class="empty-priorities">
+              <span class="empty-mark" aria-hidden="true">◇</span>
+              <div><strong>Nenhuma prioridade ainda</strong><p>Marque uma missão como prioridade para vê-la aqui.</p></div>
+            </div>
+          </section>
+          <section class="card focus-card" id="foco" aria-labelledby="focus-title">
+            <header class="card-header">
+              <h2 id="focus-title">Foco</h2>
+              <span id="timer-mode" class="focus-pill">Sessão de foco</span>
+            </header>
+            <div id="timer-display" class="timer-face" role="timer" aria-label="Tempo restante">25:00</div>
+            <p id="timer-status" class="sr-only" role="status"></p>
+            <div class="focus-target">
+              <label for="focus-task">Missão da sessão</label>
+              <select id="focus-task"><option value="">Foco livre</option></select>
+            </div>
+            <div id="timer-options" class="timer-options" role="group" aria-label="Duração da sessão">
+              <button type="button" class="timer-option" data-minutes="15" aria-pressed="false">15 min</button>
+              <button type="button" class="timer-option" data-minutes="25" aria-pressed="true">25 min</button>
+              <button type="button" class="timer-option" data-minutes="45" aria-pressed="false">45 min</button>
+              <button type="button" id="timer-break" class="timer-option focus-break" aria-pressed="false">Pausa de 5 min</button>
+            </div>
+            <button type="button" class="button button-ghost" id="focus-immersive-open">Modo foco imersivo</button><div id="timer-controls" class="timer-controls">
+              <button type="button" id="timer-toggle" class="button button-focus">Iniciar foco</button>
+              <button type="button" id="timer-reset" class="button button-ghost">Reiniciar</button>
+            </div>
+          </section>
+        </div>
+        <div class="bottom-grid">
+          <section class="card missions-card" id="missoes" aria-labelledby="missions-title">
+            <header class="card-header">
+              <div>
+                <h2 id="missions-title">Minhas missões</h2>
+                <p class="card-kicker">Comece por uma ação que você consegue executar.</p>
+              </div>
+            </header>
+            <form id="task-form" class="task-form" aria-labelledby="task-form-heading">
+              <h3 id="task-form-heading">Nova missão</h3>
+              <div class="fields-row">
+                <label class="form-field" for="task-title">
+                  <span>Missão</span>
+                  <input type="text" id="task-title" name="title" maxlength="120" placeholder="Ex.: Atualizar meu portfólio" required>
+                </label>
+                <label class="form-field" for="task-next">
+                  <span>Primeiro passo <small>(opcional)</small></span>
+                  <input type="text" id="task-next" name="next" maxlength="180" placeholder="Ex.: Selecionar três projetos">
+                </label>
+              </div>
+              <details class="task-plan-fields"><summary>Planejamento opcional</summary><div class="task-plan-grid"><label class="form-field" for="task-quadrant"><span>Importância e urgência</span><select id="task-quadrant"><option value="inbox">Sem classificação</option><option value="do">Importante e urgente</option><option value="plan">Importante, não urgente</option><option value="delegate">Urgente, menos importante</option><option value="later">Nem urgente nem importante</option></select></label><label class="form-field" for="task-due"><span>Prazo</span><input type="date" id="task-due"></label><label class="form-field" for="task-estimate"><span>Tempo estimado (min)</span><input type="number" id="task-estimate" min="1" max="1440" step="1" placeholder="Opcional"></label></div></details>
+<label class="priority-choice" for="task-priority">
+                <input type="checkbox" id="task-priority" name="priority">
+                <span>Prioridade de hoje</span>
+              </label>
+              <div class="form-actions">
+                <button type="submit" id="task-submit" class="button button-primary">Adicionar missão</button>
+                <button type="button" id="task-cancel" class="button button-secondary" hidden>Cancelar</button>
+              </div>
+            </form>
+            <div class="task-toolbar">
+              <div id="task-filters" class="task-filters" role="group" aria-label="Filtrar missões">
+                <button type="button" class="filter-button" data-filter="open" aria-pressed="true">Abertas</button>
+                <button type="button" class="filter-button" data-filter="all" aria-pressed="false">Todas</button>
+                <button type="button" class="filter-button" data-filter="done" aria-pressed="false">Concluídas</button>
+              </div>
+            </div>
+            <ul id="task-list" class="task-list" aria-label="Lista de missões"></ul>
+            <div id="task-empty" class="task-empty">
+              <span class="empty-mark" aria-hidden="true">▤</span>
+              <strong id="task-empty-title">Sua lista está vazia</strong>
+              <p id="task-empty-text">Adicione sua primeira missão para começar.</p>
+            </div>
+          </section>
+          <section class="card progress-card" id="progresso" aria-labelledby="progress-title">
+            <header class="card-header">
+              <h2 id="progress-title">Seu progresso</h2>
+            </header>
+            <div class="level-block">
+              <div class="xp-line">
+                <div class="level-chip">Nível <strong id="level-number">1</strong></div>
+                <span id="xp-current">0 / 100 XP</span>
+              </div>
+              <progress id="xp-bar" class="xp-bar" aria-label="XP para o próximo nível" max="100" value="0"></progress>
+              <p id="progress-caption" class="progress-caption">Faltam 100 XP para o próximo nível.</p>
+              <p id="rank-note" class="rank-note">Próxima patente: D no nível 3.</p>
+            </div>
+            <div class="stat-grid" aria-label="Resumo de hoje">
+              <div class="stat"><strong id="done-today">0</strong><span>Missões feitas hoje</span></div>
+              <div class="stat"><strong id="focus-today">0</strong><span>Sessões de foco hoje</span></div>
+              <div class="stat"><strong id="streak-number">0</strong><span>Dias seguidos em atividade</span></div>
+            </div>
+            <div class="activity-block">
+              <header>
+                <h3>Atividade da semana</h3>
+                <small>Missões concluídas e sessões de foco</small>
+              </header>
+              <ul id="weekly-bars" class="weekly-bars" aria-label="Atividade nos últimos sete dias"></ul>
+            </div>
+            <p class="xp-rules">+25 XP por missão concluída · +15 XP por sessão de foco</p>
+          </section>
+        </div>
+              <section id="recuperacao" class="card recovery-card" aria-labelledby="recovery-heading"><header class="agenda-header"><div><span class="agenda-kicker">CUIDE DO SEU RITMO</span><h2 id="recovery-heading">Sono e recuperação</h2><p class="card-kicker">Acompanhe seu descanso e sua percepção de energia. O descanso também faz parte da evolução.</p></div><a class="button button-ghost" href="#autocuidado">Alimentação e água</a></header>
+<div class="study-stats"><div class="agenda-stat"><span>Média de sono registrada (7 dias)</span><strong id="recovery-average">—</strong></div><div class="agenda-stat"><span>Dias com registros</span><strong id="recovery-days">0 / 7</strong></div><div class="agenda-stat"><span>Energia de hoje</span><strong id="recovery-today-energy">Não informado</strong></div></div>
+<div class="finance-panel"><h3>Seu ritmo hoje</h3><p id="recovery-guidance"></p><h3>Sono nos últimos sete dias</h3><div id="recovery-chart" class="recovery-chart"></div><p class="card-kicker">Informe a duração total do sono que terminou na data escolhida, incluindo cochilos se desejar. Dias sem registro não entram na média. As barras comparam durações, não qualidade.</p></div>
+<div class="study-layout"><form id="recovery-form" class="agenda-form"><h3>Meu registro de recuperação</h3><div class="form-actions"><label class="form-field"><span>Data</span><input id="recovery-date" type="date" required></label><button id="recovery-today" type="button" class="button button-ghost">Hoje</button></div><div class="recovery-duration"><label class="form-field"><span>Horas de sono</span><input id="recovery-hours" type="number" min="0" max="24" step="1" inputmode="numeric" placeholder="Opcional"></label><label class="form-field"><span>Minutos</span><input id="recovery-minutes" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="Opcional"></label></div>
+<label class="form-field"><span>Qualidade percebida</span><select id="recovery-quality"><option value="unknown">Não informado</option><option value="poor">Pouco reparador</option><option value="medium">Razoável</option><option value="good">Reparador</option></select></label><label class="form-field"><span>Energia percebida</span><select id="recovery-energy"><option value="unknown">Não informado</option><option value="low">Baixa</option><option value="medium">Moderada</option><option value="high">Boa</option></select></label><label class="form-field"><span>Desconforto muscular percebido</span><select id="recovery-soreness"><option value="unknown">Não informado</option><option value="none">Sem desconforto</option><option value="mild">Leve</option><option value="high">Intenso</option></select></label>
+<label class="form-field"><span>Observações (opcional)</span><textarea id="recovery-note" maxlength="400" rows="3" placeholder="O que ajudou você a descansar?"></textarea></label><button type="submit" class="button button-primary">Salvar registro</button><p class="card-kicker">Um registro por data. Edite quando quiser; os campos são opcionais, mas informe pelo menos um dado.</p></form><div><h3>Histórico</h3><p id="recovery-empty" class="agenda-empty">Nenhum registro de recuperação.</p><ul id="recovery-history" class="study-logs"></ul></div></div><p id="recovery-status" class="backup-status" role="status"></p><p class="card-kicker">O XP reconhece o dia registrado, sem premiar horas de sono, intensidade, energia ou ausência de dor. Dados pessoais locais, sem criptografia; exportação opcional. Este painel não substitui avaliação de saúde.</p></section>
+<section id="academia" class="card gym-card" aria-labelledby="gym-heading">
+<header class="agenda-header"><div><span class="agenda-kicker">EVOLUÇÃO FÍSICA</span><h2 id="gym-heading">Central de academia</h2><p class="card-kicker">Organize seus treinos e compare seu desempenho com seus próprios registros.</p></div><a class="button button-ghost" href="#agenda">Planejar treino</a></header>
+<div class="study-stats"><div class="agenda-stat"><span>Dias treinados · 7 dias</span><strong id="gym-days">0</strong></div><div class="agenda-stat"><span>Séries registradas · 7 dias</span><strong id="gym-sets">0</strong></div><div class="agenda-stat"><span>Exercícios · 7 dias</span><strong id="gym-exercises">0</strong></div></div>
+<div class="study-layout">
+<div><h3 class="study-subhead">Minhas fichas</h3><p id="gym-empty" class="agenda-empty">Crie uma ficha e adicione seus exercícios com séries e repetições planejadas.</p><ul id="gym-plans" class="study-courses"></ul></div>
+<div class="gym-side"><form id="gym-plan-form" class="agenda-form"><h3>Nova ficha</h3><label class="form-field" for="gym-plan-name"><span>Nome da ficha</span><input id="gym-plan-name" maxlength="80" required placeholder="Ex.: Costas e bíceps"></label><button type="submit" class="button button-primary">Criar ficha</button></form>
+<form id="gym-log-form" class="agenda-form"><h3>Registrar exercício</h3><label class="form-field" for="gym-log-exercise"><span>Exercício</span><select id="gym-log-exercise" required></select></label>
+<label class="form-field" for="gym-log-date"><span>Data</span><input id="gym-log-date" type="date" required></label>
+<div class="gym-numbers"><label class="form-field" for="gym-log-sets"><span>Séries feitas</span><input id="gym-log-sets" type="number" min="1" max="30" step="1" value="1" required></label><label class="form-field" for="gym-log-reps"><span>Reps por série</span><input id="gym-log-reps" type="number" min="1" max="300" step="1" value="10" required></label><label class="form-field" for="gym-log-load"><span>Carga (kg)</span><input id="gym-log-load" type="number" min="0" max="10000" step="any" placeholder="0" required></label></div><p class="card-kicker">Registre separadamente as séries com cargas ou repetições diferentes. Para exercícios sem carga externa, use 0 kg.</p><button id="gym-log-submit" type="submit" class="button button-primary">Salvar registro</button></form></div></div>
+<div class="gym-history-panel"><header class="agenda-header"><div><h3 id="gym-history-title">Escolha um exercício</h3><p class="card-kicker">Histórico por exercício e maior carga registrada por dia.</p></div><label class="form-field gym-select" for="gym-history-exercise"><span>Filtrar exercício</span><select id="gym-history-exercise"></select></label></header>
+<div class="gym-history-stats"><div class="agenda-stat"><span>Maior carga registrada</span><strong id="gym-best">—</strong></div><div class="agenda-stat"><span>Volume acumulado (carga × reps × séries)</span><strong id="gym-volume">—</strong></div></div><div id="gym-chart" class="gym-chart" aria-label="Maior carga nos últimos sete dias de registro"></div><p id="gym-history-empty" class="card-kicker">Nenhum registro para este exercício.</p><ul id="gym-history" class="study-logs"></ul><p class="card-kicker">O gráfico mostra os sete dias registrados mais recentes. Carga e volume são registros de treino, não medidas clínicas de força ou resistência. Compare o mesmo exercício com a mesma técnica.</p></div>
+<p id="gym-status" class="backup-status" role="status"></p>
+</section>
+
+<section id="conhecimento" class="card knowledge-card" aria-labelledby="knowledge-heading"><header class="agenda-header"><div><span class="agenda-kicker">SEGUNDO CÉREBRO</span><h2 id="knowledge-heading">Central de conhecimento</h2><p class="card-kicker">Organize anotações, pratique a lembrança ativa e revise no seu ritmo.</p></div></header>
+<div class="study-stats"><div class="agenda-stat"><span>Anotações</span><strong id="knowledge-notes-count">0</strong></div><div class="agenda-stat"><span>Flashcards</span><strong id="knowledge-cards-count">0</strong></div><div class="agenda-stat"><span>Revisões disponíveis</span><strong id="knowledge-due-count">0</strong></div></div>
+<div class="finance-panel"><h3>Revisão espaçada</h3><p id="flash-empty" class="card-kicker">Nenhum flashcard para revisar agora.</p><div id="flash-review" class="flash-review" hidden><p id="flash-question" class="flash-question"></p><button id="flash-reveal" class="button button-primary" type="button">Mostrar resposta</button><p id="flash-answer" class="knowledge-body" hidden></p><div id="flash-grade" class="form-actions" hidden><button type="button" data-grade="again" class="button">Revisar amanhã</button><button type="button" data-grade="good" class="button button-primary">Lembrei</button></div></div><p class="card-kicker">As próximas revisões são ajustadas conforme sua autoavaliação. Sem obrigação de cumprir todas hoje.</p></div>
+<label class="form-field"><span>Buscar na biblioteca</span><input id="knowledge-search" type="search" placeholder="Título, assunto ou conteúdo"></label>
+<div class="study-layout"><div><h3>Anotações</h3><ul id="knowledge-notes" class="study-courses"></ul></div><form id="knowledge-note-form" class="agenda-form"><h3>Nova anotação</h3><label class="form-field"><span>Título</span><input id="knowledge-title" maxlength="120" required></label><label class="form-field"><span>Assunto</span><input id="knowledge-topic" maxlength="80"></label><label class="form-field"><span>Conteúdo</span><textarea id="knowledge-body" maxlength="5000" rows="5" required></textarea></label><div class="form-actions"><button id="knowledge-note-submit" type="submit" class="button button-primary">Salvar anotação</button><button id="knowledge-note-cancel" type="button" class="button" hidden>Cancelar</button></div></form></div>
+<div class="study-layout"><div><h3>Meus flashcards</h3><ul id="knowledge-cards" class="study-courses"></ul></div><form id="knowledge-card-form" class="agenda-form"><h3>Criar flashcard</h3><label class="form-field"><span>Assunto</span><input id="flash-topic" maxlength="80"></label><label class="form-field"><span>Pergunta</span><textarea id="flash-front" maxlength="300" rows="2" required></textarea></label><label class="form-field"><span>Resposta</span><textarea id="flash-back" maxlength="1500" rows="3" required></textarea></label><button class="button button-primary" type="submit">Adicionar flashcard</button></form></div><p id="knowledge-status" class="backup-status" role="status"></p><p class="card-kicker">Biblioteca local de texto, com até 100 resultados por busca. Não inclua informações confidenciais. Revisões não são prova de domínio.</p></section>
+<section id="carreira" class="card career-card" aria-labelledby="career-heading"><header class="agenda-header"><div><span class="agenda-kicker">CONSTRUA SUA CARREIRA</span><h2 id="career-heading">Árvore de competências</h2><p class="card-kicker">Escolha o que aprender, pratique e registre evidências do seu desenvolvimento.</p></div><a class="button button-ghost" href="#estudos">Trilhas de estudo</a></header>
+<div class="study-stats"><div class="agenda-stat"><span>Competências ativas</span><strong id="career-count">0</strong></div><div class="agenda-stat"><span>Em prática ou além</span><strong id="career-practice">0</strong></div><div class="agenda-stat"><span>Evidências</span><strong id="career-evidence-count">0</strong></div></div>
+<details class="player-method"><summary>Ideias de competências para começar</summary><div id="career-presets" class="career-presets"></div><p class="card-kicker">Modelos opcionais. Escolha conforme seus objetivos.</p></details>
+<div class="study-layout"><div><label class="form-field"><span>Exibir</span><select id="career-filter"><option value="active">Ativas</option><option value="all">Todas</option><option value="archived">Arquivadas</option></select></label><p id="career-empty" class="agenda-empty">Adicione sua primeira competência.</p><div id="career-tree" class="career-tree"></div></div>
+<div class="career-side"><form id="career-form" class="agenda-form"><h3 id="career-form-title">Nova competência</h3><label class="form-field"><span>Nome</span><input id="career-name" maxlength="100" required placeholder="Ex.: Lógica de programação"></label><label class="form-field"><span>Área</span><select id="career-area"><option value="support">Suporte e serviços</option><option value="dev">Desenvolvimento</option><option value="infra">Infraestrutura</option><option value="data">Dados</option><option value="soft">Comunicação</option><option value="other">Outras competências</option></select></label><label class="form-field"><span>Autoavaliação atual</span><select id="career-level"><option value="0">A explorar</option><option value="1">Fundamentos</option><option value="2">Prática guiada</option><option value="3">Prática independente</option><option value="4">Aprofundamento</option></select></label><label class="form-field"><span>Próximo passo</span><input id="career-next" maxlength="180" placeholder="Ex.: Resolver um exercício"></label><label class="form-field"><span>Trilha vinculada (opcional)</span><select id="career-course"></select></label><label class="form-field"><span>Projeto vinculado (opcional)</span><select id="career-project"></select></label><div class="form-actions"><button id="career-submit" type="submit" class="button button-primary">Adicionar</button><button id="career-cancel" type="button" class="button" hidden>Cancelar</button></div></form>
+<form id="career-evidence-form" class="agenda-form"><h3>Registrar evidência</h3><label class="form-field"><span>Competência</span><select id="career-evidence-skill" required></select></label><label class="form-field"><span>Data</span><input id="career-evidence-date" type="date" required></label><label class="form-field"><span>O que consegui fazer?</span><textarea id="career-evidence-note" maxlength="400" rows="3" required placeholder="Ex.: Resolvi um problema e expliquei o procedimento."></textarea></label><button id="career-evidence-submit" class="button button-primary" type="submit">Registrar</button></form></div></div>
+<details class="player-method"><summary>Histórico de evidências</summary><p id="career-history-empty" class="card-kicker">Nenhuma evidência registrada.</p><ul id="career-history" class="study-logs"></ul></details><p id="career-status" class="backup-status" role="status"></p><p class="card-kicker">Etapas de competência são autoavaliações, não certificações. Evidências são registros pessoais; não inclua senhas, dados de clientes ou informações confidenciais do trabalho. O XP reconhece dias de prática profissional, sem pontuar níveis declarados.</p></section>
+<section class="card study-card" id="estudos" aria-labelledby="study-title">
+          <header class="agenda-header"><div><span class="agenda-kicker">APRENDIZADO CONTÍNUO</span><h2 id="study-title">Central de estudos</h2><p class="card-kicker">Organize sua faculdade, certificações e evolução profissional em um só lugar.</p></div><a class="button button-ghost" href="#foco">Sessão de foco</a></header>
+          <div class="study-stats"><div class="agenda-stat"><span>Estudado nesta semana</span><strong id="study-total">0min</strong></div><div class="agenda-stat"><span>Meta semanal ativa</span><strong id="study-goal">0min</strong></div><div class="agenda-stat"><span>Trilhas ativas</span><strong id="study-active">0</strong></div></div>
+          <div class="study-overall"><progress id="study-progress" class="daily-progress" max="1" value="0" aria-label="Meta semanal de estudos"></progress><p id="study-progress-label" class="card-kicker"></p></div>
+          <div class="study-layout">
+            <div><h3 class="study-subhead">Minhas trilhas</h3><p id="study-empty" class="agenda-empty">Adicione uma matéria, curso ou habilidade para começar.</p><ul id="study-courses" class="study-courses"></ul></div>
+            <form class="agenda-form" id="study-course-form"><h3 id="study-course-heading">Nova trilha</h3>
+              <label class="form-field" for="study-name"><span>Nome</span><input id="study-name" maxlength="90" required placeholder="Ex.: Engenharia de Software"></label>
+              <label class="form-field" for="study-kind"><span>Tipo</span><select id="study-kind"><option value="faculdade">Faculdade</option><option value="certificacao">Certificação</option><option value="tecnologia">Tecnologia</option><option value="outros">Outros</option></select></label>
+              <label class="form-field" for="study-target"><span>Meta semanal (minutos)</span><input id="study-target" type="number" inputmode="numeric" min="15" max="10080" step="1" value="120" required></label>
+              <label class="form-field" for="study-deadline"><span>Prazo (opcional)</span><input id="study-deadline" type="date"></label>
+              <label class="form-field" for="study-next"><span>Próximo passo (opcional)</span><input id="study-next" maxlength="180" placeholder="Ex.: Revisar o próximo módulo"></label>
+              <div class="form-actions"><button class="button button-primary" type="submit" id="study-course-submit">Criar trilha</button><button class="button" type="button" id="study-course-cancel" hidden>Cancelar</button></div>
+            </form>
+          </div>
+          <div class="study-layout">
+            <div><h3 class="study-subhead">Histórico de aprendizado</h3><p id="study-logs-empty" class="agenda-empty">Suas sessões registradas aparecerão aqui.</p><ul id="study-logs" class="study-logs"></ul><p id="study-log-note-count" class="card-kicker"></p></div>
+            <form id="study-log-form" class="agenda-form"><h3>Registrar sessão</h3>
+              <label class="form-field" for="study-log-course"><span>Trilha</span><select id="study-log-course" required></select></label>
+              <label class="form-field" for="study-log-date"><span>Data</span><input id="study-log-date" type="date" required></label>
+              <label class="form-field" for="study-log-minutes"><span>Minutos estudados</span><input id="study-log-minutes" type="number" min="1" max="1440" step="1" inputmode="numeric" placeholder="45" required></label>
+              <label class="form-field" for="study-log-note"><span>O que aprendi? (opcional)</span><textarea id="study-log-note" maxlength="220" rows="2" placeholder="Conteúdo, dúvida ou progresso"></textarea></label>
+              <button class="button button-primary" id="study-log-submit" type="submit">Registrar estudo</button><p class="card-kicker">Informe o tempo realmente estudado. Sessões de foco não são adicionadas automaticamente.</p>
+            </form>
+          </div>
+          <p id="study-status" class="backup-status" role="status"></p>
+        </section>
+      <section class="goals-section" id="metas" aria-labelledby="goals-title">
+          <header class="section-heading">
+            <h2 id="goals-title">Metas pessoais</h2>
+            <p>Escolha algo que você possa medir e anote quanto já alcançou.</p>
+          </header>
+          <div class="goals-grid">
+            <section class="card goal-card" aria-labelledby="goals-form-title">
+              <form id="goals-form" class="task-form goal-form" aria-labelledby="goals-form-title">
+                <h3 id="goals-form-title">Nova meta</h3>
+                <label class="form-field" for="goal-name">
+                  <span>Nome da meta</span>
+                  <input id="goal-name" name="name" maxlength="80" placeholder="Ex.: Ler mais livros" required>
+                </label>
+                <div class="fields-row">
+                  <label class="form-field" for="goal-target">
+                    <span>Alvo</span>
+                    <input type="number" id="goal-target" name="target" inputmode="decimal" step="any" placeholder="Ex.: 12" required>
+                  </label>
+                  <label class="form-field" for="goal-unit">
+                    <span>Unidade</span>
+                    <input id="goal-unit" name="unit" maxlength="20" placeholder="Ex.: livros" required>
+                  </label>
+                </div>
+                <div class="fields-row">
+                  <label class="form-field" for="goal-deadline">
+                    <span>Prazo <small>(opcional)</small></span>
+                    <input type="date" id="goal-deadline" name="deadline">
+                  </label>
+                  <label class="form-field" for="goal-next">
+                    <span>Primeiro passo <small>(opcional)</small></span>
+                    <input id="goal-next" name="next" maxlength="140" placeholder="Ex.: Ler 10 páginas por dia">
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="goal-submit" class="button button-primary">Criar meta</button>
+                  <button type="button" id="goal-cancel" class="button button-secondary" hidden>Cancelar</button>
+                </div>
+              </form>
+              <ul id="goal-list" class="goal-list" aria-label="Minhas metas"></ul>
+              <div id="goals-empty" class="task-empty">
+                <span class="empty-mark" aria-hidden="true">◎</span>
+                <strong>Você ainda não tem metas</strong>
+                <p>Crie a primeira para acompanhar sua evolução.</p>
+              </div>
+              <p id="goal-status" class="goal-status" role="status"></p>
+            </section>
+            <section id="goal-chart-card" class="card goal-chart-card" aria-labelledby="goal-chart-title">
+              <header class="card-header">
+                <div>
+                  <h3 id="goal-chart-title">Evolução da meta</h3>
+                  <p class="card-kicker">Cada barra mostra o total alcançado até aquele dia.</p>
+                </div>
+              </header>
+              <div class="goal-chart-controls">
+                <label class="form-field" for="goal-select">
+                  <span>Meta</span>
+                  <select id="goal-select" disabled><option value="">Escolha uma meta</option></select>
+                </label>
+                <div id="goal-period" class="task-filters goal-period" role="group" aria-label="Período do gráfico">
+                  <button type="button" class="filter-button" data-goal-days="7" aria-pressed="true">7 dias</button>
+                  <button type="button" class="filter-button" data-goal-days="30" aria-pressed="false">30 dias</button>
+                </div>
+              </div>
+              <div id="goal-chart-empty" class="task-empty">
+                <span class="empty-mark" aria-hidden="true">↗</span>
+                <strong>Seu gráfico aparecerá aqui</strong>
+                <p>Registre o progresso de uma meta para começar.</p>
+              </div>
+              <ul id="goal-chart" class="goal-chart" aria-label="Progresso da meta por dia" hidden></ul>
+              <p id="goal-chart-summary" class="goal-chart-summary" aria-live="polite"></p>
+              <form id="goal-record-form" class="goal-record-form" aria-label="Registrar progresso da meta" hidden>
+                <label class="form-field" for="goal-value">
+                  <span>Total alcançado até hoje</span>
+                  <input type="number" id="goal-value" name="value" inputmode="decimal" min="0" step="any" aria-describedby="goal-record-help" required>
+                </label>
+                <button type="submit" id="goal-record" class="button button-primary">Registrar</button>
+                <p id="goal-record-help">Informe o total acumulado na unidade da meta.</p>
+              </form>
+            </section>
+          </div>
+        </section>
+        
+</div>
+    <section id="financas" class="card finance-card" aria-labelledby="finance-heading"><header class="agenda-header"><div><span class="agenda-kicker">CLAREZA FINANCEIRA</span><h2 id="finance-heading">Central financeira</h2><p class="card-kicker">Acompanhe seu fluxo de dinheiro e planeje seus gastos.</p></div><label class="form-field finance-month-field" for="finance-month"><span>Mês de referência</span><input type="month" id="finance-month" required></label></header>
+<div id="assistente-financeiro" class="money-coach"><span class="agenda-kicker">ASSISTENTE FINANCEIRO</span><h3>Decida antes de gastar</h3><p id="coach-guidance" class="card-kicker"></p><div class="study-stats"><div class="agenda-stat"><span>Caixa disponível informado</span><strong id="coach-cash-label">—</strong></div><div class="agenda-stat"><span>Contas e recorrentes em 30 dias</span><strong id="coach-bills">—</strong></div><div class="agenda-stat"><span>Reserva planejada</span><strong id="coach-reserve">—</strong></div></div><div class="finance-panel"><span class="agenda-kicker">MARGEM APÓS COMPROMISSOS</span><strong id="coach-available" class="care-water-number">—</strong><p id="coach-cash-date" class="card-kicker"></p><form id="coach-cash-form" class="agenda-form"><label class="form-field"><span>Saldo disponível real (R$)</span><input id="coach-cash" type="number" min="0" max="1000000000" step=".01" inputmode="decimal" required></label><div class="form-actions"><button class="button button-primary" type="submit">Atualizar saldo</button><button id="coach-cash-clear" class="button button-ghost" type="button">Limpar referência</button></div></form></div>
+<div class="finance-panel"><h3>Comprar agora ou esperar?</h3><label class="form-field"><span>Valor (R$)</span><input id="coach-purchase" type="number" min=".01" max="1000000000" step=".01" inputmode="decimal"></label><label class="form-field"><span>Data pretendida</span><input id="coach-purchase-date" type="date"></label><label class="form-field"><span>Necessidade</span><select id="coach-need"><option value="free">Compra livre, posso adiar</option><option value="essential">Necessidade essencial não cadastrada</option></select></label><p id="coach-advice" aria-live="polite"></p></div>
+<div class="study-layout"><div><h3>Contas, compras e reservas</h3><p id="coach-empty" class="agenda-empty">Nada planejado ainda.</p><ul id="coach-list" class="study-courses"></ul></div><form id="coach-item-form" class="agenda-form"><label class="form-field"><span>Descrição</span><input id="coach-title" maxlength="100" required></label><label class="form-field"><span>Tipo</span><select id="coach-type"><option value="bill">Conta essencial</option><option value="purchase">Compra desejada</option><option value="saving">Reserva planejada</option></select></label><label class="form-field"><span>Valor (R$)</span><input id="coach-amount" type="number" min=".01" max="1000000000" step=".01" required inputmode="decimal"></label><label class="form-field"><span>Data</span><input id="coach-date" type="date" required></label><div class="form-actions"><button id="coach-item-submit" type="submit" class="button button-primary">Adicionar ao plano</button><button id="coach-item-cancel" type="button" class="button" hidden>Cancelar</button></div></form></div><p id="coach-status" class="backup-status" role="status"></p><p class="card-kicker">Inclua contas ainda não pagas, inclusive faturas, e reservas ainda não separadas. Não repita uma obrigação já incluída em outra. Compras desejadas são avaliadas uma por vez; não entram na margem até virarem compromisso. Marcar resolvido não cria lançamento bancário. Atualize o saldo real sempre que mudar. Sem conexão bancária.</p></div>
+<div id="compras-conscientes" class="money-coach"><span class="agenda-kicker">COMPRAS CONSCIENTES</span><h3>Escolha antes de comprar</h3><p class="card-kicker">Separe o desejo da decisão. Preserve as necessidades essenciais e escolha um tempo de reflexão para compras que podem esperar.</p>
+<div class="study-stats"><div class="agenda-stat"><span>Gastos livres na semana</span><strong id="spending-used">—</strong></div><div class="agenda-stat"><span>Limite semanal restante</span><strong id="spending-left">—</strong></div><div class="agenda-stat"><span>Desejos em avaliação</span><strong id="wish-count">0</strong></div></div>
+<div class="finance-panel"><h3>Limite semanal de gastos livres</h3><p id="spending-week" class="card-kicker"></p><form id="spending-limit-form" class="agenda-form"><label class="form-field"><span>Limite por semana (R$)</span><input id="spending-limit" type="number" min="0" max="1000000000" step=".01" inputmode="decimal" placeholder="Sem limite definido"></label><button type="submit" class="button button-primary">Salvar referência</button></form><p class="card-kicker">Segunda a domingo. Considera lançamentos de lazer e outros até hoje. Não bloqueia compras. Deixe vazio para desativar o limite; zero significa nenhum gasto livre planejado.</p></div>
+<div class="study-layout"><div><h3>Minha lista de desejos</h3><p id="wish-empty" class="agenda-empty">Nenhuma compra em avaliação.</p><ul id="wish-list" class="study-courses"></ul><div class="finance-panel"><span class="agenda-kicker">VALOR DE DESEJOS RECUSADOS</span><strong id="spending-declined">R$ 0,00</strong><p class="card-kicker">Soma dos preços das compras que você decidiu não fazer. Não representa economia efetivamente realizada nem aumenta seu saldo.</p></div></div><form id="wish-form" class="agenda-form"><h3>Registrar desejo</h3><label class="form-field"><span>O que quero comprar?</span><input id="wish-title" maxlength="100" required></label><label class="form-field"><span>Preço estimado (R$)</span><input id="wish-amount" type="number" min=".01" max="1000000000" step=".01" inputmode="decimal" required></label><label class="form-field"><span>Por que quero isso?</span><textarea id="wish-reason" maxlength="240" rows="3" placeholder="É útil? Posso esperar? Já tenho algo semelhante?"></textarea></label><label class="form-field"><span>Tempo de reflexão</span><select id="wish-wait"><option value="0">Sem espera</option><option value="1" selected>24 horas</option><option value="3">3 dias</option><option value="7">7 dias</option><option value="30">30 dias</option></select></label><div class="form-actions"><button id="wish-submit" type="submit" class="button button-primary">Adicionar desejo</button><button id="wish-cancel" type="button" class="button" hidden>Cancelar</button></div></form></div>
+<div class="finance-panel"><h3>Quanto tempo para chegar à minha meta?</h3><label class="form-field"><span>Meta de economia</span><select id="saving-projection-goal"></select></label><label class="form-field"><span>Contribuição mensal possível (R$)</span><input id="saving-projection-monthly" type="number" min=".01" max="1000000000" step=".01" inputmode="decimal"></label><p id="saving-projection-result" aria-live="polite"></p><a class="button button-ghost" href="#planejamento-financeiro">Gerenciar metas de economia</a><p class="card-kicker">Simulação sem juros, inflação ou rendimento. O valor mensal deve caber no seu orçamento.</p></div>
+<div class="finance-panel"><h3>Revisão financeira de hoje</h3><p class="card-kicker">Confira saldo, contas e plano antes de registrar. Uma vez ao dia, sem pontos por gastar.</p><button id="finance-review-today" type="button" class="button button-primary">Concluir revisão financeira de hoje</button></div><p id="spending-status" class="backup-status" role="status"></p><p class="card-kicker">Cada desejo é avaliado isoladamente, com o caixa atualizado e limites registrados. Marcar uma compra não cria despesa nem reserva dinheiro. Registre o lançamento e atualize seu saldo real.</p></div>
+<div id="financeiro-futuro" class="money-coach"><span class="agenda-kicker">DINHEIRO COM VISÃO DE FUTURO</span><h3>Contas recorrentes e parcelas</h3><p class="card-kicker">Cadastre cada compromisso apenas uma vez. As cobranças pendentes alimentam a margem do assistente financeiro.</p>
+<div class="study-stats"><div class="agenda-stat"><span>Pendências anteriores</span><strong id="future-overdue">R$ 0,00</strong></div><div class="agenda-stat"><span>Recorrentes pendentes no mês</span><strong id="future-month-total">R$ 0,00</strong></div><div class="agenda-stat"><span>Assinaturas pendentes no mês</span><strong id="future-sub-total">R$ 0,00</strong></div></div>
+<div class="study-layout"><div><h3>Meus compromissos</h3><p id="future-empty" class="agenda-empty">Nenhuma série cadastrada.</p><ul id="future-series" class="study-courses"></ul></div><form id="future-form" class="agenda-form"><h3>Novo compromisso mensal</h3><label class="form-field"><span>Nome</span><input id="future-title" maxlength="100" required></label><label class="form-field"><span>Tipo</span><select id="future-type"><option value="subscription">Assinatura</option><option value="fixed">Despesa recorrente</option><option value="installment">Parcelamento</option></select></label><label class="form-field"><span>Valor de cada cobrança (R$)</span><input id="future-amount" type="number" min=".01" max="1000000000" step=".01" inputmode="decimal" required></label><label class="form-field"><span>Primeiro vencimento</span><input id="future-start" type="date" min="2000-01-01" max="2100-12-31" required></label><label id="future-count-wrap" class="form-field" hidden><span>Número de parcelas restantes</span><input id="future-count" type="number" min="1" max="600" step="1" value="2"></label><button type="submit" class="button button-primary">Cadastrar</button></form></div>
+<details class="player-method"><summary>Pagamentos do mês e pendências anteriores</summary><p id="future-occurrence-note" class="card-kicker"></p><ul id="future-occurrences" class="study-logs"></ul></details>
+<div class="finance-panel"><h3>Previsão dos próximos meses</h3><ul id="future-forecast" class="future-forecast study-courses"></ul><p class="card-kicker">Este mês e os dois seguintes. Valores pendentes cadastrados, sem contar compras desejadas nem pendências de meses anteriores (mostradas acima e descontadas pelo assistente). A renda prevista não é caixa recebido. Não é previsão do saldo bancário. Custos recorrentes não devem ser cadastrados novamente como contas avulsas.</p></div>
+<p class="card-kicker">Vencimentos em dias inexistentes são ajustados ao último dia do mês. Séries mensais têm horizonte máximo de 600 cobranças. Marcar paga não registra uma despesa; atualize seu caixa e seus lançamentos manualmente.</p>
+<div class="finance-panel"><span class="agenda-kicker">PATRIMÔNIO</span><h3>Quanto construí até aqui?</h3><div class="study-stats"><div class="agenda-stat"><span>Patrimônio líquido</span><strong id="wealth-net">—</strong></div><div class="agenda-stat"><span>Variação desde o registro anterior</span><strong id="wealth-change">—</strong></div></div><p id="wealth-date-label" class="card-kicker"></p><div id="wealth-chart" class="finance-chart"></div><p class="card-kicker">As barras mostram a magnitude; os valores acima de cada barra indicam o sinal. Registre posições em datas diferentes para acompanhar a evolução.</p>
+<form id="wealth-form" class="agenda-form"><h3>Registrar posição</h3><label class="form-field"><span>Data da posição</span><input id="wealth-date" type="date" min="2000-01-01" required></label><label class="form-field"><span>Dinheiro e saldo em contas (R$)</span><input id="wealth-cash" type="number" min="0" max="1000000000" step=".01" inputmode="decimal" placeholder="0,00" required></label><label class="form-field"><span>Investimentos a valor atual (R$)</span><input id="wealth-investments" type="number" min="0" max="1000000000" step=".01" inputmode="decimal" placeholder="0,00" required></label><label class="form-field"><span>Outros bens a valor estimado (R$)</span><input id="wealth-other" type="number" min="0" max="1000000000" step=".01" inputmode="decimal" placeholder="0,00" required></label><label class="form-field"><span>Dívidas totais (R$)</span><input id="wealth-debts" type="number" min="0" max="1000000000" step=".01" inputmode="decimal" placeholder="0,00" required></label><button class="button button-primary" type="submit">Salvar patrimônio</button></form><details class="player-method"><summary>Histórico patrimonial</summary><ul id="wealth-history" class="study-logs"></ul></details><p class="card-kicker">Patrimônio = ativos menos dívidas. Não conte um ativo duas vezes. Posição manual não é dinheiro livre para gastar e não altera a referência do caixa.</p></div><p id="future-status" class="backup-status" role="status"></p></div>
+<div class="money-coach" id="planejamento-financeiro"><span class="agenda-kicker">PLANEJE ANTES DE GASTAR</span><h3>Meu plano do mês</h3><p id="money-guidance" class="card-kicker"></p><div class="study-stats"><div class="agenda-stat"><span>Gastos livres restantes</span><strong id="money-remaining">—</strong></div><div class="agenda-stat"><span>Reserva registrada</span><strong id="money-saved">R$ 0,00</strong></div><div class="agenda-stat"><span>Renda sem destinação</span><strong id="money-unallocated">—</strong></div></div><div class="study-layout"><div id="money-envelopes" class="money-envelopes"></div><form id="money-form" class="agenda-form"><h3>Distribuir minha renda</h3><label class="form-field"><span>Renda prevista (R$)</span><input id="money-income" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01"  required></label><label class="form-field"><span>Essenciais (R$)</span><input id="money-essential" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01"  required></label><label class="form-field"><span>Gastos livres (R$)</span><input id="money-free" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01"  required></label><label class="form-field"><span>Guardar (R$)</span><input id="money-reserve" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01"  required></label><button type="submit" class="button button-primary">Salvar distribuição</button></form></div><div class="finance-panel"><h3>Posso fazer essa compra?</h3><label class="form-field"><span>Valor à vista (R$)</span><input id="purchase-value" type="number" inputmode="decimal" min=".01" max="1000000000" step=".01" placeholder="0,00"></label><p id="purchase-result" class="card-kicker" aria-live="polite"></p><p class="card-kicker">Confira o saldo real e contas pendentes antes de decidir.</p></div><div class="study-layout"><div><h3>Metas de economia</h3><p id="saving-empty" class="agenda-empty">Defina algo para guardar dinheiro.</p><ul id="saving-list" class="study-courses"></ul></div><form id="saving-form" class="agenda-form"><label class="form-field"><span>Nome da meta</span><input id="saving-title" maxlength="90" required></label><label class="form-field"><span>Objetivo (R$)</span><input id="saving-target" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01"  required></label><label class="form-field"><span>Total guardado (R$)</span><input id="saving-saved" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required></label><div class="form-actions"><button id="saving-submit" type="submit" class="button button-primary">Criar meta</button><button id="saving-cancel" type="button" class="button" hidden>Cancelar</button></div></form></div><p id="money-status" class="backup-status" role="status"></p><p class="card-kicker">Metas são saldos manuais, não transações. Moradia, alimentação, transporte, saúde e estudos: essenciais. Lazer e outros: livres. Reserva e aportes: guardar.</p></div>
+<div class="study-stats"><div class="agenda-stat"><span>Entradas</span><strong id="finance-income">R$ 0,00</strong></div><div class="agenda-stat"><span>Saídas</span><strong id="finance-expenses">R$ 0,00</strong></div><div class="agenda-stat"><span>Saldo do mês</span><strong id="finance-balance">R$ 0,00</strong></div></div>
+<div class="study-layout"><div class="finance-panel"><h3>Distribuição das saídas</h3><p id="finance-chart-empty" class="agenda-empty">Registre despesas para visualizar as categorias.</p><div id="finance-chart" class="finance-chart"></div></div>
+<form id="finance-budget-form" class="agenda-form"><h3>Orçamento mensal</h3><label class="form-field" for="finance-budget"><span>Referência de saídas (R$)</span><input type="number" id="finance-budget" min="0" max="1000000000" step="0.01" placeholder="Opcional"></label><button type="submit" class="button">Salvar orçamento</button><progress id="finance-budget-progress" class="daily-progress" max="1" value="0" aria-label="Orçamento utilizado"></progress><p id="finance-budget-text" class="card-kicker"></p></form></div>
+<div class="study-layout"><div><h3 class="study-subhead">Lançamentos</h3><p id="finance-count" class="card-kicker"></p><p id="finance-empty" class="agenda-empty">Nenhum lançamento neste mês.</p><ul id="finance-list" class="study-logs"></ul></div>
+<form id="finance-form" class="agenda-form"><h3 id="finance-form-title">Novo lançamento</h3><label class="form-field" for="finance-type"><span>Tipo</span><select id="finance-type"><option value="expense">Saída</option><option value="income">Entrada</option></select></label><label class="form-field" for="finance-category"><span>Categoria</span><select id="finance-category" required></select></label><label class="form-field" for="finance-date"><span>Data</span><input type="date" id="finance-date" required></label><label class="form-field" for="finance-amount"><span>Valor (R$)</span><input type="number" id="finance-amount" min="0.01" max="1000000000" step="0.01" required inputmode="decimal"></label><label class="form-field" for="finance-note"><span>Descrição (opcional)</span><input id="finance-note" maxlength="180" placeholder="Ex.: Supermercado"></label><div class="form-actions"><button id="finance-submit" type="submit" class="button button-primary">Registrar</button><button id="finance-cancel" type="button" class="button" hidden>Cancelar</button></div></form></div>
+<p id="finance-status" class="backup-status" role="status"></p><p class="card-kicker">O saldo é a diferença entre os lançamentos do mês, não o saldo bancário. Reserva e aportes são saídas de caixa, não perdas patrimoniais. Nenhuma conta bancária é conectada. Registros manuais, locais e sem criptografia.</p><a class="button button-ghost" href="#mapa">Planejar objetivos financeiros</a></section>
+<section id="diario" class="card journal-card" aria-labelledby="journal-heading"><header class="agenda-header"><div><span class="agenda-kicker">DESENVOLVIMENTO INTERIOR</span><h2 id="journal-heading">Diário de reflexão</h2><p class="card-kicker">Reserve alguns minutos para aprender com o seu dia. Escreva apenas o que quiser.</p></div><a class="button button-ghost" href="#reflexao">Palavra do dia</a></header>
+<div class="study-layout"><form id="journal-form" class="agenda-form"><h3>Minha reflexão</h3><div class="form-actions"><label class="form-field" for="journal-date"><span>Data</span><input type="date" id="journal-date" required></label><button class="button" type="button" id="journal-today">Hoje</button></div><label class="form-field" for="journal-feeling"><span>Como foi meu dia?</span><select id="journal-feeling"><option value="none">Prefiro não avaliar</option><option value="low">Dia difícil</option><option value="medium">Dia tranquilo</option><option value="high">Dia positivo</option></select></label>
+<label class="form-field" for="journal-gratitude"><span>Pelo que sou grato?</span><textarea id="journal-gratitude" maxlength="400" rows="2" placeholder="Uma pequena coisa já conta."></textarea></label>
+<label class="form-field" for="journal-learned"><span>O que aprendi sobre mim?</span><textarea id="journal-learned" maxlength="400" rows="2"></textarea></label>
+<label class="form-field" for="journal-tomorrow"><span>Qual passo quero dar amanhã?</span><textarea id="journal-tomorrow" maxlength="400" rows="2"></textarea></label>
+<label class="form-field" for="journal-notes"><span>Espaço livre</span><textarea id="journal-notes" maxlength="1200" rows="4" placeholder="Escreva sem precisar se justificar."></textarea></label><div class="form-actions"><button class="button button-primary" type="submit">Salvar reflexão</button><button id="journal-delete" class="button button-ghost" type="button">Excluir</button></div><p id="journal-status" class="backup-status" role="status"></p></form>
+<div class="journal-side"><div class="finance-panel"><span class="agenda-kicker">UM DIA DE CADA VEZ</span><h3>Seu caminho</h3><strong id="journal-count" class="journal-count">0</strong><p class="card-kicker">Dias com reflexões registradas. Não há meta obrigatória nem pontos.</p><p>O que importa é a clareza que você leva para a próxima escolha.</p></div><h3 class="study-subhead">Histórico</h3><p id="journal-empty" class="agenda-empty">Nenhuma reflexão salva.</p><ul id="journal-history" class="study-logs"></ul><p id="journal-history-note" class="card-kicker"></p></div></div>
+<p class="card-kicker">O conteúdo é salvo localmente, sem criptografia. Não entra no backup comum; você pode incluí-lo voluntariamente em Meus dados. Pessoas com acesso ao dispositivo podem ler os registros.</p></section>
+<section id="lembretes" class="card reminder-card"><header class="agenda-header"><div><span class="agenda-kicker">NO SEU RITMO</span><h2>Lembretes locais</h2><p id="reminder-description" class="card-kicker">Neste navegador, avisos diários somente enquanto o app está em execução, até uma hora depois do horário escolhido.</p></div></header><div class="study-layout"><div><p id="reminder-empty" class="agenda-empty">Nenhum lembrete configurado.</p><ul id="reminder-list" class="study-courses"></ul></div><form id="reminder-form" class="agenda-form"><h3>Novo lembrete</h3><label class="form-field"><span>Tipo</span><select id="reminder-type"><option value="water">Água</option><option value="meal">Refeição</option><option value="study">Estudo</option><option value="focus">Foco</option><option value="gym">Treino</option><option value="journal">Reflexão</option><option value="finance">Finanças</option><option value="routine">Rotina</option><option value="custom">Outro compromisso</option></select></label><label class="form-field"><span>Horário</span><input id="reminder-time" type="time" value="08:00" required></label><label class="form-field"><span>Nome opcional</span><input id="reminder-title" maxlength="90"></label><button type="submit" class="button button-primary">Salvar lembrete</button></form></div><form id="reminder-policy-form" class="agenda-form"><h3>Não perturbe minha rotina</h3><label class="routine-label"><input type="checkbox" id="reminder-adapt" checked> Respeitar trabalho, academia, estudos e descanso cadastrados na agenda</label><label class="routine-label"><input type="checkbox" id="reminder-quiet"> Ativar horário de silêncio</label><div class="form-actions"><label class="form-field"><span>Silêncio começa</span><input id="reminder-quiet-start" type="time" value="22:00" required></label><label class="form-field"><span>Silêncio termina</span><input id="reminder-quiet-end" type="time" value="06:00" required></label></div><button type="submit" class="button button-primary">Salvar horários</button><p class="card-kicker">Lembretes aguardam uma janela livre no mesmo dia. Se não houver, não serão acumulados para amanhã. Cadastre sua rotina na agenda para evitar interrupções. Horários do Android podem sofrer atrasos.</p></form><div class="form-actions"><button id="reminder-permission" type="button" class="button">Permitir avisos do sistema</button><button id="storage-persist" type="button" class="button">Solicitar armazenamento persistente</button></div><p id="reminder-native-status" class="card-kicker" role="status" hidden></p><p id="reminder-status" class="backup-status" role="status"></p><p class="card-kicker">Registros confirmados são salvos no dispositivo. Sem conta ou nuvem. Faça backups: apagar dados do app pode apagar seus registros. No navegador, avisos com o app fechado não funcionam; a versão Android usa agendamento nativo, sujeito às permissões e à economia de bateria.</p></section>
+<section id="configuracoes" class="card preference-card" aria-labelledby="pref-heading"><header class="agenda-header"><div><span class="agenda-kicker">DO SEU JEITO</span><h2 id="pref-heading">Personalização</h2><p class="card-kicker">Escolha a base clara ou escura. O rank define o destaque.</p></div></header>
+<div class="pref-section"><h3>Aparência</h3><p class="card-kicker">As cores de destaque evoluem automaticamente com o seu rank. Escolha apenas a base da interface.</p><div id="pref-themes" class="theme-grid" role="group" aria-label="Aparência"><button type="button" data-theme="dark" aria-pressed="false" class="theme-choice"><span class="theme-preview" style="--swatch-accent:#9eb6d5;--swatch-bg:#0c1220" aria-hidden="true"><i></i><b></b><b></b></span><strong>Escuro</strong></button><button type="button" data-theme="light" aria-pressed="false" class="theme-choice"><span class="theme-preview" style="--swatch-accent:#496078;--swatch-bg:#edf1f7" aria-hidden="true"><i></i><b></b><b></b></span><strong>Claro</strong></button></div><a href="#rank-roadmap" class="button button-ghost">Ver todos os ranks</a></div>
+<div class="pref-section"><h3>Leitura e movimento</h3><label class="form-field"><span>Espaçamento dos painéis</span><select id="pref-density"><option value="comfortable">Confortável</option><option value="compact">Compacto</option></select></label><label class="pref-check"><input id="pref-motion" type="checkbox"><span>Permitir transições e movimentos suaves</span></label></div>
+<div class="pref-section"><h3>Atalhos favoritos</h3><p class="card-kicker">Escolha até seis áreas para aparecerem na tela Hoje. A ordem segue a sua seleção.</p><div id="pref-favorite-list" class="pref-check-grid"></div></div>
+<div class="pref-section"><h3>Menos informação na tela inicial</h3><p class="card-kicker">Marque os painéis que prefere manter recolhidos. Eles continuam acessíveis pelos atalhos e podem ser abertos a qualquer momento.</p><div id="pref-panel-list" class="pref-check-grid"></div></div>
+<div class="form-actions"><button id="pref-reset" class="button button-ghost" type="button">Restaurar aparência padrão</button><a href="#dados" class="button button-ghost">Gerenciar backup</a></div><p id="pref-status" class="backup-status" role="status"></p><p class="card-kicker">Alterações salvas automaticamente no dispositivo. Restaurar a aparência não apaga seu progresso.</p></section>
+<section id="dados" class="card backup-card" aria-labelledby="backup-title">
+<header class="card-header"><div><h2 id="backup-title">Meus dados</h2><p class="card-kicker">Leve seu progresso com você.</p></div></header>
+<div class="backup-grid"><div class="backup-option"><h3>Exportar progresso</h3><p>Salve seu progresso em um arquivo. Finanças, diário, recuperação e contador pessoal são opcionais. O timer será exportado pausado.</p><label class="routine-label"><input type="checkbox" id="backup-private"> Incluir contador pessoal</label><label class="routine-label"><input type="checkbox" id="backup-finance"> Incluir finanças e planejamento</label><label class="routine-label"><input type="checkbox" id="backup-journal"> Incluir diário, ritual e reflexão</label><label class="routine-label"><input type="checkbox" id="backup-recovery"> Incluir sono e recuperação</label><label class="routine-label"><input type="checkbox" id="backup-encrypt"> Proteger arquivo com senha (recomendado)</label><div id="backup-password-fields" class="backup-password-fields" hidden><label class="form-field"><span>Senha (mínimo 12 caracteres)</span><input id="backup-password" type="password" autocomplete="new-password" maxlength="256"></label><label class="form-field"><span>Confirmar senha</span><input id="backup-password-confirm" type="password" autocomplete="new-password" maxlength="256"></label><p class="card-kicker">Não existe recuperação de senha. Guarde-a em local separado e seguro.</p></div><p id="backup-protection-note" class="card-kicker">Sem proteção, o arquivo pode ser lido por qualquer pessoa que tenha acesso a ele.</p><button type="button" id="backup-download" class="button button-primary">Baixar backup</button></div>
+<section class="backup-option cloud-card" aria-labelledby="cloud-heading"><header class="agenda-header"><div><span class="agenda-kicker">CONTINUIDADE</span><h3 id="cloud-heading">Conta Google</h3><p id="cloud-availability" class="card-kicker"></p></div><strong id="cloud-state">Não conectada</strong></header><div class="auto-backup-rows"><div><span>Conta</span><strong id="cloud-account">Nenhuma conta</strong></div><div><span>Última cópia confirmada</span><strong id="cloud-last">—</strong></div></div><p id="cloud-pending" class="card-kicker"></p><p id="cloud-message" class="backup-status" role="status"></p><div class="form-actions"><button id="cloud-connect" type="button" class="button button-primary" disabled>Conectar conta Google</button><button id="cloud-sync" type="button" class="button button-ghost" hidden>Sincronizar agora</button><button id="cloud-disconnect" type="button" class="button button-ghost" hidden>Desconectar</button></div><button id="cloud-keep" type="button" class="button button-ghost" hidden>Manter progresso deste aparelho</button><h4 id="cloud-list-title" hidden>Cópias disponíveis no Drive (até 20 mais recentes)</h4><ul id="cloud-copy-list" class="study-logs" hidden></ul><p class="card-kicker">A conexão é opcional. Após autorização, o backup em nuvem inclui todos os registros pessoais, usando a proteção da sua conta Google, sem criptografia adicional por senha. Se houver versões diferentes, confira e escolha antes de substituir os dados. O modo offline permanece disponível.</p></section><section class="backup-option auto-backup-card" aria-labelledby="auto-backup-heading"><h3 id="auto-backup-heading">Recuperação automática</h3><p class="card-kicker">O Impulso salva suas alterações automaticamente e mantém duas cópias locais dos registros, inclusive os pessoais, mais uma cópia antes da recuperação. Não é necessário escolher arquivos no dia a dia.</p><div class="auto-backup-rows"><div><span>Última cópia</span><strong id="auto-backup-latest">—</strong><button id="auto-backup-restore" type="button" class="button button-ghost" disabled>Conferir</button></div><div><span>Cópia anterior</span><strong id="auto-backup-previous">—</strong><button id="auto-backup-restore-previous" type="button" class="button button-ghost" disabled>Conferir</button></div><div><span>Antes de recuperar</span><strong id="auto-backup-safety">—</strong><button id="auto-backup-restore-safety" type="button" class="button button-ghost" disabled>Conferir</button></div></div><p id="auto-backup-status" role="status" class="card-kicker">Verificando cópias locais…</p><button id="auto-backup-now" type="button" class="button button-ghost">Atualizar cópia agora (opcional)</button><p class="card-kicker">As cópias ficam no mesmo dispositivo, sem criptografia adicional. Limpar dados ou desinstalar pode apagá-las. A conta Google será necessária para recuperar em outro aparelho.</p></section><div class="backup-option"><h3>Restaurar progresso</h3><p>Confira o resumo e confirme antes de substituir seus dados.</p><label class="form-field" for="backup-file"><span>Arquivo JSON</span><input type="file" id="backup-file" accept=".json,application/json"></label><button id="backup-native-open" type="button" class="button button-ghost" hidden>Escolher arquivo do celular</button><div id="backup-unlock" class="backup-password-fields" hidden><p class="card-kicker">Este arquivo está criptografado. Digite a senha para conferir o conteúdo.</p><label class="form-field"><span>Senha do arquivo</span><input id="backup-import-password" type="password" autocomplete="off" maxlength="256"></label><div class="form-actions"><button id="backup-unlock-button" type="button" class="button button-primary">Desbloquear</button><button id="backup-unlock-cancel" type="button" class="button button-ghost">Cancelar</button></div></div><div id="backup-preview" hidden><p id="backup-summary"></p><div class="form-actions"><button type="button" id="backup-restore" class="button button-primary" disabled>Restaurar</button><button type="button" id="backup-cancel" class="button button-secondary">Cancelar</button></div></div></div></div>
+<details class="player-method"><summary>Recuperação técnica de dados</summary><p class="card-kicker">Cópia bruta de todos os dados locais, inclusive privados. Se a proteção por senha estiver marcada, será criptografada. Use apenas para resgate técnico; não pode ser importada pelo restaurador normal.</p><button id="backup-rescue" type="button" class="button button-ghost">Exportar cópia bruta</button></details><p id="backup-status" class="backup-status" role="status"></p><p class="backup-note">Guarde os arquivos em local seguro. Os dados permanecem no dispositivo.</p>
+</section>
+    </main>
+  </div>
+  <div id="notice" class="notice" hidden>
+    <span id="notice-text" role="status"></span>
+    <button type="button" id="notice-undo" class="button button-focus" hidden>Desfazer</button>
+    <button type="button" id="notice-dismiss" class="button button-ghost" aria-label="Fechar aviso">×</button>
+  </div>
+<nav class="mobile-dock" aria-label="Navegação rápida"><a href="#inicio" data-view="hoje"><span aria-hidden="true">⌂</span>Hoje</a><a href="#missoes" data-view="executar"><span aria-hidden="true">◴</span>Foco</a><a href="#jogador" data-view="evolucao"><span aria-hidden="true">◇</span>Status</a><a href="#financas" data-view="financas"><span aria-hidden="true">$</span>Finanças</a><button id="mobile-more" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true">☰</span>Mais</button></nav><dialog id="mobile-menu" aria-label="Todas as áreas"><header class="agenda-header"><h2>Explorar Impulso</h2><button type="button" id="mobile-close" class="button">Fechar</button></header><label class="form-field mobile-search"><span>Encontrar uma área</span><input id="mobile-search" type="search" placeholder="Buscar hábitos, estudos, agenda…" autocomplete="off"></label><p id="mobile-search-empty" class="card-kicker" hidden>Nenhuma área encontrada.</p><div class="mobile-menu-grid"><a href="#ritual">Meu dia</a><a href="#agenda">Agenda</a><a href="#rotina">Hábitos</a><a href="#mapa">Projetos e metas</a><a href="#estudos">Estudos</a><a href="#carreira">Carreira</a><a href="#conhecimento">Conhecimento</a><a href="#academia">Academia</a><a href="#recuperacao">Sono e recuperação</a><a href="#diario">Diário</a><a href="#autocuidado">Autocuidado</a><a href="#disciplina">Disciplina</a><a href="#compromisso">Compromisso</a><a href="#reflexao">Reflexão</a><a href="#produtividade">Produtividade</a><a href="#desafios">Desafios</a><a href="#relatorio">Relatório de evolução</a><a href="#lembretes">Lembretes</a><a href="#configuracoes">Configurações</a><a href="#dados">Meus dados</a></div></dialog>
+<dialog id="focus-immersive-dialog" aria-labelledby="immersive-title"><header class="immersive-header"><span class="agenda-kicker">IMPULSO · FOCO</span><button id="immersive-close" type="button" class="button button-ghost">Sair</button></header><div class="immersive-content"><span id="immersive-mode" class="focus-pill">Sessão de foco</span><h2 id="immersive-title">Uma coisa de cada vez</h2><p id="immersive-task">Foco livre</p><div id="immersive-clock" role="timer" aria-label="Tempo restante">25:00</div><div class="form-actions"><button id="immersive-toggle" class="button button-primary" type="button">Iniciar foco</button><button id="immersive-reset" class="button button-ghost" type="button">Reiniciar</button></div><p id="immersive-status" role="status" class="card-kicker"></p><p class="card-kicker">Sair não interrompe o temporizador. O modo imersivo oculta a interface do app, mas não bloqueia outros aplicativos.</p></div></dialog>
+</body>
+</html>

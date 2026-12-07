@@ -1,0 +1,45 @@
+<script>
+(()=>{
+ const connection={connected:false,email:'',state:'disconnected',message:'Não conectada',last:0,pending:false,signature:'',copies:[]};
+ const mock={connection,queue:null,queues:0};
+ window.cloudMock=mock;
+ window.ImpulsoAndroid={
+  cloudStatus(){window.impulsoCloudStatus?.(mock.connection);},
+  cloudConnect(){mock.connectRequested=true;},
+  cloudBegin(id){mock.queue={id,text:''};},
+  cloudAppend(id,chunk){if(mock.queue?.id===id)mock.queue.text+=chunk;},
+  cloudCommit(id){mock.queues++;window.impulsoCloudQueueResult(id,true);},
+  cloudDownload(id,file,signature){mock.download={id,file,signature};},
+  cloudAdopt(signature,file){sessionStorage.setItem('cloud-adopted',signature+':'+file);},
+  cloudKeepLocal(signature){mock.kept=signature;},
+  cloudDisconnect(){mock.disconnectRequested=true;},
+  cloudSyncNow(){mock.syncRequested=true;}
+ };
+})();
+window.addEventListener('DOMContentLoaded',async()=>{
+ const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+ const until=async(fn,msg)=>{for(let i=0;i<120;i++){if(fn())return;await wait(50);}throw Error(msg);};
+ const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p);};
+ const mock=window.cloudMock;
+ try{
+ if(sessionStorage.getItem('cloud-test')==='restored'){
+ check(window.impulsoMissionSnapshot().tasks.length===1&&window.impulsoMissionSnapshot().tasks[0].title==='Cópia remota','Restauração incorreta');
+ check(sessionStorage.getItem('cloud-adopted')==='remote-signature:file_1','Adoção não confirmada');
+ result('PASS: consentimento, fila automática, conta, conflito, prévia, cancelamento e restauração da nuvem simulada.');return;
+ }
+ go('missoes');$('task-title').value='Local';$('task-form').requestSubmit();await until(()=>!$('auto-backup-restore').disabled,'Cópia local ausente');
+ check(mock.queues===0,'Enviou dados antes de conectar');
+ const remote=window.impulsoBackupSnapshot();remote.missions.tasks[0].title='Cópia remota';
+ go('dados');$('cloud-connect').click();check(mock.connectRequested,'Não solicitou conexão');
+ mock.connection={connected:true,email:'teste@example.invalid',state:'conflict',message:'Confira versões',last:0,pending:true,signature:'remote-signature',copies:[{id:'file_1',date:new Date().toISOString(),size:1024}]};
+ window.impulsoCloudStatus(mock.connection);await until(()=>mock.queues===1,'Fila não gerada');
+ check(JSON.parse(mock.queue.text).missions.tasks[0].title==='Local','Fila incorreta');check(!$('cloud-keep').hidden&&$('cloud-last').textContent.includes('Nenhuma'),'Conflito/estado falso');
+ $('cloud-keep').click();check(mock.kept==='remote-signature','Escolha local não encaminhada');
+ const retrieve=async()=>{$('cloud-copy-list').querySelector('button').click();const req=mock.download;check(req.file==='file_1','Cópia incorreta');window.fetch=async path=>{check(path==='/cloud/'+req.id,'Endpoint incorreto');return new Response(JSON.stringify(remote),{status:200});};await window.impulsoCloudDownloadResult(req.id,true,'/cloud/'+req.id);check(!$('backup-restore').disabled,'Prévia ausente');};
+ await retrieve();check(window.impulsoMissionSnapshot().tasks[0].title==='Local','Prévia sobrescreveu dados');
+ $('backup-cancel').click();check(!sessionStorage.getItem('cloud-adopted'),'Cancelamento adotou versão');
+ await retrieve();check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+ window.confirm=()=>true;sessionStorage.setItem('cloud-test','restored');$('backup-restore').click();await wait(1300);result('FAIL: restauração não recarregou '+$('backup-status').textContent);
+ }catch(e){result('FAIL: '+e.message);}
+});
+</script>

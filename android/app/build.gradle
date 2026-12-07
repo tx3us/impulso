@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'br.com.impulso.local'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'br.com.impulso.local'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '5.3'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/webAssets')
+}
+def webRoot = rootProject.projectDir.parentFile
+tasks.register('syncWebAssets', Sync) {
+    from(webRoot) { include '*.js', '*.css', 'index.html' }
+    into(layout.buildDirectory.dir('generated/webAssets'))
+}
+tasks.named('preBuild').configure { dependsOn tasks.named('syncWebAssets') }
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-auth:22.0.0'
+    implementation 'androidx.work:work-runtime:2.10.1'
+}

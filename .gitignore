@@ -1,0 +1,13 @@
+# Generated or machine-specific
+android/.gradle/
+android/**/build/
+android/local.properties
+android/oauth-debug.txt
+*.jks
+*.keystore
+*.apk
+*.aab
+*.log
+node_modules/
+.env
+.env.*
