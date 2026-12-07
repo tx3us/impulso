@@ -81,6 +81,6 @@
   document.addEventListener('impulso:agenda-changed',render);
   window.addEventListener('focus',render);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
-  setInterval(render,60000);
+  window.impulsoClock.every(render,60000);
   render();
 })();

@@ -11,3 +11,13 @@ android/oauth-debug.txt
 node_modules/
 .env
 .env.*
+# Private/runtime data
+*backup*.json
+*rescue*.json
+*checkpoint*.json
+google-services.json
+credentials*.json
+client_secret*.json
+*.pem
+*.p12
+*.pfx

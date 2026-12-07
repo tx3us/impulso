@@ -67,6 +67,6 @@ window.impulsoSpendingSnapshot=()=>JSON.parse(JSON.stringify(state));window.impu
 window.addEventListener('storage',e=>{if(e.key===key){try{state=validate(JSON.parse(e.newValue||'null'));ok=true;$('spending-limit').value=state.limit===null?'':state.limit/100;render();}catch{ok=false;report('Falha ao ler dados.',true);}}});
 let queued=false;function schedule(){if(queued||$('financas').hidden||$('compras-conscientes').hidden)return;queued=true;requestAnimationFrame(()=>{queued=false;render();});}
 for(const e of ['impulso:finance-changed','impulso:coach-changed','impulso:future-changed','impulso:data-changed','impulso:view-changed'])document.addEventListener(e,schedule);
-window.addEventListener('focus',schedule);setInterval(()=>{if(!document.hidden)schedule();},60000);
+window.addEventListener('focus',schedule);window.impulsoClock.every(()=>{if(!document.hidden)schedule();},60000);
 $('spending-limit').value=state.limit===null?'':state.limit/100;render();
 })();

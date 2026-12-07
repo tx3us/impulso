@@ -101,6 +101,6 @@ function render(){
 }
 window.impulsoGymSnapshot=()=>JSON.parse(JSON.stringify(state));window.impulsoGymValidate=validate;
 window.addEventListener('storage',e=>{if(e.key!==key)return;try{state=validate(JSON.parse(e.newValue||'null'));ok=true;render();}catch{ok=false;report('Falha ao ler os dados.',true);}});
-let shown=day();setInterval(()=>{if(shown!==day()){if($('gym-log-date').value===shown)$('gym-log-date').value=day();shown=day();render();}},60000);
+let shown=day();window.impulsoClock.every(()=>{if(shown!==day()){if($('gym-log-date').value===shown)$('gym-log-date').value=day();shown=day();render();}},60000);
 $('gym-log-date').value=day();render();if(!ok)report('Os registros salvos não puderam ser lidos e não serão sobrescritos.',true);
 })();

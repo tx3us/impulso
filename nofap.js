@@ -74,7 +74,7 @@ $('nofap-clear').addEventListener('click',()=>{if(confirm('Apagar apenas o conta
 window.impulsoNoFapSnapshot=()=>JSON.parse(JSON.stringify(state));window.impulsoNoFapValidate=validate;
 window.addEventListener('storage',e=>{if(e.key!==key)return;try{state=validate(JSON.parse(e.newValue||'null'));ok=true;render();document.dispatchEvent(new Event('impulso:data-changed'));}catch{ok=false;report('Falha ao ler os dados.',true);}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();calendar();}});
-setInterval(()=>{if(!document.hidden&&!$('compromisso').hidden&&$('nofap-panel').open)tick();},15000);
+window.impulsoClock.every(()=>{if(!document.hidden&&!$('compromisso').hidden&&$('nofap-panel').open)tick();},15000);
 $('nofap-panel').addEventListener('toggle',()=>{if($('nofap-panel').open)tick();});
 const milestones=[1,3,7,14,30,60,90,180,365];
 function summary(){
@@ -87,6 +87,6 @@ function renderCheckin(){const b=$('nofap-checkin');b.disabled=state.checkins.in
 $('nofap-checkin').addEventListener('click',()=>{if(!state.checkins.includes(day()))save({...state,checkins:[...state.checkins,day()]},'Prática consciente registrada.');});
 let lastSignature='';
 function refresh(){const s=summary(),sig=JSON.stringify([day(),s.current,s.best,s.milestones]);if(sig!==lastSignature){lastSignature=sig;renderCheckin();calendar();document.dispatchEvent(new Event('impulso:data-changed'));}}
-setInterval(()=>{if(!document.hidden)refresh();},60000);window.addEventListener('focus',refresh);
+window.impulsoClock.every(()=>{if(!document.hidden)refresh();},60000);window.addEventListener('focus',refresh);
 render();if(!ok)report('Dados anteriores indisponíveis; eles não serão sobrescritos.',true);
 })();

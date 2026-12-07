@@ -532,7 +532,14 @@ function timerDuration() {
   return minutes * millisecondsPerMinute;
 }
 
+let activeFocusClock=null;
+function manageFocusClock(){
+  const needed=state.timer.endAt!==null&&!document.hidden;
+  if(needed&&activeFocusClock===null)activeFocusClock=setInterval(tick,500);
+  else if(!needed&&activeFocusClock!==null){clearInterval(activeFocusClock);activeFocusClock=null;}
+}
 function renderTimer(now = Date.now()) {
+  manageFocusClock();
   const { mode, remaining, endAt, focusMinutes } = state.timer;
   const running = endAt !== null;
   const isBreak = mode === 'break';
@@ -701,13 +708,13 @@ window.addEventListener('storage', (event) => {
 });
 window.addEventListener('focus', tick);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) tick();
+  manageFocusClock();if (!document.hidden) tick();
 });
 
 renderBoard();
 tick();
 if (!storageAvailable) showNotice('O armazenamento local está indisponível. As mudanças serão mantidas nesta aba.');
-window.setInterval(tick, 500);
+window.impulsoClock.every(tick,30000);
 
 window.impulsoMissionSnapshot = () => {
   tick();

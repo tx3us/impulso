@@ -100,6 +100,6 @@
   window.addEventListener('storage',e=>{if(e.key!==key)return;try{state=validate(JSON.parse(e.newValue||JSON.stringify(empty())));ok=true;if(editing&&!state.courses.some(x=>x.id===editing))reset();render();}catch{ok=false;report('Falha ao ler dados de outra aba.',true);}});
   let current=today();
   const refresh=()=>{if(today()!==current){if($('study-log-date').value===current)$('study-log-date').value=today();current=today();render();}};
-  window.addEventListener('focus',refresh);setInterval(refresh,60000);
+  window.addEventListener('focus',refresh);window.impulsoClock.every(refresh,60000);
   reset();$('study-log-date').value=today();render();if(!ok)report('Não foi possível ler o histórico salvo; ele não será sobrescrito.',true);
 })();

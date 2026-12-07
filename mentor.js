@@ -16,9 +16,9 @@ function plan(now){
  const check=journey.checkins.find(x=>x.date===today),recovery=window.impulsoRecoverySnapshot().entries.find(x=>x.date===today),energy=check?.energy==='low'||recovery?.energy==='low'?'low':check?.energy||(recovery?.energy==='unknown'?'unknown':recovery?.energy)||'unknown';
  const blocks=agenda.filter(a=>occurs(a,now,today)).sort((a,b)=>a.start.localeCompare(b.start));
  const remaining=blocks.filter(a=>!a.done.includes(today));
- const active=remaining.filter(a=>minutes(a.start)<=mins&&minutes(a.end)>mins);
+ const active=blocks.filter(a=>minutes(a.start)<=mins&&minutes(a.end)>mins&&(["trabalho","estudos","treino"].includes(a.category)||!a.done.includes(today)));
  const rest=blocks.find(a=>a.category==='descanso'&&minutes(a.start)<=mins&&minutes(a.end)>mins);
- const next=remaining.find(a=>minutes(a.start)>mins);
+ const next=blocks.find(a=>minutes(a.start)>mins&&(["trabalho","estudos","treino","descanso"].includes(a.category)||!a.done.includes(today)));
  const gap=next?minutes(next.start)-mins:null;
  const open=missions.tasks.filter(t=>!Number.isFinite(t.completedAt));
  const isPriority=t=>t.priorityDate===loose||t.priorityDate===today;
@@ -31,7 +31,7 @@ function plan(now){
  const status=window.impulsoStatusData();
  const hasActivity=status?.allDates.includes(today)||blocks.some(b=>b.done.includes(today));
  const blockCard=a=>action('block:'+a.id,'agenda',a.title,a.start+'–'+a.end+' · '+(labels[a.category]||'Agenda')+(a.category==='descanso'?' · Preserve sua pausa.':''),'Ver agenda','agenda');
- const candidates=[];
+ const candidates=[];const fits=c=>gap===null||c.kind!=="missão"||!open.find(t=>t.id===c.taskId)?.estimate||open.find(t=>t.id===c.taskId).estimate<=gap-5;
  for(const t of open){
   const priority=isPriority(t),urgent=t.due&&t.due<=today,important=t.quadrant==='do'||t.quadrant==='plan';
   const fit=gap===null||Boolean(t.estimate&&t.estimate<=gap-5);
@@ -60,17 +60,17 @@ function plan(now){
  else if(window.impulsoTimerRunning?.()){main=action('running','foco','Sessão em andamento','Volte ao temporizador existente, sem iniciar uma sessão duplicada.','Voltar ao foco','foco');why='Seu temporizador já está em andamento.';locked=true;}
  else if(window.impulsoRitualToday().closed){main=action('closed','pausa','Dia encerrado','Você já fez sua revisão. Preserve seu descanso ou reabra o dia se quiser continuar.','Ver meu dia','ritual-evening');why='Você encerrou o dia no ritual diário.';locked=true;if(active.length||next&&gap<=15){main=blockCard(active[0]||next);why='O dia está encerrado, mas há um compromisso registrado neste horário ou próximo.';}}
  else if(recovery?.soreness==='high'){main=action('recovery','cuidado','Respeitar a recuperação','Você relatou desconforto intenso. Considere descansar e não force o treino.','Rever recuperação','recuperacao');why='Seu registro de hoje indicou desconforto muscular intenso.';locked=true;}
- else if(energy==='low'||mode==='gentle'){main=restart;why=energy==='low'?'Seu registro de hoje indicou pouca energia.':'Você escolheu um ritmo leve.';locked=true;}
- else if(active.length){main=blockCard(active[0]);why='Este bloco está no horário atual da sua agenda.';locked=true;}
+ else if(active.length){main=blockCard(active[0]);why='Este bloco está no horário atual da sua agenda. Preserve o tempo reservado.';locked=true;}
  else if(next&&gap<=15){main=blockCard(next);why='Seu próximo compromisso começa em até 15 minutos.';locked=true;}
+ else if(energy==='low'||mode==='gentle'){main=restart;why=energy==='low'?'Seu registro de hoje indicou pouca energia.':'Você escolheu um ritmo leve.';locked=true;}
  else{
-  const ranked=candidates.filter(c=>!dismissed.has(c.id)).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+  const ranked=candidates.filter(c=>!dismissed.has(c.id)&&fits(c)).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
   main=ranked[0];
   if(main)why=main.kind==='missão'?'Classificação, prioridade, prazo e tempo previsto ajudam a ordenar as missões.':main.id==='bills'?'Há compromissos financeiros cadastrados que precisam ser conferidos.':main.id==='reviews'?'Sua biblioteca tem cartões disponíveis para revisão.':'Esta opção foi selecionada a partir dos seus registros e do ritmo escolhido.';
   else if(next&&!dismissed.has('block:'+next.id)){main=blockCard(next);why='É o próximo compromisso planejado.';locked=true;}
   else{main=hasActivity||dismissed.size?action('done','pausa','Reconheça o que você fez','Não é necessário criar mais obrigações. Você pode descansar ou revisar o dia.','Abrir diário','diario'):action('new','começo','Escolha uma prioridade','Defina uma tarefa concreta que caiba no seu dia.','Criar missão','task-title');why='Não há outra sugestão prioritária nos registros atuais.';locked=true;}
  }
- const alternatives=locked?(energy==='low'||mode==='gentle'||rest||recovery?.soreness==='high'?[pause]:[]):candidates.filter(c=>c.id!==main.id&&!dismissed.has(c.id)).sort((a,b)=>b.score-a.score).slice(0,2);
+ const alternatives=locked?(energy==='low'||mode==='gentle'||rest||recovery?.soreness==='high'?[pause]:[]):candidates.filter(c=>c.id!==main.id&&!dismissed.has(c.id)&&fits(c)).sort((a,b)=>b.score-a.score).slice(0,2);
  const pattern=locked?'':window.impulsoBehaviorHint(now);return {energy,mode,main,why,alternatives,locked,gap,priorities:priorities.length,due:due.length,reviews,bills,pattern};
 }
 function open(item){
@@ -104,7 +104,7 @@ function render(){
 function schedule(){if(queued||$('mentor').hidden||document.hidden)return;queued=true;requestAnimationFrame(()=>{queued=false;render();});}
 for(const e of ['impulso:data-changed','impulso:agenda-changed','impulso:map-changed','impulso:status-changed','impulso:coach-changed','impulso:future-changed','impulso:view-changed'])document.addEventListener(e,schedule);
 window.addEventListener('storage',schedule);window.addEventListener('focus',schedule);document.addEventListener('visibilitychange',schedule);
-setInterval(schedule,60000);
+window.impulsoClock.every(schedule,60000);
 $('mentor-mode').value=mode;document.addEventListener('impulso:ritual-mode',e=>{mode=e.detail;$('mentor-mode').value=mode;dismissed.clear();render();});
 $('mentor-mode').addEventListener('change',e=>{mode=e.target.value;dismissed.clear();render();});
 $('mentor-refresh').addEventListener('click',()=>{dismissed.clear();signature='';render();$('mentor-updated').textContent='Sugestões revisadas com seus registros atuais.';});

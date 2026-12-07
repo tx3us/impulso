@@ -111,7 +111,7 @@
       modified=true;
       keys.forEach((k,i)=>{if(values[i]===originals[i])return;changed.push(i);if(values[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,values[i]);});
       ensure(keys.every((k,i)=>localStorage.getItem(k)===values[i]),'Falha ao verificar restauração.');
-      const done=restoreCallback;clear();try{done?.();}catch{}location.reload();
+      const done=restoreCallback;clear();if(done){try{await done();}catch{try{sessionStorage.setItem("impulso-cloud-restore-warning","Dados restaurados neste aparelho. A confirmação na nuvem não foi concluída; confira a conta antes de sincronizar.");}catch{}}}location.reload();
     } catch(e) {
       let recovered=true;
       if(modified&&originals){try{for(const i of changed.reverse()){try{if(localStorage.getItem(keys[i])===originals[i])continue;if(originals[i]===null)localStorage.removeItem(keys[i]);else localStorage.setItem(keys[i],originals[i]);}catch{recovered=false;}}recovered=recovered&&keys.every((k,i)=>localStorage.getItem(k)===originals[i]);}catch{recovered=false;}}

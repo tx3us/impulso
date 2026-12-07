@@ -79,6 +79,6 @@ window.impulsoDisciplineSnapshot=()=>JSON.parse(JSON.stringify(state));
 window.impulsoDisciplineValidate=validate;
 window.impulsoAttributeTargets=()=>({...state.targets});
 window.addEventListener('storage',e=>{if(e.key!==key)return;try{state=validate(JSON.parse(e.newValue||'null'));ok=true;targets();render();document.dispatchEvent(new Event('impulso:data-changed'));}catch{ok=false;report('Falha ao ler dados de outra aba.',true);}});
-let shown=day();setInterval(()=>{if(shown!==day()){shown=day();render();}},60000);
+let shown=day();window.impulsoClock.every(()=>{if(shown!==day()){shown=day();render();}},60000);
 targets();render();if(!ok)report('Não foi possível ler os dados de disciplina; eles não serão sobrescritos.',true);
 })();

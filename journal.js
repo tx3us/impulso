@@ -47,6 +47,6 @@ function renderHistory(){
 window.impulsoJournalSnapshot=()=>JSON.parse(JSON.stringify(state));window.impulsoJournalValidate=validate;
 window.addEventListener('storage',e=>{if(e.key!==key)return;try{state=validate(JSON.parse(e.newValue||'null'));ok=true;renderHistory();if(!dirty)load(loadedDate,false);else report('Diário alterado em outra aba. Revise antes de salvar.');}catch{ok=false;report('Falha ao ler dados.',true);}});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
-$('journal-date').max=day();setInterval(()=>{$('journal-date').max=day();},60000);
+$('journal-date').max=day();window.impulsoClock.every(()=>{$('journal-date').max=day();},60000);
 load(day(),false);renderHistory();if(!ok)report('Dados anteriores indisponíveis.',true);
 })();

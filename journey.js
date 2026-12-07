@@ -73,6 +73,6 @@ function render(){
 window.impulsoJourneySnapshot=()=>JSON.parse(JSON.stringify(state));
 window.impulsoJourneyValidate=data=>validate(data??empty());
 window.addEventListener('storage',e=>{if(e.key!==key)return;try{state=validate(JSON.parse(e.newValue||JSON.stringify(empty())));ok=true;checkin();render();}catch{ok=false;report('Falha na leitura dos dados.',true);}});
-let shown=day();setInterval(()=>{if(shown!==day()){shown=day();checkin();render();}},60000);
+let shown=day();window.impulsoClock.every(()=>{if(shown!==day()){shown=day();checkin();render();}},60000);
 checkin();render();if(!ok)report('Não foi possível ler os dados da jornada; não serão sobrescritos.',true);
 })();

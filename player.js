@@ -28,12 +28,12 @@ function calculate(data,start,end,days,targets){
  const activity=new Set();
  let habits=0,focus=0,study=0,training=0,actions=0;
  for(const h of data.routine)for(const date of new Set(h.days))if(inside(date)){habits++;activity.add(date);}
- for(const s of data.missions.sessions){const d=stampDay(s.finishedAt);if(inside(d)){focus+=s.minutes;activity.add(d);}}
- for(const t of data.missions.tasks){const d=stampDay(t.completedAt);if(inside(d)){actions++;activity.add(d);}}
+ for(const s of data.missions.sessions){const d=stampDay(s.finishedAt);if(s.finishedAt<=Date.now()&&inside(d)){focus+=s.minutes;activity.add(d);}}
+ for(const t of data.missions.tasks){const d=stampDay(t.completedAt);if(t.completedAt<=Date.now()&&inside(d)){actions++;activity.add(d);}}
  for(const s of data.study.logs)if(inside(s.date)){study+=s.minutes;activity.add(s.date);}
  for(const a of data.agenda)for(const d of new Set(a.done))if(inside(d)){
   if(a.category==='treino')training+=minutes(a.end)-minutes(a.start);
-  if(a.category!=='descanso')actions++;activity.add(d);
+  if(a.category!=='descanso'&&!a.missionId){actions++;activity.add(d);}
  }
  const count=k=>(data.status?.dates[k]||[]).filter(inside).length;const gymDays=new Set(data.gym.logs.filter(l=>inside(l.date)).map(l=>l.date)).size;for(const d of data.status?.allDates||[])if(inside(d))activity.add(d);const raw=[habits,focus,study,training,actions,count("autocuidado"),count("financas"),activity.size];
  const practiced=count('pratica'),learningDays=count('aprendizado'),projectDays=count('projetos');const scores=raw.map((v,i)=>cap(v/((targets[attrs[i].key]??attrs[i].target)*days)*100));scores[3]=Math.max(scores[3],cap(gymDays/days*100));scores[0]=Math.max(scores[0],cap(practiced/days*100));scores[2]=Math.max(scores[2],cap(learningDays/days*100));scores[4]=Math.max(scores[4],cap(projectDays/days*100));return {raw,scores,active:activity.size,gymDays,disciplineDays:practiced,learningDays,projectDays};
@@ -58,7 +58,7 @@ function draw(now,prev){
  now.forEach((v,i)=>{const [x,y]=point(i,v/100);chart.append(svg('circle',{cx:x,cy:y,r:3,class:'radar-dot'}));});
 }
 function achievements(data,discipline){
- const completed=data.missions.tasks.filter(t=>Number.isFinite(t.completedAt));
+ const completed=data.missions.tasks.filter(t=>Number.isFinite(t.completedAt)&&t.completedAt<=Date.now());
  const days=new Set();
  for(const h of data.routine)for(const d of h.days)days.add(d);
  for(const t of completed)days.add(stampDay(t.completedAt));
@@ -67,7 +67,7 @@ function achievements(data,discipline){
  for(const l of data.study.logs)days.add(l.date);
  const items=[
   ['Primeiro passo','Conclua uma missão',completed.length,1,'✓'],
-  ['Mente focada','Conclua 5 sessões de foco',data.missions.sessions.length,5,'◴'],
+  ['Mente focada','Conclua 5 sessões de foco',data.missions.sessions.filter(s=>s.finishedAt<=Date.now()).length,5,'◴'],
   ['Aprendiz ativo','Registre 60 minutos de estudo',data.study.logs.reduce((s,l)=>s+l.minutes,0),60,'▤'],
   ['Movimento','Registre treino em 3 dias',data.status?.dates.treino.length||0,3,'◇'],
   ['Presença','Registre atividade em 7 dias diferentes',data.status?.allDates.length||days.size,7,'◎'],
@@ -147,6 +147,6 @@ function schedule(){if(pending||$('jogador').hidden||document.hidden)return;pend
 document.addEventListener('impulso:data-changed',schedule);document.addEventListener('impulso:status-changed',schedule);document.addEventListener('impulso:view-changed',schedule);
 window.addEventListener('storage',schedule);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule();});
-setInterval(()=>{const now=day(new Date());if(now!==lastDay){lastDay=now;schedule();}},60000);
+window.impulsoClock.every(()=>{const now=day(new Date());if(now!==lastDay){lastDay=now;schedule();}},60000);
 render(true);
 })();

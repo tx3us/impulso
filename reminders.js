@@ -78,6 +78,6 @@ $('reminder-policy-form').addEventListener('submit',e=>{e.preventDefault();if(sa
 document.addEventListener('impulso:agenda-changed',()=>{render();renderNotices();syncNative();tick();});
 window.impulsoReminderSnapshot=()=>JSON.parse(JSON.stringify(state));window.impulsoReminderValidate=validate;
 window.addEventListener('storage',e=>{if(e.key===key){try{state=validate(JSON.parse(e.newValue||'null'));ok=true;loadPolicy();render();renderNotices();syncNative();}catch{ok=false;report('Falha ao ler dados.',true);}}});
-window.addEventListener('focus',()=>{tick();if(nativeSignature===null)syncNative();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});setInterval(tick,30000);
+window.addEventListener('focus',()=>{tick();if(nativeSignature===null)syncNative();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});window.impulsoClock.every(tick,30000);
 loadPolicy();if(native){$('reminder-native-status').hidden=false;$('reminder-native-status').textContent='Sincronizando horários locais com o Android…';$('reminder-description').textContent='Avisos internos e lembretes do Android, inclusive fora do app quando permitidos. Os horários são aproximados.';}render();renderNotices();syncNative();tick();if(!ok)report('Lembretes anteriores indisponíveis.',true);
 })();

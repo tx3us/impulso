@@ -47,6 +47,6 @@ $('care-meal-form').addEventListener('submit',e=>{e.preventDefault();const group
 $('care-planned').addEventListener('change',e=>{const date=day();save({...state,checks:[...state.checks.filter(x=>x.date!==date),{date,planned:e.target.checked}]},'Planejamento atualizado.');});
 window.impulsoCareSnapshot=()=>JSON.parse(JSON.stringify(state));window.impulsoCareValidate=validate;
 window.addEventListener('storage',e=>{if(e.key!==key)return;try{state=validate(JSON.parse(e.newValue||'null'));ok=true;$('care-target').value=state.waterTarget||'';render();}catch{ok=false;report('Falha ao ler dados.',true);}});
-let shown=day();setInterval(()=>{if(shown!==day()){shown=day();render();}},60000);
+let shown=day();window.impulsoClock.every(()=>{if(shown!==day()){shown=day();render();}},60000);
 render();if(!ok)report('Dados anteriores indisponíveis.',true);
 })();

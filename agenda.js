@@ -19,7 +19,7 @@
       typeof x.title==='string'&&x.title.trim()&&x.title.length<=100&&
       Object.hasOwn(categories,x.category)&&validDay(x.date)&&validTime(x.start)&&validTime(x.end)&&mins(x.end)>mins(x.start)&&
       ['once','daily','weekdays'].includes(x.repeat)&&Array.isArray(x.done)&&x.done.every(validDay)&&
-      new Set(x.done).size===x.done.length;
+      new Set(x.done).size===x.done.length&&(x.missionId===undefined||typeof x.missionId==='string'&&x.missionId.length>0&&x.missionId.length<=200&&x.repeat==='once');
   }
   function read(raw){
     const data=JSON.parse(raw||'[]');
@@ -64,6 +64,7 @@
     $('agenda-next-meta').textContent=next?(active?'Agora · ':'A seguir · ')+next.start+'–'+next.end+' · '+categories[next.category]:todayEntries.length?'Confira sua programação e ajuste quando precisar.':'Adicione seu primeiro bloco de tempo.';
     const list=$('agenda-list');list.replaceChildren();
     $('agenda-empty').hidden=dayEntries.length!==0;
+    const missions=dayEntries.some(a=>a.missionId)?window.impulsoMissionSnapshot().tasks:[];
     for(const entry of dayEntries){
       const done=entry.done.includes(selected),row=node('li','agenda-row'+(done?' is-done':''));
       row.dataset.id=entry.id;row.dataset.category=entry.category;
@@ -80,6 +81,7 @@
         const day=selected, updated=entries.map(x=>x.id===entry.id?{...x,done:done?x.done.filter(d=>d!==day):[...x.done,day]}:x);
         if(commit(updated,done?'Bloco reaberto.':'Bloco concluído.'))list.querySelector('[data-id="'+CSS.escape(entry.id)+'"] .agenda-check')?.focus();
       });
+      if(entry.missionId){const mission=missions.find(t=>t.id===entry.missionId);info.append(node('span','card-kicker',mission?(mission.completedAt?'Missão concluída':'Missão vinculada'):'Missão não está mais cadastrada'));if(mission&&!mission.completedAt)actions.append(button('Focar',()=>window.impulsoTaskActions.focus(mission.id),'Preparar foco para '+entry.title));}
       actions.append(check,button('Editar',()=>startEdit(entry),'Editar '+entry.title),button('Excluir',()=>{
         if(!confirm('Excluir '+(entry.repeat==='once'?'este bloco':'esta série recorrente e seu histórico')+'?'))return;
         if(commit(entries.filter(x=>x.id!==entry.id),'Bloco excluído.')){if(editing===entry.id)resetForm();$('agenda-title').focus();}
@@ -120,6 +122,8 @@
     const old=entries.find(x=>x.id===editing);
     const item={id:old?.id??(crypto.randomUUID?.()||Date.now()+'-'+Math.random()),title:$('agenda-title').value.trim(),
       category:$('agenda-category').value,date:$('agenda-form-date').value,start:$('agenda-start').value,end:$('agenda-end').value,repeat:$('agenda-repeat').value,done:old?.done??[]};
+    if(old?.missionId&&item.repeat==='once')item.missionId=old.missionId;
+    if(old?.missionId&&item.repeat!=='once'&&!confirm('Transformar este bloco em uma série remove o vínculo com a missão. Continuar?'))return;
     if(!validEntry(item)){report('Preencha os campos e use um horário final posterior ao inicial.',true);return;}
     if(item.repeat==='weekdays'&&[0,6].includes(dateFrom(item.date).getDay())){report('Para a rotina de segunda a sexta, escolha uma data inicial em dia útil.',true);return;}
     if(!old&&entries.length>=500){report('Limite de 500 blocos e séries.',true);return;}
@@ -132,6 +136,23 @@
     const updated=old?entries.map(x=>x.id===item.id?item:x):[...entries,item];
     if(commit(updated,old?'Bloco atualizado.':'Bloco adicionado.')){setDay(item.date);resetForm();$('agenda-title').focus();}
   });
+  window.impulsoAgendaAddPlan=items=>{
+    if(!storageOK||!Array.isArray(items)||items.length<1||items.length>3||entries.length+items.length>500)return false;
+    try{
+      // Refuse stale edits from another tab instead of overwriting it.
+      if(JSON.stringify(read(window.impulsoStorage.read(key)))!==JSON.stringify(entries))return false;
+      const tasks=window.impulsoMissionSnapshot().tasks,proposed=[];
+      for(const x of items){
+        const task=tasks.find(t=>t.id===x.missionId&&!t.completedAt);
+        const now=new Date(),current=now.getHours()*60+now.getMinutes();
+        if(!task||!Number.isInteger(task.estimate)||x.date<today()||x.date===today()&&mins(x.start)<=current||mins(x.end)-mins(x.start)!==task.estimate)return false;
+        const item={id:crypto.randomUUID?.()||Date.now()+'-'+Math.random(),title:task.title.slice(0,100),category:'pessoal',date:x.date,start:x.start,end:x.end,repeat:'once',done:[],missionId:task.id};
+        if(!validEntry(item)||[...entries,...proposed].some(a=>occurs(a,item.date)&&(a.missionId===item.missionId||mins(a.start)<mins(item.end)&&mins(item.start)<mins(a.end))))return false;
+        proposed.push(item);
+      }
+      return commit([...entries,...proposed],'Plano incluído. Missões existentes vinculadas.');
+    }catch{return false;}
+  };
   window.impulsoAgendaValidate=data=>{if(!Array.isArray(data)||data.length>500)throw Error("Agenda invalida.");return read(JSON.stringify(data));};
   window.impulsoAgendaSnapshot=()=>JSON.parse(JSON.stringify(entries));
   window.addEventListener('storage',e=>{
@@ -145,7 +166,7 @@
     render();
   }
   window.addEventListener('focus',refresh);
-  setInterval(refresh,60000);
+  window.impulsoClock.every(refresh,60000);
   resetForm();render();
   if(!storageOK)report('Não foi possível ler sua agenda. Os dados salvos não serão sobrescritos.',true);
 })();

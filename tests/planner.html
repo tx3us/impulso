@@ -1,0 +1,29 @@
+<script>
+(()=>{
+ const RealDate=Date,d=new RealDate();d.setHours(8,0,0,0);const now=+d;
+ window.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[now]));}static now(){return now;}};
+ const day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');window.plannerDay=day;
+ localStorage.setItem('impulso-agenda-v1',JSON.stringify([{id:'work',title:'Trabalho',category:'trabalho',date:day,start:'09:00',end:'10:00',repeat:'daily',done:[day]},{id:'rest',title:'Descanso',category:'descanso',date:day,start:'11:00',end:'12:00',repeat:'once',done:[]}]));
+})();
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+try{
+go('missoes');
+for(const [title,estimate] of [['Primeira',45],['Segunda',30],['Terceira',90],['Sem duração',null]]){$('task-title').value=title;$('task-estimate').value=estimate??'';$('task-form').requestSubmit();}
+const day=window.plannerDay,p=window.impulsoPlanner.compute(day,'08:00','12:00');
+check(p.suggestions.length===2&&p.suggestions[0].start==='08:05'&&p.suggestions[1].start==='10:05','Janelas incorretas '+JSON.stringify(p));
+check(p.unknown===1,'Duração não registrada');
+go('ritual');$('day-planner').open=true;$('planner-date').value=day;$('planner-start').value='08:00';$('planner-end').value='12:00';$('planner-form').requestSubmit();
+check(!$('planner-apply').disabled&&$('planner-list').children.length===2,'Proposta não exibida');
+const before=window.impulsoStatusXP();window.confirm=()=>true;$('planner-apply').click();await wait(80);
+const blocks=window.impulsoAgendaSnapshot().filter(a=>a.missionId);check(blocks.length===2&&window.impulsoMissionSnapshot().tasks.length===4,'Vínculo/duplicação');
+check(window.impulsoStatusXP()===before,'Planejamento concedeu XP');
+check(window.impulsoPlanner.compute(day,'08:00','12:00').suggestions.length===0,'Planejamento duplicado');
+const row=[...$('agenda-list').children].find(n=>n.dataset.id===blocks[0].id);row.querySelector('.agenda-check').click();await wait(100);check(window.impulsoStatusXP()===before,'XP duplicado em bloco vinculado');
+check(window.impulsoAgendaValidate(blocks).length===2,'Backup rejeita vínculo');
+check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+result('PASS: janelas protegidas, estimativas, vínculo, confirmação, XP sem duplicação e backup.');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

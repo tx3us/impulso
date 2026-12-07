@@ -10,7 +10,7 @@
   cloudAppend(id,chunk){if(mock.queue?.id===id)mock.queue.text+=chunk;},
   cloudCommit(id){mock.queues++;window.impulsoCloudQueueResult(id,true);},
   cloudDownload(id,file,signature){mock.download={id,file,signature};},
-  cloudAdopt(signature,file){sessionStorage.setItem('cloud-adopted',signature+':'+file);},
+  async cloudAdopt(signature,file){await new Promise(r=>setTimeout(r,250));sessionStorage.setItem('cloud-adopted',signature+':'+file);return true;},
   cloudKeepLocal(signature){mock.kept=signature;},
   cloudDisconnect(){mock.disconnectRequested=true;},
   cloudSyncNow(){mock.syncRequested=true;}

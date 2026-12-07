@@ -1,0 +1,32 @@
+<script>
+(()=>{
+ const RealDate=Date,base=new RealDate();base.setHours(12,0,0,0);
+ const now=+base;
+ window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}};
+ const d=new Date(),day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ window.foundationDay=day;
+ localStorage.setItem('impulso-agenda-v1',JSON.stringify([{id:'work',title:'Trabalho protegido',category:'trabalho',date:day,start:'11:00',end:'12:30',repeat:'daily',done:[day]}]));
+ localStorage.setItem('impulso-journey-v1',JSON.stringify({projects:[],checkins:[{date:day,energy:'low',note:''}],wins:[],circles:[]}));
+})();
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+try{
+check(window.impulsoClock.count()>=20,'Relógio não centralizou atualizações');
+go('mentor');await wait(60);check($('mentor-action-title').textContent==='Trabalho protegido','Compromisso marcado como concluído não foi protegido');
+const day=window.foundationDay;
+const agenda=[{id:'next',title:'Academia protegida',category:'treino',date:day,start:'12:25',end:'14:00',repeat:'daily',done:[day]}];
+const update=(key,data)=>{const raw=JSON.stringify(data);localStorage.setItem(key,raw);window.dispatchEvent(new StorageEvent('storage',{key,newValue:raw}));};
+update('impulso-agenda-v1',agenda);
+update('impulso-journey-v1',{projects:[],checkins:[],wins:[],circles:[]});
+go('missoes');$('task-title').value='Missão longa';$('task-priority').checked=true;$('task-estimate').value='60';$('task-form').requestSubmit();
+$('task-title').value='Missão curta';$('task-estimate').value='10';$('task-form').requestSubmit();
+go('mentor');$('mentor-refresh').click();await wait(100);
+check($('mentor-action-title').textContent==='Missão curta','Mentor sugeriu missão maior que a janela: '+$('mentor-action-title').textContent);
+check(!$('mentor-alternatives').textContent.includes('Missão longa'),'Alternativa não coube na janela');
+check(window.impulsoMissionSnapshot().tasks.length===2,'Dados duplicados');
+check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+result('PASS: relógio compartilhado, compromissos protegidos, janela livre e dados preservados.');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

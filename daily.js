@@ -90,7 +90,7 @@
   });
   const refresh = () => { if (shownDay !== dateKey()) render(); };
   window.addEventListener('focus',refresh);
-  setInterval(refresh,30000);
+  window.impulsoClock.every(refresh,30000);
   render();
   if(!readable) report('Não foi possível ler a rotina salva. Os dados existentes não serão sobrescritos.');
 })();

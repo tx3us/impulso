@@ -18,5 +18,5 @@ function render(){
  const d=new Date(),index=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%readings.length;
  if(lastIndex===index)return;lastIndex=index;const [ref,verse,thought]=readings[index];$('reflection-verse').textContent=verse;$('reflection-ref').textContent=ref+' · reflexão baseada no texto bíblico';$('reflection-thought').textContent=thought;
 }
-render();window.addEventListener('focus',render);setInterval(()=>{if(!document.hidden)render();},60000);
+render();window.addEventListener('focus',render);window.impulsoClock.every(()=>{if(!document.hidden)render();},60000);
 })();

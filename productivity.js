@@ -46,7 +46,7 @@ function schedule(){dirty=true;if(queued||$('produtividade').hidden)return;queue
 $('matrix-search').addEventListener('input',schedule);$('matrix-filter').addEventListener('change',schedule);
 for(const event of ['impulso:data-changed','impulso:view-changed'])document.addEventListener(event,schedule);
 window.addEventListener('storage',schedule);window.addEventListener('focus',schedule);
-let shown=day();setInterval(()=>{if(shown!==day()){shown=day();schedule();}},60000);
+let shown=day();window.impulsoClock.every(()=>{if(shown!==day()){shown=day();schedule();}},60000);
 const dialog=$('focus-immersive-dialog'),observer=new MutationObserver(syncFocus);
 function syncFocus(){
  if(!dialog.open)return;

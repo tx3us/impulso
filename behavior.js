@@ -58,6 +58,6 @@ function invalidate(){dirty=true;if(queued||$('relatorio').hidden)return;queued=
 for(const e of ['impulso:data-changed','impulso:agenda-changed','impulso:status-changed','impulso:finance-changed','impulso:map-changed','impulso:spending-changed'])document.addEventListener(e,invalidate);
 document.addEventListener('impulso:view-changed',()=>{if(!$('relatorio').hidden)invalidate();});
 window.addEventListener('storage',invalidate);window.addEventListener('focus',invalidate);
-let shown=day();setInterval(()=>{if(day()!==shown){shown=day();invalidate();}},60000);
+let shown=day();window.impulsoClock.every(()=>{if(day()!==shown){shown=day();invalidate();}},60000);
 invalidate();
 })();

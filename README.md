@@ -154,3 +154,9 @@ Seletor nativo compacto em telas pequenas para areas com muitas abas, busca loca
 
 ## Impulso 5.3: sistema de evolução individual
 Ranks E/D/C/B/A/S centralizados (níveis 1/3/6/10/15/21; 100 XP por nível), cores automáticas, apenas base escura ou clara, migração das preferências antigas. Ícone vetorial original. Estratégia individual baseada no radar: pontos fortes, evolução comparada e uma área a explorar; mínimo de três dias registrados em período de 7/30 dias. Não mede talento nem adiciona XP. Sem competição ou punição. Android ainda precisa de compilação e validação.
+
+## Impulso 5.4: fundação
+Relógio compartilhado para atualização em primeiro plano, temporizador de foco ativo sob demanda, mentor protege compromissos e filtra missões pela janela disponível, radar ignora atividades futuras e descanso isolado, restauração Google aguarda confirmação nativa. Planejador em Meu dia: até três missões estimadas em janelas escolhidas pelo usuário, cinco minutos de margem, confirmação explícita, vínculo permanente com a missão e sem XP duplicado. Todos os 48 testes web e dois testes Java passaram; SDK e validação Android real pendentes.
+
+## Controle de versões
+Git local preserva o histórico. A cada etapa validada, executar tests/run.ps1, revisar o diff e os arquivos staged, criar commit descritivo e, quando origin estiver configurado, publicar sem force-push. Repositório público deve conter apenas código, documentação e testes sintéticos. Nunca versionar backups, dados reais, senhas, tokens, keystores, local.properties, arquivos OAuth locais ou APKs gerados. Não há publicação automática em segundo plano.

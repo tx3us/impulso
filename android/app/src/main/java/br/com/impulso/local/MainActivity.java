@@ -251,8 +251,11 @@ public final class MainActivity extends Activity {
                 .setNegativeButton("Cancelar",null).setPositiveButton("Manter",(d,w)->{if(!CloudSync.acceptLocal(MainActivity.this,signature))cloudMessage("A lista mudou. Confira as cópias novamente.");MainActivity.this.cloudStatus();}).show();});
         }
         @JavascriptInterface public void cloudDownload(String request,String file,String signature){runOnUiThread(()->MainActivity.this.cloudDownload(request,file,signature));}
-        @JavascriptInterface public void cloudAdopt(String signature,String id){
-            runOnUiThread(()->{if(validPage()&&!CloudSync.adoptRestored(MainActivity.this,signature,id))cloudMessage("Dados locais restaurados. Confira a situação da nuvem antes de sincronizar.");MainActivity.this.cloudStatus();});
+        @JavascriptInterface public boolean cloudAdopt(String signature,String id){
+            // Return the actual acknowledgement before WebView reloads.
+            if(closed)return false;
+            try{boolean ok=CloudSync.adoptRestored(MainActivity.this,signature,id);runOnUiThread(MainActivity.this::cloudStatus);return ok;}
+            catch(Exception e){return false;}
         }
         @JavascriptInterface public void syncReminders(String times){
             runOnUiThread(()->{if(validPage())reminderStatus(ReminderReceiver.sync(MainActivity.this,times));});

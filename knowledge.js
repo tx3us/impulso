@@ -41,6 +41,6 @@ $('flash-grade').onclick=e=>{const b=e.target.closest('[data-grade]');if(!b||!re
 $('knowledge-search').addEventListener('input',render);
 window.impulsoKnowledgeSnapshot=()=>JSON.parse(JSON.stringify(state));window.impulsoKnowledgeValidate=validate;
 window.addEventListener('storage',e=>{if(e.key!==key)return;try{state=validate(JSON.parse(e.newValue||'null'));ok=true;reset();render();}catch{ok=false;report('Falha ao ler dados.',true);}});
-window.addEventListener('focus',()=>{if(!$('conhecimento').hidden)render();});document.addEventListener('impulso:view-changed',()=>{if(!$('conhecimento').hidden)render();});let shown=day();setInterval(()=>{if(day()!==shown){shown=day();render();}},60000);
+window.addEventListener('focus',()=>{if(!$('conhecimento').hidden)render();});document.addEventListener('impulso:view-changed',()=>{if(!$('conhecimento').hidden)render();});let shown=day();window.impulsoClock.every(()=>{if(day()!==shown){shown=day();render();}},60000);
 render();
 })();

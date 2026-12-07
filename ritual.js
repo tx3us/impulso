@@ -75,6 +75,6 @@ window.impulsoRitualSnapshot=()=>JSON.parse(JSON.stringify(state));window.impuls
 window.addEventListener('storage',e=>{if(e.key!==key)return;try{state=validate(JSON.parse(e.newValue||'null'));ok=true;signature='';render();document.dispatchEvent(new Event('impulso:data-changed'));}catch{ok=false;window.impulsoStorage.invalid(key);report('Dados indisponíveis.',true);}});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 for(const event of ['impulso:data-changed','impulso:agenda-changed','impulso:status-changed','impulso:view-changed'])document.addEventListener(event,schedule);
-window.addEventListener('focus',schedule);setInterval(schedule,60000);
+window.addEventListener('focus',schedule);window.impulsoClock.every(schedule,60000);
 $('ritual-mode').value=current().mode;$('ritual-tomorrow').value=current().tomorrow;render();if(!ok)report('Dados anteriores indisponíveis.',true);
 })();

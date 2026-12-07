@@ -17,7 +17,7 @@ if(!(Test-Path $cmd)){
  if(!$Zip){
   [xml]$repo=(Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 'https://dl.google.com/android/repository/repository2-1.xml').Content
   $pkg=$repo.SelectSingleNode("//*[local-name()='remotePackage' and @path='cmdline-tools;latest']")
-  $archive=$pkg.SelectSingleNode("archives/archive[host-os='windows']/complete")
+  $archive=$pkg.SelectSingleNode("*[local-name()='archives']/*[local-name()='archive'][*[local-name()='host-os']='windows']/*[local-name()='complete']")
   $name=[string]$archive.url;$sha=[string]$archive.checksum;$size=[long]$archive.size
   if($name -notmatch '^commandlinetools-win-[0-9]+_latest\.zip$' -or $sha -notmatch '^[a-fA-F0-9]{40}$' -or $size -le 0){throw 'Metadados do SDK invalidos'}
   $Zip=Join-Path $base $name

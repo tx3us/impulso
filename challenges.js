@@ -103,6 +103,6 @@ window.impulsoChallengeSnapshot=()=>JSON.parse(JSON.stringify(state));window.imp
 document.addEventListener('impulso:data-changed',schedule);document.addEventListener('impulso:agenda-changed',schedule);
 window.addEventListener('storage',e=>{if(e.key===key){try{state=validate(JSON.parse(e.newValue||'null'));ok=true;reset();}catch{ok=false;report('Falha ao ler dados.',true);}}schedule();});
 window.addEventListener('focus',schedule);document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule();});
-let shown=day();setInterval(()=>{if(shown!==day()){shown=day();schedule();}},60000);
+let shown=day();window.impulsoClock.every(()=>{if(shown!==day()){shown=day();schedule();}},60000);
 reset();render();if(!ok)report('Os dados anteriores não puderam ser lidos e não serão sobrescritos.',true);
 })();

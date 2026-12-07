@@ -67,7 +67,7 @@ window.impulsoCloudDownloadResult=async(id,ok,message)=>{
   if(!r.ok)throw Error('Não foi possível ler a cópia.');
   const text=await r.text();if(new Blob([text]).size>5*1024*1024)throw Error('Cópia muito grande.');
   if(!status.connected||downloading!==request)throw Error('Operação cancelada.');
-  window.impulsoPreviewAutomatic(JSON.parse(text),()=>bridge.cloudAdopt(request.sig,request.file));
+  window.impulsoPreviewAutomatic(JSON.parse(text),async()=>{const confirmed=await bridge.cloudAdopt(request.sig,request.file);if(confirmed!==true)throw Error("Adoção não confirmada.");});
   say('Cópia validada. Confira o resumo e confirme para restaurar.');
  }catch(e){say(e.message,true);}finally{if(downloading===request)downloading=null;}
 };
@@ -77,5 +77,5 @@ $('cloud-disconnect').onclick=()=>{if(native)bridge.cloudDisconnect();};
 $('cloud-keep').onclick=()=>{if(native&&status.connected&&status.signature)bridge.cloudKeepLocal(status.signature);};
 document.addEventListener('impulso:view-changed',()=>{if(native&&!$('dados').hidden)bridge.cloudStatus();});
 window.addEventListener('focus',()=>{if(native)bridge.cloudStatus();});
-render();if(native)bridge.cloudStatus();
+render();if(native)bridge.cloudStatus();const warning=sessionStorage.getItem("impulso-cloud-restore-warning");if(warning){sessionStorage.removeItem("impulso-cloud-restore-warning");alert(warning);}
 })();

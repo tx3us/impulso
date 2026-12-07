@@ -72,6 +72,6 @@ $('review-next').addEventListener('click',()=>{offset=Math.max(0,offset-1);sched
 $('review-today').addEventListener('click',()=>{offset=0;schedule();});
 for(const event of ['impulso:data-changed','impulso:agenda-changed','impulso:status-changed','impulso:finance-changed','impulso:view-changed'])document.addEventListener(event,schedule);
 window.addEventListener('storage',schedule);window.addEventListener('focus',schedule);
-let shown=day(new Date());setInterval(()=>{const d=day(new Date());if(d!==shown){shown=d;schedule();}},60000);
+let shown=day(new Date());window.impulsoClock.every(()=>{const d=day(new Date());if(d!==shown){shown=d;schedule();}},60000);
 schedule();
 })();
