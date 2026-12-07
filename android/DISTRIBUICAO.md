@@ -29,3 +29,9 @@ https://developer.android.com/studio/publish/app-signing
 https://developer.android.com/google/play/app-updates
 https://developer.android.com/identity/authorization
 https://developers.google.com/workspace/drive/api/guides/appdata
+
+## Validação local de produção (RC6)
+A variante releasecheck usa as configurações de release, pacote br.com.impulso.local.releasecheck, nome de instalação Impulso Validação, marcador interno de teste e certificado debug somente para instalação de laboratório. Não é um APK de distribuição. Não é depurável nem possui INTERNET. Comando Gradle :app:assembleReleasecheck; não substitui a instalação principal. Usar exclusivamente dados fictícios.
+
+## Revisão Lint RC6
+0 erros e 6 avisos, sem supressões. Corrigidos quatro avisos por tratamento explícito de falhas de escrita de agendamento/listagem e apply para status informativo. A gravação síncrona de desconexão continua deliberada (revisar tratamento de falha); WebView necessita JavaScript, com rede e acesso a arquivos bloqueados e CSP. Atualização de SDK/WorkManager exige testes de compatibilidade; não mudar apenas para silenciar Lint. Recurso launcher WebP não usado continua preservado para revisão de identidade visual.

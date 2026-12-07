@@ -1,3 +1,12 @@
+# Impulso 6.0 RC6 - estabilidade nativa e validação de produção (07/12/2026)
+
+- VersionCode 13. Tratamento explícito de falhas ao gravar agendamento/cancelamento de lembretes e lista de cópias Google. Status informativo da nuvem usa apply; sincronização durável preservada. Reagendamento via receiver protege contra exceções; título de notificação identifica edição.
+- Nova variante releasecheck, pacote separado br.com.impulso.local.releasecheck, nome Impulso Validação, configurações release não depuráveis, sem INTERNET, assinatura debug para laboratório. A interface conserva marcador Impulso Teste. Não é distribuição definitiva.
+- Build debug, sandbox, releasecheck, release APK e AAB concluído. Manifestos finais release e releasecheck conferidos sem INTERNET e sem application-debuggable; três variantes de teste assinadas v2 e instaladas no Moto G10. Lint release: 0 erros, 6 avisos (antes 10), sem supressões. Revisão documentada em android/DISTRIBUICAO.md.
+- Regressão RC6: 54/54 navegador, 3/3 Java, 1/1 Node. Edição releasecheck criada sem registros pessoais, missão fictícia RC6_Validacao salva, reinicialização completa do Moto G10 confirmada via sys.boot_completed=1 e uptime 43 s (antes 2915 s), missão permanece aberta após boot. Edição principal reaberta e mantém 50 XP e guia 2/4.
+- Pendências: teste de entrega de lembretes após reboot, outros Androids/SDK, revisão dos seis avisos restantes, OAuth real autorizado com dados fictícios, política pública e contato do responsável, chave de produção e migração. Nenhuma chave definitiva criada, nenhum pagamento, nenhum envio de dados ao Drive. APK/AAB de distribuição permanecem sem assinatura definitiva.
+
+
 # Impulso 6.0 RC5 - preparação de produção (07/12/2026)
 
 - VersionCode 12. Edições debug e sandbox compiladas, assinaturas v2 verificadas e instaladas no Moto G10. Edição principal conferida com 50 XP e duas etapas iniciais concluídas.

@@ -17,7 +17,7 @@ final class CloudSync {
     static final String PREFS="impulso_cloud_v1", PERIODIC="impulso-cloud-periodic", ONE="impulso-cloud-pending";
     static final long MIN_UPLOAD_MS=15*60*1000L;
     static SharedPreferences prefs(Context c){return c.getSharedPreferences(PREFS,Context.MODE_PRIVATE);}
-    static boolean sandbox(Context c){return c.getPackageName().endsWith(".sandbox");}
+    static boolean sandbox(Context c){return c.getPackageName().endsWith(".sandbox")||c.getPackageName().endsWith(".releasecheck");}
     static boolean available(Context c){return BuildConfig.DEBUG&&!sandbox(c);}
     static boolean connected(Context c){return available(c)&&!prefs(c).getString("session","").isEmpty();}
     static String session(Context c){return prefs(c).getString("session","");}
@@ -46,12 +46,12 @@ final class CloudSync {
             .put("count",connected?p.getInt("count",0):0);
     }
     static synchronized void setStatus(Context c,String session,String state,String message){
-        if(session.equals(session(c)))prefs(c).edit().putString("status",state).putString("message",message).commit();
+        if(session.equals(session(c)))prefs(c).edit().putString("status",state).putString("message",message).apply();
     }
     static synchronized boolean current(Context c,String session){return available(c)&&!session.isEmpty()&&session.equals(session(c));}
     static synchronized void rememberListing(Context c,String session,CloudDrive.Listing list)throws Exception{
         if(!current(c,session))throw new IOException("Conta desconectada.");
-        prefs(c).edit().putString("seen",list.signature).putString("copies",list.preview().toString()).putInt("count",list.entries.size()).commit();
+        if(!prefs(c).edit().putString("seen",list.signature).putString("copies",list.preview().toString()).putInt("count",list.entries.size()).commit())throw new IOException("Não foi possível gravar a lista de cópias.");
     }
     static void connect(Context c,String email,String token,String expectedSession)throws Exception{
         if(!available(c))throw new IOException("Sincronização indisponível nesta edição.");

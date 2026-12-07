@@ -82,21 +82,21 @@ public final class ReminderReceiver extends BroadcastReceiver {
         SharedPreferences p=prefs(c);AlarmManager a=c.getSystemService(AlarmManager.class);
         Config cfg=config(p);SortedSet<Integer> times=cfg.times;long now=System.currentTimeMillis(),old=p.getLong("at",0);
         if(!allowed(c)||times.isEmpty()){
-            a.cancel(alarm(c,0));p.edit().remove("at").commit();return;
+            a.cancel(alarm(c,0));if(!p.edit().remove("at").commit())throw new IllegalStateException("Não foi possível gravar o cancelamento.");return;
         }
         if(!replace&&old>0&&old<=now&&now-old<=7200000L)return; // let a queued delivery finish
         long at=ReminderClock.next(now,ZoneId.systemDefault(),times,delivered(p,times),cfg.policy);
         // Re-arm even if the recorded timestamp matches, because the OS may have canceled the old PendingIntent.
-        if(!p.edit().putLong("at",at).commit())return;
+        if(!p.edit().putLong("at",at).commit())throw new IllegalStateException("Não foi possível gravar o agendamento.");
         if(at==0){a.cancel(alarm(c,0));return;}
-        try{a.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,alarm(c,at));}catch(RuntimeException ex){p.edit().remove("at").commit();throw ex;}
+        try{a.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,alarm(c,at));}catch(RuntimeException ex){if(!p.edit().remove("at").commit())ex.addSuppressed(new IllegalStateException("Não foi possível limpar o agendamento."));throw ex;}
     }
     static boolean hasScheduled(Context c){return prefs(c).getLong("at",0)>0;}
     @Override public void onReceive(Context c,Intent i){
         if(i==null)return;
         String action=i.getAction();
         if(!ACTION.equals(action)){
-            if(Intent.ACTION_BOOT_COMPLETED.equals(action)||Intent.ACTION_TIME_CHANGED.equals(action)||Intent.ACTION_TIMEZONE_CHANGED.equals(action)||Intent.ACTION_MY_PACKAGE_REPLACED.equals(action))schedule(c,true);
+            if(Intent.ACTION_BOOT_COMPLETED.equals(action)||Intent.ACTION_TIME_CHANGED.equals(action)||Intent.ACTION_TIMEZONE_CHANGED.equals(action)||Intent.ACTION_MY_PACKAGE_REPLACED.equals(action))try{schedule(c,true);}catch(RuntimeException ex){android.util.Log.w("ImpulsoReminder","Falha ao reagendar lembretes.");}
             return;
         }
         synchronized(ReminderReceiver.class){
@@ -112,12 +112,12 @@ public final class ReminderReceiver extends BroadcastReceiver {
                     Intent open=new Intent(c,MainActivity.class).setAction("br.com.impulso.local.OPEN_REMINDERS").addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     PendingIntent tap=PendingIntent.getActivity(c,805,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
                     try{manager(c).notify(NOTIFICATION,new Notification.Builder(c,CHANNEL)
-                        .setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("Impulso")
+                        .setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle(c.getApplicationInfo().loadLabel(c.getPackageManager()))
                         .setContentText("Você tem um lembrete pessoal. Abra o app para conferir.")
                         .setVisibility(Notification.VISIBILITY_PRIVATE).setOnlyAlertOnce(true).setContentIntent(tap).setAutoCancel(true).build());}catch(SecurityException ignored){}
                 }
             }else e.commit();
-            schedule(c,true);
+            try{schedule(c,true);}catch(RuntimeException ex){android.util.Log.w("ImpulsoReminder","Falha ao reagendar lembretes.");}
         }
     }
 }
