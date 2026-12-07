@@ -17,10 +17,22 @@
   const unique = a => new Set(a.map(x=>x.id)).size===a.length;
   const ensure = (ok,msg) => {if (!ok) throw Error(msg);};
   const nullable = (x,check) => x===null || check(x);
+  // Bound imported structure before invoking individual module validators.
+  function bounded(data){
+    const stack=[[data,0]];let count=0;
+    while(stack.length){const [v,depth]=stack.pop();ensure(++count<=250000&&depth<=32,'Backup complexo demais.');
+      if(typeof v==='string'){ensure(v.length<=262144,'Texto excede o limite do backup.');continue;}
+      if(v===null||typeof v!=='object')continue;
+      const ks=Object.keys(v);ensure(ks.length<=20000,'Lista ou objeto excede o limite do backup.');
+      for(const k of ks){ensure(k!=='__proto__'&&k!=='constructor'&&k!=='prototype','Chave de backup não permitida.');stack.push([v[k],depth+1]);}
+    }
+  }
   function validate(data) {
+    bounded(data);
     ensure(obj(data) && data.format==='impulso-backup' && data.version===1 && str(data.exportedAt) && Number.isFinite(Date.parse(data.exportedAt)), 'Arquivo de backup incompatível.');
     const m=data.missions, g=data.goals, r=data.routine ?? [];
     ensure(obj(m) && Array.isArray(m.tasks) && Array.isArray(m.sessions) && obj(m.timer), 'Dados de missões incompletos.');
+    ensure(m.tasks.length<=5000&&m.sessions.length<=20000,'Histórico de missões ou foco excede o limite.');
     ensure(m.tasks.every(x=>obj(x)&&nonempty(x.id)&&nonempty(x.title)&&str(x.nextStep)&&stamp(x.createdAt)&&nullable(x.completedAt,stamp)&&nullable(x.priorityDate,day)&&(x.quadrant===undefined||["inbox","do","plan","delegate","later"].includes(x.quadrant))&&(x.due===undefined||x.due===""||padded(x.due))&&(x.estimate===undefined||x.estimate===null||Number.isInteger(x.estimate)&&x.estimate>=1&&x.estimate<=1440))&&unique(m.tasks),'Missões inválidas ou repetidas.');
     ensure(m.sessions.every(x=>obj(x)&&nonempty(x.id)&&stamp(x.finishedAt)&&[15,25,45].includes(x.minutes))&&unique(m.sessions),'Sessões inválidas ou repetidas.');
     const t=m.timer;

@@ -53,13 +53,13 @@ final class CloudSync {
         if(!current(c,session))throw new IOException("Conta desconectada.");
         if(!prefs(c).edit().putString("seen",list.signature).putString("copies",list.preview().toString()).putInt("count",list.entries.size()).commit())throw new IOException("Não foi possível gravar a lista de cópias.");
     }
-    static void connect(Context c,String email,String token,String expectedSession)throws Exception{
+    static void connect(Context c,String email,String token,String expectedSession,java.util.function.BooleanSupplier active)throws Exception{
         if(!available(c))throw new IOException("Sincronização indisponível nesta edição.");
         CloudDrive drive=new CloudDrive(token);JSONObject account=drive.account();
         if(!email.equalsIgnoreCase(account.getString("emailAddress")))throw new IOException("A conta selecionada não corresponde ao Drive autorizado.");
         CloudDrive.Listing list=drive.list();
         synchronized(CloudSync.class){
-            if(!expectedSession.equals(session(c)))throw new IOException("Conexão alterada.");SharedPreferences p=prefs(c);boolean existing=connected(c);
+            if(!active.getAsBoolean()||!expectedSession.equals(session(c)))throw new IOException("Conexão alterada.");SharedPreferences p=prefs(c);boolean existing=connected(c);
             if(existing&&!account.getString("permissionId").equals(p.getString("accountId","")))throw new IOException("Desconecte a conta anterior antes de mudar.");
             String s=existing?session(c):UUID.randomUUID().toString();
             SharedPreferences.Editor e=p.edit().putString("session",s).putString("email",email).putString("accountId",account.getString("permissionId"))
@@ -93,19 +93,20 @@ final class CloudSync {
         wm.enqueueUniqueWork(ONE,ExistingWorkPolicy.KEEP,new OneTimeWorkRequest.Builder(CloudWorker.class).setConstraints(constraint)
             .setInitialDelay(now?0:45,TimeUnit.SECONDS).setBackoffCriteria(BackoffPolicy.EXPONENTIAL,2,TimeUnit.MINUTES).build());
     }
-    static synchronized void disconnect(Context c){
-        prefs(c).edit().clear().commit();queueFile(c).delete();
+    static synchronized boolean disconnect(Context c){
         WorkManager.getInstance(c).cancelUniqueWork(ONE);WorkManager.getInstance(c).cancelUniqueWork(PERIODIC);
+        if(!prefs(c).edit().clear().commit())return false;
+        queueFile(c).delete();return true;
     }
     static synchronized boolean acceptLocal(Context c,String seen){
         SharedPreferences p=prefs(c);
-        if(!connected(c)||seen.isEmpty()||!seen.equals(p.getString("seen","")))return false;
+        if(!connected(c)||seen==null||seen.isEmpty()||!seen.equals(p.getString("seen","")))return false;
         boolean ok=p.edit().putString("base",seen).putString("status","waiting").putString("message","Você escolheu manter os dados deste aparelho. As outras cópias continuam no Drive.").commit();
         if(ok)schedule(c,true);return ok;
     }
     static synchronized boolean adoptRestored(Context c,String seen,String id){
         SharedPreferences p=prefs(c);
-        if(!connected(c)||!CloudRules.validId(id)||seen.isEmpty()||!seen.equals(p.getString("seen","")))return false;
+        if(!connected(c)||!CloudRules.validId(id)||seen==null||seen.isEmpty()||!seen.equals(p.getString("seen","")))return false;
         // Rotate the session so a previously queued worker cannot publish a stale local snapshot.
         boolean ok=p.edit().putString("session",UUID.randomUUID().toString()).putString("base",seen).remove("lastHash")
             .putLong("last",System.currentTimeMillis()).putString("status","synced").putString("message","Cópia do Google restaurada neste aparelho.").commit();

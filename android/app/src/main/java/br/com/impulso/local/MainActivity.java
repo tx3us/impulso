@@ -36,10 +36,12 @@ public final class MainActivity extends Activity {
     private byte[] importBytes;
     private String importToken;
     private static final int CLOUD_ACCOUNT=711,CLOUD_AUTH=712;
-    private String cloudAccount,cloudStageId,cloudToken;
+    private String cloudAccount,cloudStageId,cloudStageSession,cloudToken;
     private StringBuilder cloudStage;
     private byte[] cloudBytes;
     private boolean cloudConnecting;
+    private volatile long cloudAuthEpoch;
+    private boolean cloudConsentOpen;
     private final SharedPreferences.OnSharedPreferenceChangeListener cloudListener=(p,k)->runOnUiThread(this::cloudStatus);
 
     @Override public void onCreate(Bundle state) {
@@ -149,7 +151,7 @@ public final class MainActivity extends Activity {
         return new WebResourceResponse(type,"UTF-8",200,"OK",headers,stream);
     }
     private WebResourceResponse denied(){return new WebResourceResponse("text/plain","UTF-8",403,"Forbidden",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
-    private boolean validPage(){return !closed&&web!=null&&web.getUrl()!=null&&trusted(Uri.parse(web.getUrl()));}
+    private boolean validPage(){if(closed||web==null||web.getUrl()==null)return false;Uri u=Uri.parse(web.getUrl());return trusted(u)&&"/assets/index.html".equals(u.getPath())&&u.getQuery()==null;}
     private void callback(String id,boolean ok,String message) {
         runOnUiThread(()->{if(validPage())web.evaluateJavascript("window.impulsoNativeResult?.("+JSONObject.quote(id)+","+ok+","+JSONObject.quote(message)+")",null);});
     }
@@ -180,20 +182,21 @@ public final class MainActivity extends Activity {
         if(validPage())web.evaluateJavascript("window.impulsoCloudMessage?.("+JSONObject.quote(message)+")",null);
     }
     private void cloudConnect(){
-        if(cloudConnecting||!validPage()||!CloudSync.available(this))return;
+        if(cloudConnecting||cloudConsentOpen||!validPage()||!CloudSync.available(this))return;
         if(CloudSync.connected(this)){cloudAuthorize(CloudSync.prefs(this).getString("email",""));return;}
+        cloudConsentOpen=true;
         new AlertDialog.Builder(this).setTitle("Backup automático no Google")
             .setMessage("O Impulso poderá copiar seus registros, inclusive finanças, diário e compromisso pessoal, para a pasta privada do app no Google Drive. Esses arquivos usam a proteção da sua conta Google, mas não a criptografia adicional por senha. Você poderá desconectar quando quiser.")
             .setNegativeButton("Cancelar",null).setPositiveButton("Escolher conta",(d,w)->{
                 try{cloudConnecting=true;startActivityForResult(AccountManager.newChooseAccountIntent(null,null,new String[]{"com.google"},null,null,null,null),CLOUD_ACCOUNT);}
                 catch(Exception e){cloudConnecting=false;cloudMessage("Não foi possível abrir o seletor de contas Google.");}
-            }).show();
+            }).setOnDismissListener(d->cloudConsentOpen=false).show();
     }
     private void cloudAuthorize(String email){
         if(!CloudSync.available(this)||email==null||email.isEmpty()){cloudConnecting=false;return;}
-        cloudConnecting=true;cloudAccount=email;
+        cloudConnecting=true;cloudAccount=email;final long epoch=++cloudAuthEpoch;
         Identity.getAuthorizationClient(this).authorize(CloudSync.request(email)).addOnSuccessListener(r->{
-            if(closed)return;
+            if(closed||epoch!=cloudAuthEpoch||!cloudConnecting)return;
             try{
                 if(r.hasResolution()){startIntentSenderForResult(r.getPendingIntent().getIntentSender(),CLOUD_AUTH,null,0,0,0);}
                 else cloudAuthorized(r);
@@ -201,11 +204,11 @@ public final class MainActivity extends Activity {
         }).addOnFailureListener(e->{cloudConnecting=false;cloudMessage("Não foi possível autorizar. Confira a conta, a conexão e a configuração OAuth do Impulso.");});
     }
     private void cloudAuthorized(AuthorizationResult r){
-        final String email=cloudAccount,expectedSession=CloudSync.session(this);
-        if(email==null||closed){cloudConnecting=false;return;}
+        final String email=cloudAccount,expectedSession=CloudSync.session(this);final long epoch=cloudAuthEpoch;
+        if(email==null||closed||!cloudConnecting){cloudConnecting=false;return;}
         io.execute(()->{
-            try{CloudSync.connect(this,email,CloudSync.access(r),expectedSession);runOnUiThread(()->{cloudConnecting=false;cloudStatus();});}
-            catch(Exception e){runOnUiThread(()->{cloudConnecting=false;cloudMessage("Não foi possível conectar ao Drive. Confira a autorização e a configuração Google Cloud.");cloudStatus();});}
+            try{CloudSync.connect(this,email,CloudSync.access(r),expectedSession,()->!closed&&epoch==cloudAuthEpoch);runOnUiThread(()->{if(epoch==cloudAuthEpoch){cloudConnecting=false;cloudStatus();}});}
+            catch(Exception e){runOnUiThread(()->{if(epoch==cloudAuthEpoch){cloudConnecting=false;cloudMessage("Não foi possível conectar ao Drive. Confira a autorização e a configuração Google Cloud.");cloudStatus();}});}
         });
     }
     private void cloudQueueResult(String id,boolean ok){
@@ -230,10 +233,10 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void cloudDisconnect(){
             runOnUiThread(()->{if(!validPage())return;new AlertDialog.Builder(MainActivity.this).setTitle("Desconectar Google?")
                 .setMessage("Novos envios serão interrompidos. Os dados locais e as cópias já enviadas ao Drive permanecem.")
-                .setNegativeButton("Cancelar",null).setPositiveButton("Desconectar",(d,w)->{cloudConnecting=false;cloudAccount=null;CloudSync.disconnect(MainActivity.this);synchronized(lock){cloudStage=null;cloudStageId=null;cloudBytes=null;cloudToken=null;}MainActivity.this.cloudStatus();}).show();});
+                .setNegativeButton("Cancelar",null).setPositiveButton("Desconectar",(d,w)->{cloudAuthEpoch++;cloudConnecting=false;cloudAccount=null;if(!CloudSync.disconnect(MainActivity.this)){cloudMessage("Desconexão não confirmada. Revogue o acesso nas configurações Google e tente novamente.");return;}synchronized(lock){cloudStage=null;cloudStageId=null;cloudStageSession=null;cloudBytes=null;cloudToken=null;}MainActivity.this.cloudStatus();}).show();});
         }
         @JavascriptInterface public void cloudBegin(String id){
-            synchronized(lock){if(closed||!CloudSync.connected(MainActivity.this)||id==null||!id.matches("[a-zA-Z0-9-]{1,100}")){cloudQueueResult(id==null?"":id,false);return;}cloudStageId=id;cloudStage=new StringBuilder();}
+            synchronized(lock){if(closed||!CloudSync.connected(MainActivity.this)||id==null||!id.matches("[a-zA-Z0-9-]{1,100}")){cloudQueueResult(id==null?"":id,false);return;}cloudStageId=id;cloudStageSession=CloudSync.session(MainActivity.this);cloudStage=new StringBuilder();}
         }
         @JavascriptInterface public void cloudAppend(String id,String chunk){
             synchronized(lock){
@@ -244,7 +247,7 @@ public final class MainActivity extends Activity {
         }
         @JavascriptInterface public void cloudCommit(String id){
             final String data,session;
-            synchronized(lock){if(cloudStage==null||!Objects.equals(id,cloudStageId)){cloudQueueResult(id==null?"":id,false);return;}data=cloudStage.toString();cloudStage=null;cloudStageId=null;session=CloudSync.session(MainActivity.this);}
+            synchronized(lock){if(cloudStage==null||!Objects.equals(id,cloudStageId)){cloudQueueResult(id==null?"":id,false);return;}data=cloudStage.toString();cloudStage=null;cloudStageId=null;session=cloudStageSession;cloudStageSession=null;}
             io.execute(()->{boolean ok=false;try{synchronized(CloudSync.class){if(CloudSync.current(MainActivity.this,session))ok=CloudSync.enqueue(MainActivity.this,data);}}catch(Exception ignored){}cloudQueueResult(id,ok);});
         }
         @JavascriptInterface public void cloudKeepLocal(String signature){
@@ -280,7 +283,7 @@ public final class MainActivity extends Activity {
         }
         @JavascriptInterface public void appendExport(String id,String chunk){
             synchronized(lock){
-                if(exportText==null||!Objects.equals(id,exportId)||chunk==null)return;
+                if(pickerBusy||exportText==null||!Objects.equals(id,exportId)||chunk==null)return;
                 if(chunk.length()>65536||exportText.length()+chunk.length()>MAX_EXPORT){clearExport();callback(id,false,"Arquivo muito grande.");return;}
                 exportText.append(chunk);
             }
@@ -308,11 +311,11 @@ public final class MainActivity extends Activity {
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
         if(request==CLOUD_ACCOUNT){
-            if(result==RESULT_OK&&data!=null)cloudAuthorize(data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME));else {cloudConnecting=false;cloudMessage("Conexão cancelada. Nenhum novo acesso foi autorizado.");}
+            if(cloudConnecting&&result==RESULT_OK&&data!=null)cloudAuthorize(data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME));else {cloudConnecting=false;cloudMessage("Conexão cancelada. Nenhum novo acesso foi autorizado.");}
             return;
         }
         if(request==CLOUD_AUTH){
-            if(result==RESULT_OK&&data!=null){try{cloudAuthorized(Identity.getAuthorizationClient(this).getAuthorizationResultFromIntent(data));}catch(Exception e){cloudConnecting=false;cloudMessage("Autorização não concluída.");}}
+            if(cloudConnecting&&result==RESULT_OK&&data!=null){try{cloudAuthorized(Identity.getAuthorizationClient(this).getAuthorizationResultFromIntent(data));}catch(Exception e){cloudConnecting=false;cloudMessage("Autorização não concluída.");}}
             else {cloudConnecting=false;cloudMessage("Autorização cancelada. Nenhum novo acesso foi autorizado.");}
             return;
         }
@@ -365,7 +368,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy(){
         CloudSync.prefs(this).unregisterOnSharedPreferenceChangeListener(cloudListener);
-        synchronized(lock){closed=true;clearExport();importBytes=null;importToken=null;}
+        synchronized(lock){closed=true;clearExport();importBytes=null;importToken=null;cloudBytes=null;cloudToken=null;cloudStage=null;cloudStageId=null;cloudStageSession=null;}
         io.shutdown();
         if(web!=null){web.removeJavascriptInterface("ImpulsoAndroid");web.stopLoading();web.destroy();web=null;}
         super.onDestroy();

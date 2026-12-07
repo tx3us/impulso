@@ -1,3 +1,11 @@
+# Impulso 6.0 RC8.2 - reforço de segurança (07/12/2026)
+
+- Revisão estática da base e395d20 e 14 commits acessíveis; correções de sessão/autorização Google, confirmação de desconexão, validação estrutural de backups, restrição de página e estabilidade da exportação. Relatório e pendências em AUDITORIA-SEGURANCA.md.
+- VersionCode 17. Regressão 63/63 web, 3/3 Java, 1/1 relógio; APKs e AAB compilados, assinaturas de laboratório verificadas, Lint release 0 erros/5 avisos. Release sem INTERNET e não depurável.
+- Três edições de laboratório atualizadas no Moto G10; Home principal conferida com 50 XP e guia 2/4. Nenhum registro pessoal substituído, nenhuma autorização Google.
+- Inventário de 52 coordenadas Maven extraídas do relatório Gradle consultadas no OSV: zero correspondências. Não substitui auditoria completa. Sem publicação final; riscos residuais e próximos passos documentados.
+
+
 # Impulso 6.0 RC8.1 - qualidade funcional e visual (07/12/2026)
 
 - Consolidação da RC8 que estava local: cinco seções de execução independentes, acesso direto ao foco pelo dock, marca completa somente na Home, formulário recolhível, correção de largura financeira e layout.

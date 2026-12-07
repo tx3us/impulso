@@ -1,0 +1,17 @@
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+ try{
+  const original=window.impulsoBackupSnapshot();
+  function reject(data,label){let rejected=false;try{window.impulsoPreviewAutomatic(data)}catch(e){rejected=true;}check(rejected&&$('backup-restore').disabled,label);}
+  const deep=JSON.parse(JSON.stringify(original));let ptr=deep;for(let i=0;i<40;i++){ptr.extra={};ptr=ptr.extra;}reject(deep,'Deep object accepted');
+  const proto=JSON.parse(JSON.stringify(original));Object.defineProperty(proto,'__proto__',{value:{test:true},enumerable:true});reject(proto,'Forbidden key accepted');
+  const wide=JSON.parse(JSON.stringify(original));wide.extra=Array(20001).fill(0);reject(wide,'Oversized array accepted');
+  const long=JSON.parse(JSON.stringify(original));long.extra='a'.repeat(262145);reject(long,'Oversized string accepted');
+  check(!Object.prototype.test,'Prototype modified');
+  window.impulsoPreviewAutomatic(original);check(!$('backup-restore').disabled,'Valid backup rejected');
+  result('PASS: structural limits, forbidden keys, and valid backup compatibility.');
+ }catch(e){result('FAIL: '+e.message)}
+});
+</script>
