@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const keys = ['impulso-v1','impulso-goals-v1','impulso-routine-v1','impulso-agenda-v1','impulso-study-v1','impulso-journey-v1','impulso-discipline-v1','impulso-gym-v1','impulso-lifemap-v1','impulso-challenges-v1','impulso-care-v1','impulso-nofap-v1','impulso-finance-v1','impulso-journal-v1','impulso-moneyplan-v1','impulso-reminders-v1','impulso-preferences-v1','impulso-career-v1','impulso-knowledge-v1','impulso-finance-coach-v1','impulso-financial-future-v1','impulso-spending-v1','impulso-recovery-v1','impulso-ritual-v1','impulso-spiritual-v1'];
+  const keys = window.impulsoRestoreJournal.keys;
   const maxBytes = 5 * 1024 * 1024;
   const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
   const str = x => typeof x === 'string';
@@ -85,7 +85,8 @@
   $('backup-encrypt').addEventListener('change',()=>{const on=$('backup-encrypt').checked;$('backup-password-fields').hidden=!on;$('backup-protection-note').textContent=on?'O arquivo será protegido por AES-256-GCM. Os registros locais do aplicativo não serão criptografados.':'Sem proteção, o arquivo pode ser lido por qualquer pessoa que tenha acesso a ele.';if(!on)clearPasswords();});
   async function rescue(password=null){
     const records=Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]).filter(([,v])=>v!==null));
-    let text=JSON.stringify({format:'impulso-raw-rescue',exportedAt:new Date().toISOString(),records},null,2);if(password!==null)text=await cryptoBackup.encrypt(text,password);
+    const recoveryJournal=localStorage.getItem(window.impulsoRestoreJournal.key);
+    let text=JSON.stringify({format:'impulso-raw-rescue',exportedAt:new Date().toISOString(),records,...(recoveryJournal===null?{}:{recoveryJournal})},null,2);if(password!==null)text=await cryptoBackup.encrypt(text,password);
     if(window.impulsoNativeFiles){await window.impulsoNativeFiles.save(text,'impulso-resgate-local-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json');return;}
     const blob=new Blob([text],{type:'application/json'});
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='impulso-resgate-local-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -112,8 +113,9 @@
   $('backup-unlock-button').onclick=async()=>{if(!encrypted||restoring||busy)return;const current=revision,p=$('backup-import-password').value;busy=true;$('backup-unlock-button').disabled=true;try{const raw=await cryptoBackup.decrypt(encrypted,p);if(current!==revision)return;const data=validate(JSON.parse(raw));importPassword=p;encrypted=null;$('backup-import-password').value='';$('backup-unlock').hidden=true;preview(data);}catch(e){if(current===revision)report(e.message,true);}finally{busy=false;$('backup-unlock-button').disabled=false;}};
   $('backup-cancel').addEventListener('click',()=>{clear();report('Cancelado. Seus dados foram preservados.');});
   $('backup-restore').addEventListener('click',async()=>{
+    if(window.impulsoRestoreJournal.hasFailure()){report('Recuperação bloqueada. Preserve o resgate técnico e não apague os registros.',true);return;}
     if(restoring||busy||!pending||!confirm('Substituir seus dados atuais por este backup? Uma cópia dos dados atuais será preparada antes.'))return;
-    restoring=true;let originals,modified=false,changed=[];
+    restoring=true;let originals;
     try {
       if(restoreGuard)restoreGuard();
       const data=validate(pending), current=snapshot(data.nofap!==undefined,data.finance!==undefined||data.moneyPlan!==undefined||data.financeCoach!==undefined||data.financialFuture!==undefined||data.spending!==undefined,data.journal!==undefined||data.ritual!==undefined||data.spiritual!==undefined,data.recovery!==undefined);
@@ -123,13 +125,10 @@
       if(restoreGuard)restoreGuard();
       ensure(keys.every((k,i)=>localStorage.getItem(k)===originals[i]),'Os dados mudaram durante a exportação. Confirme a restauração novamente.');
       const values=[data.missions,data.goals,data.routine,data.agenda,data.study,data.journey,data.discipline,data.gym,data.lifeMap,data.challenges,data.care,data.nofap,data.finance,data.journal,data.moneyPlan,data.reminders,data.preferences,data.career,data.knowledge,data.financeCoach,data.financialFuture,data.spending,data.recovery,data.ritual,data.spiritual].map((x,i)=>x===undefined?originals[i]:JSON.stringify(x));
-      modified=true;
-      keys.forEach((k,i)=>{if(values[i]===originals[i])return;changed.push(i);if(values[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,values[i]);});
-      ensure(keys.every((k,i)=>localStorage.getItem(k)===values[i]),'Falha ao verificar restauração.');
+      window.impulsoRestoreJournal.apply(originals,values);
       const done=restoreCallback;clear();if(done){try{await done();}catch{try{sessionStorage.setItem("impulso-cloud-restore-warning","Dados restaurados neste aparelho. A confirmação na nuvem não foi concluída; confira a conta antes de sincronizar.");}catch{}}}location.reload();
     } catch(e) {
-      let recovered=true;
-      if(modified&&originals){try{for(const i of changed.reverse()){try{if(localStorage.getItem(keys[i])===originals[i])continue;if(originals[i]===null)localStorage.removeItem(keys[i]);else localStorage.setItem(keys[i],originals[i]);}catch{recovered=false;}}recovered=recovered&&keys.every((k,i)=>localStorage.getItem(k)===originals[i]);}catch{recovered=false;}}
+      const recovered=!window.impulsoRestoreJournal.hasFailure();
       report(recovered?'Restauração não concluída. Dados salvos preservados. '+e.message:'Falha na recuperação. Use o backup de segurança preparado.',true);
     }finally{restoring=false;}
   });

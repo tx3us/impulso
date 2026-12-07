@@ -1,3 +1,12 @@
+# Impulso 6.0 RC9 - Ciclo 1, etapa de integridade (07/12/2026)
+
+- Base adc7db6. Stack e dependências existentes preservadas; sem bibliotecas novas.
+- restorejournal.js: lista única de 25 chaves, diário persistente write-ahead de alterações, conferência de escrita, rollback antes de inicializar módulos, bloqueio de gravações se recuperação falhar. Recusa sem alteração se o diário não couber na quota. Resgate técnico inclui diário pendente sob confirmação existente.
+- MainActivity: seletor SAF aceita somente content://; resultados de importação após encerramento são descartados.
+- 18/18 testes direcionados na primeira passagem; regressão final 66/66 web, 3/3 Java e 1/1 Node. Sintaxe JS verificada; Java compilado; Lint release 0 erros/5 avisos; APK/AAB recompilados; release sem INTERNET e não depurável. Não existe typecheck TypeScript configurado.
+- Três variantes RC9 instaladas no Moto G10; sandbox aberto com missão fictícia e 0 XP preservados; edição principal aberta com 50 XP e guia 2/4 preservados. Teste de interrupção simulado por diário parcial e reload no navegador, não por queda física de energia.
+- Limitações: localStorage não oferece transações ACID nem garantia de flush físico; diário temporariamente contém cópias em texto claro, exige espaço adicional, e não garante exclusão mútua entre abas/processos. Falha de quota é deliberadamente segura. Antes de declarar Ciclo 1 concluído: migração segura para armazenamento autenticado com Android Keystore, proteção das cópias locais, verificação de isolamento da ponte por frame, testes de interrupção física e concorrência. Google Drive permanece experimental e desativado em release. Não iniciar Ciclo 2 até validar essas pendências críticas.
+
 # Impulso 6.0 RC8.2 - reforço de segurança (07/12/2026)
 
 - Revisão estática da base e395d20 e 14 commits acessíveis; correções de sessão/autorização Google, confirmação de desconexão, validação estrutural de backups, restrição de página e estabilidade da exportação. Relatório e pendências em AUDITORIA-SEGURANCA.md.

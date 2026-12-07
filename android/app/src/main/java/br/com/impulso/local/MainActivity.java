@@ -320,7 +320,8 @@ public final class MainActivity extends Activity {
             return;
         }
         if(request!=IMPORT&&request!=EXPORT)return;
-        final Uri uri=result==RESULT_OK&&data!=null?data.getData():null;
+        final Uri selected=result==RESULT_OK&&data!=null?data.getData():null;
+        final Uri uri=selected!=null&&"content".equals(selected.getScheme())?selected:null;
         if(request==EXPORT){
             final String id,text;
             synchronized(lock){id=exportId;text=exportText==null?null:exportText.toString();clearExport();}
@@ -349,7 +350,7 @@ public final class MainActivity extends Activity {
                     while((n=in.read(buf))!=-1){total+=n;if(total>MAX_IMPORT)throw new IOException();out.write(buf,0,n);}
                     bytes=out.toByteArray();
                 }catch(Exception ignored){}
-                synchronized(lock){pickerBusy=false;importBytes=bytes;if(bytes==null)importToken=null;}
+                synchronized(lock){pickerBusy=false;if(closed)return;importBytes=bytes;if(bytes==null)importToken=null;}
                 callback(id,bytes!=null,bytes==null?"Arquivo inválido ou maior que 7 MB.":"/import/"+id);
             });
         }

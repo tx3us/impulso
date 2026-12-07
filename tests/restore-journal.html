@@ -1,0 +1,40 @@
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id), j=window.impulsoRestoreJournal, check=(v,m)=>{if(!v)throw Error(m)};
+const result=m=>{const p=document.createElement('pre');p.id='test-result';p.textContent=m;document.body.append(p)};
+try{
+ const phase=sessionStorage.getItem('journal-test');
+ const key='impulso-v1',goal='impulso-goals-v1';
+ if(phase==='blocked'){
+  check(j.hasFailure()&&window.impulsoStorage.hasBlocked()&&window.impulsoStorage.hasFault(),'Invalid journal not blocked');
+  check(localStorage.getItem(j.key)!==null,'Invalid journal removed');
+  const before=localStorage.getItem(key);
+  let denied=false;try{window.impulsoStorage.write(key,'{}');}catch{denied=true;}
+  check(denied&&localStorage.getItem(key)===before,'Blocked write allowed');
+  result('PASS: durable rollback before initialization, quota refusal, journal validation, blocked writes.');return;
+ }
+ if(phase==='interrupted'){
+  check(j.wasRecovered()&&!j.hasFailure()&&localStorage.getItem(j.key)===null,'Startup recovery failed');
+  check(window.impulsoMissionSnapshot().tasks[0].title==='Original','Partially restored mission loaded');
+  check(localStorage.getItem(goal)===sessionStorage.getItem('original-goal'),'Goal not restored');
+  localStorage.setItem(j.key,JSON.stringify({version:1,changes:[{key:'unrelated',before:null,after:'x'}]}));
+  sessionStorage.setItem('journal-test','blocked');location.reload();return;
+ }
+ window.impulsoNavigate('task-title',{scroll:false});$('task-title').value='Original';$('task-form').requestSubmit();
+ const original=j.keys.map(k=>localStorage.getItem(k)), values=original.slice(), a=j.keys.indexOf(key),b=j.keys.indexOf(goal);
+ const m=JSON.parse(original[a]);m.tasks[0].title='Restaurado';values[a]=JSON.stringify(m);
+ const g=window.impulsoGoalSnapshot();g.range=g.range===7?30:7;values[b]=JSON.stringify(g);
+ const set=Storage.prototype.setItem;
+ Storage.prototype.setItem=function(k,v){if(k===j.key)throw new DOMException('simulated','QuotaExceededError');return set.call(this,k,v);};
+ let refused=false;try{j.apply(original,values);}catch{refused=true;}finally{Storage.prototype.setItem=set;}
+ check(refused&&j.keys.every((k,i)=>localStorage.getItem(k)===original[i])&&!j.hasFailure(),'Quota changed records');
+ j.apply(original,values);check(j.keys.every((k,i)=>localStorage.getItem(k)===values[i])&&localStorage.getItem(j.key)===null,'Commit incomplete');
+ j.apply(values,original);
+ // Simulate termination after the first write and before the journal is cleared.
+ localStorage.setItem(j.key,JSON.stringify({version:1,changes:[{key,before:original[a],after:values[a]},{key:goal,before:original[b],after:values[b]}]}));
+ localStorage.setItem(key,values[a]);
+ if(original[b]===null)sessionStorage.removeItem('original-goal');else sessionStorage.setItem('original-goal',original[b]);
+ sessionStorage.setItem('journal-test','interrupted');location.reload();
+}catch(e){result('FAIL: '+e.message)}
+});
+</script>
