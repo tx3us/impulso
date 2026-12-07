@@ -1,3 +1,12 @@
+# Impulso 6.0 RC4 - navegação e recuperação de estado (07/12/2026)
+
+- RC3: regressão completa 51/51 navegador, 3/3 Java e 1/1 Node aprovada.
+- Teste físico em RC3 sandbox: concluir RC2_Teste_A conferiu 25 XP; importar a cópia criptografada de 08:31 (missão aberta), confirmar e salvar a cópia de segurança de 08:42. Após restauração, 0 XP e missão aberta confirmados na interface. Não foi usado backup pessoal.
+- RC4 versionCode 11: menu Mais com cabeçalho e pesquisa fixos, espaçamento compacto, busca por múltiplos termos em qualquer ordem, retorno ao topo ao abrir ou pesquisar. Nove testes direcionados em 320, 390 e 1280 px aprovados.
+- APK debug e sandbox compilados e assinatura v2 conferida. Ambos instalados in-place no Moto G10; menu novo conferido visualmente e edição principal mantém 50 XP. Regressão completa RC4 ainda pendente.
+- Próximas etapas: OAuth real apenas com conta e consentimento específicos, persistência após reinício, Android recentes, revisão de privacidade/distribuição e assinatura de produção. Não há publicação definitiva.
+
+
 # Impulso 6.0 RC3 - identificação de teste e recuperação (07/12/2026)
 
 - Ambas as edições atualizadas para versionCode 10, APKs debug e sandbox compilados e assinatura v2 verificada. Instalação in-place e abertura no Moto G10 confirmadas.

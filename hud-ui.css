@@ -116,3 +116,15 @@
 html[data-edition="sandbox"][data-theme="light"] .sandbox-marker{color:#855000}
 html[data-edition="sandbox"] .brand-label{font-size:clamp(1rem,4vw,1.3rem)}
 @media(max-width:480px){.sandbox-marker{font-size:.57rem;white-space:normal;max-width:7rem;text-align:center;line-height:1.3}}
+
+/* RC4: search remains available when the area list scrolls. */
+#mobile-menu>.menu-toolbar{position:sticky;top:-1rem;z-index:3;background:var(--card);padding:.35rem 0 .65rem;border-bottom:1px solid var(--line)}
+#mobile-menu .menu-toolbar>.agenda-header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .5rem}
+#mobile-menu .menu-toolbar h2{font-size:1.1rem;letter-spacing:-.025em}
+#mobile-menu .menu-toolbar #mobile-close{min-height:44px;padding:.35rem .7rem}
+#mobile-menu .mobile-search{margin:0;gap:.3rem}
+#mobile-menu .mobile-search input{min-height:44px}
+#mobile-menu .mobile-menu-grid{gap:.75rem;margin-top:.65rem}
+#mobile-menu .mobile-menu-category-grid{gap:.35rem}
+#mobile-menu .mobile-menu-category-grid a{min-height:44px;padding:.55rem .6rem}
+#mobile-menu .mobile-menu-category h3{margin:.15rem 0 .35rem}

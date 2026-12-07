@@ -13,12 +13,13 @@ go('financas');check(select.options.length===7&&select.value==='finance-resumo',
 go('estudos');check($('section-picker').hidden&&visible($('section-subnav')),'Poucas abas não preservadas');
 go('missoes');check($('section-picker').hidden&&$('section-subnav').hidden,'Seletor indevido');
 if(innerWidth<=835){
-$('mobile-more').click();const menu=$('mobile-menu'),search=$('mobile-search');check(menu.open,'Menu não abriu');
+$('mobile-more').click();const menu=$('mobile-menu'),search=$('mobile-search');check(menu.open,'Menu não abriu');check(search.closest('.menu-toolbar')&&getComputedStyle(search.closest('.menu-toolbar')).position==='sticky','Busca não permanece acessível');
+search.value='google backup';search.dispatchEvent(new Event('input'));check(visible(menu.querySelector('[href="#dados"]'))&&!visible(menu.querySelector('[href="#carreira"]')),'Busca por termos em outra ordem falhou');
 search.value='habitos';search.dispatchEvent(new Event('input'));check(visible(menu.querySelector('[href="#rotina"]'))&&!visible(menu.querySelector('[href="#carreira"]')),'Busca sem acentos falhou');
 search.value='nofap';search.dispatchEvent(new Event('input'));check(visible(menu.querySelector('[href="#compromisso"]')),'Alias não encontrado');
 search.value='zzzxyz';search.dispatchEvent(new Event('input'));check(!$('mobile-search-empty').hidden,'Estado vazio ausente');
 search.value='google';search.dispatchEvent(new Event('input'));menu.querySelector('[href="#dados"]').click();await wait(50);check(!menu.open&&!$('dados').hidden&&$('mobile-more').classList.contains('is-area-active'),'Navegação de busca incorreta');
-$('mobile-more').click();check(search.value===''&&visible(menu.querySelector('[href="#carreira"]')),'Busca não reiniciada');$('mobile-close').click();
+$('mobile-more').click();check(search.value===''&&visible(menu.querySelector('[href="#carreira"]'))&&menu.scrollTop===0,'Busca não reiniciada');$('mobile-close').click();
 }
 go('inicio');check(window.impulsoStatusXP()===0,'Design gerou XP');check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
 result('PASS: seletor responsivo, busca por área, navegação, acessibilidade básica e XP preservado.');
