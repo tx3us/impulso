@@ -1,0 +1,21 @@
+<script>
+window.sandboxCalls=0;
+window.ImpulsoAndroid={isSandbox:()=>true};
+for(const k of ['cloudStatus','cloudConnect','cloudBegin','cloudAppend','cloudCommit','cloudDownload','cloudAdopt','cloudKeepLocal','cloudDisconnect','cloudSyncNow'])window.ImpulsoAndroid[k]=()=>{window.sandboxCalls++};
+window.addEventListener('DOMContentLoaded',async()=>{
+ const $=id=>document.getElementById(id),check=(ok,msg)=>{if(!ok)throw Error(msg)},wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p)};
+ try{
+  window.impulsoNavigate('dados',{scroll:false});
+  check($('cloud-connect').disabled&&$('cloud-availability').textContent.includes('edição de teste'),'Sandbox connection enabled');
+  window.impulsoCloudStatus({connected:true,email:'test@example.invalid',state:'synced',signature:'test',copies:[]});
+  for(const id of ['cloud-connect','cloud-sync','cloud-disconnect','cloud-keep'])$(id).onclick();
+  window.impulsoCloudOffer({fingerprint:'test',text:'{}'});
+  window.dispatchEvent(new Event('focus'));await wait(80);
+  check(window.sandboxCalls===0&&$('cloud-connect').disabled&&$('cloud-account').textContent==='Nenhuma conta','Sandbox attempted Google connection');
+  window.impulsoNavigate('missoes',{scroll:false});$('task-title').value='Teste local';$('task-form').requestSubmit();
+  check(window.impulsoMissionSnapshot().tasks.length===1,'Offline test records unavailable');
+  result('PASS: sandbox Google disabled, no bridge calls, local missions preserved.');
+ }catch(e){result('FAIL: '+e.message)}
+});
+</script>

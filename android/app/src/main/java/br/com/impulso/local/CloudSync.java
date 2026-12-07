@@ -17,7 +17,8 @@ final class CloudSync {
     static final String PREFS="impulso_cloud_v1", PERIODIC="impulso-cloud-periodic", ONE="impulso-cloud-pending";
     static final long MIN_UPLOAD_MS=15*60*1000L;
     static SharedPreferences prefs(Context c){return c.getSharedPreferences(PREFS,Context.MODE_PRIVATE);}
-    static boolean connected(Context c){return !prefs(c).getString("session","").isEmpty();}
+    static boolean sandbox(Context c){return c.getPackageName().endsWith(".sandbox");}
+    static boolean connected(Context c){return !sandbox(c)&&!prefs(c).getString("session","").isEmpty();}
     static String session(Context c){return prefs(c).getString("session","");}
     static AtomicFile queueFile(Context c){return new AtomicFile(new File(c.getFilesDir(),"impulso-cloud-queue.json"));}
     static AuthorizationRequest request(String email){return AuthorizationRequest.builder().setAccount(new Account(email,"com.google")).setRequestedScopes(Collections.singletonList(new Scope(CloudDrive.SCOPE))).setOptOutIncludingGrantedScopes(true).build();}
@@ -51,6 +52,7 @@ final class CloudSync {
         prefs(c).edit().putString("seen",list.signature).putString("copies",list.preview().toString()).putInt("count",list.entries.size()).commit();
     }
     static void connect(Context c,String email,String token,String expectedSession)throws Exception{
+        if(sandbox(c))throw new IOException("Sincronização indisponível na edição de teste.");
         CloudDrive drive=new CloudDrive(token);JSONObject account=drive.account();
         if(!email.equalsIgnoreCase(account.getString("emailAddress")))throw new IOException("A conta selecionada não corresponde ao Drive autorizado.");
         CloudDrive.Listing list=drive.list();

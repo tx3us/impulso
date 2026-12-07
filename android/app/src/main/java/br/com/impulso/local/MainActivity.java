@@ -180,7 +180,7 @@ public final class MainActivity extends Activity {
         if(validPage())web.evaluateJavascript("window.impulsoCloudMessage?.("+JSONObject.quote(message)+")",null);
     }
     private void cloudConnect(){
-        if(cloudConnecting||!validPage())return;
+        if(cloudConnecting||!validPage()||CloudSync.sandbox(this))return;
         if(CloudSync.connected(this)){cloudAuthorize(CloudSync.prefs(this).getString("email",""));return;}
         new AlertDialog.Builder(this).setTitle("Backup automático no Google")
             .setMessage("O Impulso poderá copiar seus registros, inclusive finanças, diário e compromisso pessoal, para a pasta privada do app no Google Drive. Esses arquivos usam a proteção da sua conta Google, mas não a criptografia adicional por senha. Você poderá desconectar quando quiser.")
@@ -190,7 +190,7 @@ public final class MainActivity extends Activity {
             }).show();
     }
     private void cloudAuthorize(String email){
-        if(email==null||email.isEmpty()){cloudConnecting=false;return;}
+        if(CloudSync.sandbox(this)||email==null||email.isEmpty()){cloudConnecting=false;return;}
         cloudConnecting=true;cloudAccount=email;
         Identity.getAuthorizationClient(this).authorize(CloudSync.request(email)).addOnSuccessListener(r->{
             if(closed)return;
@@ -222,6 +222,7 @@ public final class MainActivity extends Activity {
         });
     }
     private final class Bridge {
+        @JavascriptInterface public boolean isSandbox(){return CloudSync.sandbox(MainActivity.this);}
         @JavascriptInterface public void cloudStatus(){runOnUiThread(()->MainActivity.this.cloudStatus());}
         @JavascriptInterface public void cloudConnect(){runOnUiThread(()->MainActivity.this.cloudConnect());}
         @JavascriptInterface public void cloudSyncNow(){runOnUiThread(()->{if(validPage()){CloudSync.schedule(MainActivity.this,true);MainActivity.this.cloudStatus();}});}

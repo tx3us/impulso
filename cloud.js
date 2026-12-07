@@ -1,14 +1,15 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id),bridge=window.ImpulsoAndroid;
-const native=!!bridge&&['cloudStatus','cloudConnect','cloudBegin','cloudAppend','cloudCommit','cloudDownload','cloudAdopt','cloudKeepLocal','cloudDisconnect','cloudSyncNow'].every(k=>typeof bridge[k]==='function');
+const sandbox=typeof bridge?.isSandbox==='function'&&bridge.isSandbox();
+const native=!sandbox&&!!bridge&&['cloudStatus','cloudConnect','cloudBegin','cloudAppend','cloudCommit','cloudDownload','cloudAdopt','cloudKeepLocal','cloudDisconnect','cloudSyncNow'].every(k=>typeof bridge[k]==='function');
 let status={connected:false,copies:[],signature:''},fingerprint=null,pending=null,offered=null,downloading=null,signature='',accountEpoch=0;
 const uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);
 const say=(msg,error=false)=>{$('cloud-message').textContent=msg;$('cloud-message').dataset.error=String(error);};
 const date=t=>{const d=new Date(t);return Number.isFinite(+d)?d.toLocaleString('pt-BR'):'—';};
 const states={disconnected:'Não conectada',ready:'Conectada',waiting:'Aguardando envio',syncing:'Sincronizando',synced:'Atualizada',conflict:'Escolha necessária',auth:'Autorize novamente'};
 function render(){
- $('cloud-availability').textContent=native?'Backup automático pelo Google Drive.':'Disponível na versão Android, após configurar a integração Google.';
+ $('cloud-availability').textContent=sandbox?'Sincronização desativada na edição de teste.':native?'Backup automático pelo Google Drive.':'Disponível na versão Android, após configurar a integração Google.';
  $('cloud-state').textContent=states[status.state]||'Não conectada';
  $('cloud-account').textContent=status.connected?status.email:'Nenhuma conta';
  $('cloud-last').textContent=status.last?date(status.last):'Nenhuma sincronização confirmada';

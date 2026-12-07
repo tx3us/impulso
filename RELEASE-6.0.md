@@ -1,3 +1,13 @@
+# Impulso 6.0 RC2 - privacidade e ambiente isolado (07/12/2026)
+
+- Android versionCode 9; debug 6.0-rc2 e sandbox 6.0-rc2-sandbox compilados, ambos com assinatura APK v2 validada.
+- Pacote principal br.com.impulso.local preservado. Edição Impulso Teste usa br.com.impulso.local.sandbox, armazenamento separado e sem permissão INTERNET no APK conferido. A camada nativa recusa conexão Google na edição sandbox; a interface não solicita operações de nuvem.
+- Backup automático do Android desativado com allowBackup=false e regras explícitas para Android 11 ou anterior, Android 12+ cloud-backup e device-transfer. Todos os nove domínios suportados excluídos. Backups iniciados pelo Impulso permanecem disponíveis. Referência: https://developer.android.com/identity/data/autobackup
+- Testes direcionados sandbox e cloud-sync: 6/6 em 320, 390 e 1280 px. Política XML verificada automaticamente. Android Lint: 0 erros, 10 avisos (RC1: 11). Regressão completa de RC1: 48/48 navegador, 3/3 Java, 1/1 relógio. A regressão completa ainda não foi repetida para RC2.
+- Bloqueios: Moto G10 sem ADB; emulador instalado (Medium_Phone_API_37.0) acusa falta de driver de aceleração. Nenhuma configuração de segurança ou virtualização do Windows foi alterada. Instalação e restauração reais ainda não verificadas para RC2. Google Drive real, assinatura de produção, testes de bateria e compatibilidade em outros Androids permanecem pendentes.
+- APKs: android/app/build/outputs/apk/debug/app-debug.apk e android/app/build/outputs/apk/sandbox/app-sandbox.apk. Para compilar a edição isolada: Gradle :app:assembleSandbox. Não importar backups pessoais na edição sandbox; usar registros fictícios.
+
+
 # Impulso 6.0 RC1 - candidato a lançamento (07/12/2026)
 
 ## Entregas

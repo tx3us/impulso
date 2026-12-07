@@ -2,6 +2,7 @@ param([int[]]$Widths=@(320,390,1280))
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 node (Join-Path $PSScriptRoot 'clock-test.cjs');if($LASTEXITCODE -ne 0){throw 'Falha no relogio compartilhado'}
+& (Join-Path $PSScriptRoot 'privacy-rules.ps1')
 $utf8=New-Object Text.UTF8Encoding($false)
 Get-ChildItem -LiteralPath $root -File -Filter '*.js'|ForEach-Object {node --check $_.FullName;if($LASTEXITCODE -ne 0){throw ('Sintaxe invalida: '+$_.Name)}}
 if(Get-Command javac -ErrorAction SilentlyContinue){
@@ -14,7 +15,7 @@ if(Get-Command javac -ErrorAction SilentlyContinue){
     foreach($name in @('ReminderClockTest','CloudRulesTest','FileVerificationTest')){java -cp $classDir ('br.com.impulso.local.'+$name);if($LASTEXITCODE -ne 0){throw ('Falha '+$name)}}
   }finally{Remove-Item -LiteralPath $classDir -Recurse -Force}
 }else{Write-Warning 'Java nao encontrado; testes Java nao executados.'}
-foreach($case in @('planner','foundation','rank-system','system-navigation','system-design','cloud-sync','automatic-backup','adaptive-reminders','encrypted-backup','spiritual','behavior-patterns','daily-ritual','native-files','storage-resilience','status-integration','navigation-backup')){
+foreach($case in @('planner','foundation','rank-system','system-navigation','system-design','cloud-sync','sandbox-privacy','automatic-backup','adaptive-reminders','encrypted-backup','spiritual','behavior-patterns','daily-ritual','native-files','storage-resilience','status-integration','navigation-backup')){
  foreach($width in $Widths){
   $temp=Join-Path $env:TEMP ('impulso-regression-'+$case+'-'+$width+'-'+[guid]::NewGuid().ToString('N'))
   New-Item -ItemType Directory -Path $temp|Out-Null
