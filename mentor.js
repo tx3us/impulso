@@ -20,6 +20,8 @@ function plan(now){
  const rest=blocks.find(a=>a.category==='descanso'&&minutes(a.start)<=mins&&minutes(a.end)>mins);
  const next=blocks.find(a=>minutes(a.start)>mins&&(["trabalho","estudos","treino","descanso"].includes(a.category)||!a.done.includes(today)));
  const gap=next?minutes(next.start)-mins:null;
+ const available=active.length||rest?0:Math.max(0,Math.min(gap===null?1440-mins:gap-5,1440-mins));
+ const scheduled=new Set(blocks.filter(a=>a.missionId&&!a.done.includes(today)&&minutes(a.start)>mins).map(a=>a.missionId));
  const open=missions.tasks.filter(t=>!Number.isFinite(t.completedAt));
  const isPriority=t=>t.priorityDate===loose||t.priorityDate===today;
  const priorities=open.filter(isPriority);
@@ -31,13 +33,18 @@ function plan(now){
  const status=window.impulsoStatusData();
  const hasActivity=status?.allDates.includes(today)||blocks.some(b=>b.done.includes(today));
  const blockCard=a=>action('block:'+a.id,'agenda',a.title,a.start+'–'+a.end+' · '+(labels[a.category]||'Agenda')+(a.category==='descanso'?' · Preserve sua pausa.':''),'Ver agenda','agenda');
- const candidates=[];const fits=c=>gap===null||c.kind!=="missão"||!open.find(t=>t.id===c.taskId)?.estimate||open.find(t=>t.id===c.taskId).estimate<=gap-5;
+ const candidates=[], deferred=[];const fits=c=>c.kind!=='missão'||(c.estimate!==null&&c.estimate<=available);
  for(const t of open){
   const priority=isPriority(t),urgent=t.due&&t.due<=today,important=t.quadrant==='do'||t.quadrant==='plan';
-  const fit=gap===null||Boolean(t.estimate&&t.estimate<=gap-5);
+  if(scheduled.has(t.id))continue;
+  const estimate=Number.isInteger(t.estimate)&&t.estimate>0?t.estimate:null;
+  const fit=estimate!==null&&estimate<=available;
   let score=(priority?90:35)+(urgent?35:0)+(important?10:0)+(t.nextStep?3:0)+(fit?4:-20)-(t.quadrant==='later'?18:0);
   const details=[t.nextStep?'Próxima ação: '+t.nextStep:'Defina um primeiro passo.',t.estimate?t.estimate+' min previstos':'Sem estimativa',urgent?'Prazo até hoje':null,!fit?'Talvez seja melhor dividir antes do próximo compromisso.':null].filter(Boolean).join(' · ');
-  candidates.push(action('task:'+t.id,'missão',t.title,details,'Preparar foco','foco',score,t.id));
+  const focusMinutes=[45,25,15].find(n=>n<=available&&n<=Math.max(estimate||0,15))||null;
+  const candidate={...action('task:'+t.id,'missão',t.title,details+(fit&&focusMinutes?' · Bloco de foco: '+focusMinutes+' min':''),focusMinutes?'Preparar foco':'Ver missão',focusMinutes?'foco':'missoes',score,t.id),estimate,focusMinutes,edit:!focusMinutes};
+  if(fit)candidates.push(candidate);
+  else deferred.push({...candidate,kind:'planejamento',button:'Rever missão',target:'missoes',edit:true,detail:estimate===null?'Defina a duração antes de reservar tempo.':'Tempo previsto: '+estimate+' min; janela atual: '+available+' min. Divida a missão ou planeje outro horário.'});
  }
  if(bills)candidates.push(action('bills','finanças','Revisar compromissos financeiros','Há contas com vencimento até hoje que ainda constam como pendentes. Confira se já foram pagas.','Ver contas',oneOffBills?'assistente-financeiro':'financeiro-futuro',88));
  if(reviews)candidates.push(action('reviews','conhecimento','Revisar '+reviews+' flashcard'+(reviews===1?'':'s'),'Escolha alguns cartões disponíveis, conforme o tempo que tiver.','Abrir revisão','conhecimento',mode==='learning'?104:62));
@@ -59,22 +66,25 @@ function plan(now){
  if(rest){main=blockCard(rest);why='Há uma pausa planejada neste horário. Preserve seu descanso.';locked=true;}
  else if(window.impulsoTimerRunning?.()){main=action('running','foco','Sessão em andamento','Volte ao temporizador existente, sem iniciar uma sessão duplicada.','Voltar ao foco','foco');why='Seu temporizador já está em andamento.';locked=true;}
  else if(window.impulsoRitualToday().closed){main=action('closed','pausa','Dia encerrado','Você já fez sua revisão. Preserve seu descanso ou reabra o dia se quiser continuar.','Ver meu dia','ritual-evening');why='Você encerrou o dia no ritual diário.';locked=true;if(active.length||next&&gap<=15){main=blockCard(active[0]||next);why='O dia está encerrado, mas há um compromisso registrado neste horário ou próximo.';}}
+
  else if(recovery?.soreness==='high'){main=action('recovery','cuidado','Respeitar a recuperação','Você relatou desconforto intenso. Considere descansar e não force o treino.','Rever recuperação','recuperacao');why='Seu registro de hoje indicou desconforto muscular intenso.';locked=true;}
  else if(active.length){main=blockCard(active[0]);why='Este bloco está no horário atual da sua agenda. Preserve o tempo reservado.';locked=true;}
  else if(next&&gap<=15){main=blockCard(next);why='Seu próximo compromisso começa em até 15 minutos.';locked=true;}
+
  else if(energy==='low'||mode==='gentle'){main=restart;why=energy==='low'?'Seu registro de hoje indicou pouca energia.':'Você escolheu um ritmo leve.';locked=true;}
  else{
   const ranked=candidates.filter(c=>!dismissed.has(c.id)&&fits(c)).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
-  main=ranked[0];
-  if(main)why=main.kind==='missão'?'Classificação, prioridade, prazo e tempo previsto ajudam a ordenar as missões.':main.id==='bills'?'Há compromissos financeiros cadastrados que precisam ser conferidos.':main.id==='reviews'?'Sua biblioteca tem cartões disponíveis para revisão.':'Esta opção foi selecionada a partir dos seus registros e do ritmo escolhido.';
+  const planning=deferred.filter(c=>!dismissed.has(c.id)).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+  main=ranked.some(c=>c.kind==='missão')?ranked[0]:[...ranked,...planning].sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id))[0];
+  if(main)why=main.kind==='planejamento'?'A duração não foi informada ou não cabe na janela. Revise antes de iniciar.':main.kind==='missão'?'A missão cabe em '+available+' min disponíveis. Prioridade, prazo e classificação orientam a escolha.':main.id==='bills'?'Há compromissos financeiros cadastrados que precisam ser conferidos.':main.id==='reviews'?'Sua biblioteca tem cartões disponíveis para revisão.':'Esta opção foi selecionada a partir dos seus registros e do ritmo escolhido.';
   else if(next&&!dismissed.has('block:'+next.id)){main=blockCard(next);why='É o próximo compromisso planejado.';locked=true;}
   else{main=hasActivity||dismissed.size?action('done','pausa','Reconheça o que você fez','Não é necessário criar mais obrigações. Você pode descansar ou revisar o dia.','Abrir diário','diario'):action('new','começo','Escolha uma prioridade','Defina uma tarefa concreta que caiba no seu dia.','Criar missão','task-title');why='Não há outra sugestão prioritária nos registros atuais.';locked=true;}
  }
  const alternatives=locked?(energy==='low'||mode==='gentle'||rest||recovery?.soreness==='high'?[pause]:[]):candidates.filter(c=>c.id!==main.id&&!dismissed.has(c.id)&&fits(c)).sort((a,b)=>b.score-a.score).slice(0,2);
- const pattern=locked?'':window.impulsoBehaviorHint(now);return {energy,mode,main,why,alternatives,locked,gap,priorities:priorities.length,due:due.length,reviews,bills,pattern};
+ const pattern=locked?'':window.impulsoBehaviorHint(now);return {energy,mode,main,why,alternatives,locked,gap,available,scheduled:scheduled.size,deferred:deferred.length,priorities:priorities.length,due:due.length,reviews,bills,pattern};
 }
 function open(item){
- if(item.taskId){window.impulsoTaskActions.focus(item.taskId);return;}
+ if(item.taskId){if(item.edit)window.impulsoTaskActions.edit(item.taskId);else window.impulsoTaskActions.focus(item.taskId,item.focusMinutes);return;}
  if(item.target==='agenda')$('agenda-today').click();
  window.impulsoNavigate?.(item.target);
  if(item.target==='task-title')$(item.target).focus({preventScroll:true});
@@ -87,17 +97,19 @@ function render(){
  $('mentor-action-title').textContent=p.main.title;$('mentor-action-detail').textContent=p.main.detail;$('mentor-why').textContent=p.why;
  $('mentor-pattern').textContent=p.pattern;$('mentor-pattern').hidden=!p.pattern;
  $('mentor-context-priorities').textContent=p.priorities+' de 3';
- $('mentor-context-gap').textContent=p.gap===null?'Sem próximo bloco':p.gap+' min';
+ $('mentor-context-gap').textContent=p.available===0?'Sem janela agora':p.gap===null?'Até fim do dia: '+p.available+' min':p.available+' min úteis';
+ $('mentor-context-planned').textContent=String(p.scheduled);
+ $('mentor-context-deferred').textContent=String(p.deferred);
  $('mentor-context-review').textContent=String(p.reviews);
  $('mentor-context-bills').textContent=String(p.bills);
- $('mentor-action').textContent=p.main.button;$('mentor-action').onclick=()=>open(p.main);
+ $('mentor-action').textContent=p.main.button;$('mentor-action').onclick=()=>{const fresh=plan(new Date());if(fresh.main.id!==p.main.id||fresh.main.edit!==p.main.edit){signature='';render();return;}open(fresh.main);};
  $('mentor-skip').hidden=p.locked;$('mentor-skip').onclick=()=>{dismissed.add(p.main.id);render();};
  const list=$('mentor-alternatives');list.replaceChildren();
  for(const item of p.alternatives){
   const row=document.createElement('li');row.className='mentor-option';
   const copy=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('p');
   title.textContent=item.title;detail.className='card-kicker';detail.textContent=item.detail;copy.append(title,detail);
-  const button=document.createElement('button');button.type='button';button.className='button button-ghost agenda-small';button.textContent=item.button;button.onclick=()=>open(item);row.append(copy,button);list.append(row);
+  const button=document.createElement('button');button.type='button';button.className='button button-ghost agenda-small';button.textContent=item.button;button.onclick=()=>{const fresh=plan(new Date());const valid=fresh.alternatives.find(x=>x.id===item.id&&x.edit===item.edit);if(valid)open(valid);else{signature='';render();}};row.append(copy,button);list.append(row);
  }
  $('mentor-alternatives-wrap').hidden=!p.alternatives.length;
 }

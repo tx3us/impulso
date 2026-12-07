@@ -33,7 +33,7 @@ window.impulsoNativeFiles=Object.freeze({
 $('backup-file').closest('label').hidden=true;
 $('backup-native-open').hidden=false;
 $('backup-native-open').addEventListener('click',async()=>{
- const button=$('backup-native-open');button.disabled=true;
+ const button=$('backup-native-open');if(!window.impulsoBeginNativeImport?.())return;button.disabled=true;
  try{
   const blob=await window.impulsoNativeFiles.open();
   const dt=new DataTransfer();dt.items.add(new File([blob],'backup.json',{type:'application/json'}));

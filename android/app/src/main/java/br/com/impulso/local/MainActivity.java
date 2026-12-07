@@ -327,8 +327,9 @@ public final class MainActivity extends Activity {
                     byte[] bytes=text.getBytes(StandardCharsets.UTF_8);
                     if(bytes.length>MAX_EXPORT)throw new IOException("Arquivo muito grande");
                     try(OutputStream out=getContentResolver().openOutputStream(uri,"wt")){if(out==null)throw new IOException();out.write(bytes);out.flush();}
-                    ok=true;msg="Arquivo salvo no local escolhido.";
-                }catch(Exception e){msg="Não foi possível salvar o arquivo.";}
+                    try(InputStream check=getContentResolver().openInputStream(uri)){FileVerification.verify(check,bytes);}
+                    ok=true;msg="Arquivo salvo e conferido no local escolhido.";
+                }catch(Exception e){msg="Não foi possível confirmar o arquivo salvo. Confira o destino e tente novamente.";}
                 synchronized(lock){pickerBusy=false;}callback(id,ok,msg);
             });
         }else{

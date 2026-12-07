@@ -15,12 +15,15 @@ check(window.impulsoMissionSnapshot().tasks[0].title==='Importado','Restauraçã
 go('missoes');$('task-title').value='Original';$('task-form').requestSubmit();go('dados');
 check(!$('backup-native-open').hidden,'Seletor nativo indisponível');
 $('backup-download').click();await wait(50);check(window.testExport.finished,'Exportação não solicitada');
-const backup=JSON.parse(window.testExport.text);window.impulsoNativeResult(window.testExport.id,true,'Salvo');await wait(50);
+const backup=JSON.parse(window.testExport.text);window.impulsoNativeResult(window.testExport.id,true,'Salvo e conferido');await wait(50);
+check($('backup-status').textContent.includes('Salvo e conferido'),'Native confirmation lost');
 backup.missions.tasks[0].title='Importado';
 const original=localStorage.getItem('impulso-v1');
 window.fetch=async(path)=>{check(path==='/import/'+window.testImport,'URL de importação inesperada');return new Response(JSON.stringify(backup),{status:200});};
 $('backup-native-open').click();await wait(50);window.impulsoNativeResult(window.testImport,true,'/import/'+window.testImport);await wait(80);
 check(!$('backup-restore').disabled,'Importação não validada: '+$('backup-status').textContent);
+$('backup-native-open').click();await wait(50);check($('backup-restore').disabled,'Old preview remained active');window.impulsoNativeResult(window.testImport,false,'Importação cancelada.');await wait(80);check($('backup-restore').disabled&&$('backup-preview').hidden,'Cancelled import revived old preview');
+$('backup-native-open').click();await wait(50);window.impulsoNativeResult(window.testImport,true,'/import/'+window.testImport);await wait(80);check(!$('backup-restore').disabled,'New preview missing');
 window.confirm=()=>true;
 $('backup-restore').click();await wait(50);check(localStorage.getItem('impulso-v1')===original,'Alterou antes da cópia');
 window.impulsoNativeResult(window.testExport.id,false,'Exportação cancelada.');await wait(80);

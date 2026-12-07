@@ -26,6 +26,25 @@ check($('mentor-action-title').textContent==='Missão curta','Mentor sugeriu mis
 check(!$('mentor-alternatives').textContent.includes('Missão longa'),'Alternativa não coube na janela');
 check(window.impulsoMissionSnapshot().tasks.length===2,'Dados duplicados');
 check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+
+const short=window.impulsoMissionSnapshot().tasks.find(t=>t.estimate===10);
+$('mentor-action').click();await wait(80);
+const focus=window.impulsoMissionSnapshot().timer;
+check(focus.taskId===short.id&&focus.focusMinutes===15&&focus.endAt===null,'Foco não respeitou a janela ou iniciou sozinho');
+go('missoes');$('task-title').value='Sem estimativa prioritária';$('task-priority').checked=true;$('task-estimate').value='';$('task-form').requestSubmit();
+go('mentor');$('mentor-refresh').click();await wait(80);
+check($('mentor-action-title').textContent==='Missão curta','Missão sem duração substituiu missão executável');
+check($('mentor-context-deferred').textContent==='2','Missões para replanejar não contabilizadas');
+update('impulso-agenda-v1',[...agenda,{id:'linked',title:'Missão reservada',category:'pessoal',date:day,start:'14:30',end:'14:40',repeat:'once',done:[],missionId:short.id}]);
+$('mentor-refresh').click();await wait(80);
+check($('mentor-context-planned').textContent==='1','Missão agendada não contabilizada');
+check($('mentor-action-title').textContent!=='Missão curta'&&!$('mentor-alternatives').textContent.includes('Missão curta'),'Missão já planejada sugerida novamente');
+check($('mentor-action').textContent==='Rever missão','Missão sem encaixe foi oferecida como foco');
+const prior=window.impulsoMissionSnapshot().tasks.length;
+update('impulso-agenda-v1',[{id:'active',title:'Trabalho agora',category:'trabalho',date:day,start:'11:00',end:'12:30',repeat:'once',done:[]}]);
+$('mentor-action').click();await wait(80);
+check($('mentor-action-title').textContent==='Trabalho agora','Ação obsoleta não foi invalidada');
+check(window.impulsoMissionSnapshot().tasks.length===prior,'Mentor alterou registros sozinho');
 result('PASS: relógio compartilhado, compromissos protegidos, janela livre e dados preservados.');
 }catch(e){result('FAIL: '+e.message);}
 });

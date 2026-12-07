@@ -11,11 +11,14 @@
   const shortDate=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit'});
   const fullDate=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const weekday=new Intl.DateTimeFormat('pt-BR',{weekday:'short'});
-  let start=monday(new Date());
+  let start=monday(new Date()),dirty=true,renderedDay='',renderedWeek='';
   const current=()=>key(new Date());
   const occurs=(x,d)=>key(d)>=x.date&&(x.repeat==='daily'||(x.repeat==='weekdays'&&d.getDay()>=1&&d.getDay()<=5)||(x.repeat==='once'&&key(d)===x.date));
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   function render(){
+    if($('semana').hidden||document.hidden)return;
+    const today=current(),week=key(start);
+    if(!dirty&&today===renderedDay&&week===renderedWeek)return;
     const agenda=window.impulsoAgendaSnapshot();
     const days=Array.from({length:7},(_,i)=>shift(start,i));
     const stats=days.map(d=>{
@@ -72,15 +75,16 @@
       const fill=el('span','week-area-done');fill.style.width=(area.planned?100*area.done/area.planned:0)+'%';
       bar.append(fill);track.append(bar);row.append(heading,track);list.append(row);
     }
+    dirty=false;renderedDay=today;renderedWeek=week;
     $('week-empty').hidden=blocks>0;
     $('week-note').textContent=blocks?'Os minutos concluídos correspondem à duração planejada dos blocos marcados, não ao tempo cronometrado. Atividades sobrepostas são somadas.':'Crie blocos na agenda para acompanhar sua semana. Nenhum horário foi preenchido automaticamente.';
   }
   $('week-prev').addEventListener('click',()=>{start=shift(start,-7);render();});
   $('week-next').addEventListener('click',()=>{start=shift(start,7);render();});
   $('week-current').addEventListener('click',()=>{start=monday(new Date());render();});
-  document.addEventListener('impulso:agenda-changed',render);
-  window.addEventListener('focus',render);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
+  document.addEventListener('impulso:agenda-changed',()=>{dirty=true;render();});
+  document.addEventListener('impulso:view-changed',render);
+
   window.impulsoClock.every(render,60000);
   render();
 })();

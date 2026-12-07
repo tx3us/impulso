@@ -61,7 +61,7 @@
     const blob=new Blob([text],{type:'application/json'});
     ensure(blob.size<=(password===null?maxBytes:cryptoBackup.maxFile),'Backup excede o limite do arquivo.');
     const name=prefix+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
-    if(window.impulsoNativeFiles){await window.impulsoNativeFiles.save(text,name);return;}
+    if(window.impulsoNativeFiles){return await window.impulsoNativeFiles.save(text,name);}
     const url=URL.createObjectURL(blob), a=document.createElement('a');
     a.href=url; a.download=name;
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -69,6 +69,7 @@
   const report=(msg,error=false)=>{$('backup-status').textContent=msg;$('backup-status').dataset.error=String(error);};
   let pending=null, revision=0, restoring=false, encrypted=null, importPassword=null, busy=false, automatic=false, restoreCallback=null;
   function clear(){revision++;automatic=false;restoreCallback=null;pending=null;encrypted=null;importPassword=null;$('backup-file').value='';$('backup-preview').hidden=true;$('backup-unlock').hidden=true;$('backup-import-password').value='';$('backup-restore').disabled=true;}
+  window.impulsoBeginNativeImport=()=>{if(restoring||busy)return false;clear();return true;};
   $('backup-encrypt').addEventListener('change',()=>{const on=$('backup-encrypt').checked;$('backup-password-fields').hidden=!on;$('backup-protection-note').textContent=on?'O arquivo será protegido por AES-256-GCM. Os registros locais do aplicativo não serão criptografados.':'Sem proteção, o arquivo pode ser lido por qualquer pessoa que tenha acesso a ele.';if(!on)clearPasswords();});
   async function rescue(password=null){
     const records=Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]).filter(([,v])=>v!==null));
@@ -78,7 +79,7 @@
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='impulso-resgate-local-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   $('backup-rescue').addEventListener('click',async()=>{if(busy||restoring)return;busy=true;try{const p=selectedPassword();if(!confirm('Exportar TODOS os registros locais, inclusive privados, '+(p===null?'sem criptografia':'com senha')+'? Esta cópia é para recuperação técnica, não é importável.'))return;await rescue(p);clearPasswords();report('Cópia bruta preparada. Guarde em local seguro.');}catch(e){report(e.message,true);}finally{busy=false;}});
-  $('backup-download').addEventListener('click',async()=>{if(busy||restoring)return;busy=true;try{const p=selectedPassword();await download(snapshot($('backup-private').checked,$('backup-finance').checked,$('backup-journal').checked,$('backup-recovery').checked),'impulso-backup',p);clearPasswords();report(window.impulsoStorage.hasBlocked()?'Backup preparado, mas há dados ilegíveis que podem não estar incluídos. Preserve o arquivo original de resgate.':'Backup preparado. Confira seus downloads.');}catch(e){report(e.message,true);}finally{busy=false;}});
+  $('backup-download').addEventListener('click',async()=>{if(busy||restoring)return;busy=true;try{const p=selectedPassword();const confirmation=await download(snapshot($('backup-private').checked,$('backup-finance').checked,$('backup-journal').checked,$('backup-recovery').checked),'impulso-backup',p);clearPasswords();report(window.impulsoStorage.hasBlocked()?'Backup preparado, mas há dados ilegíveis que podem não estar incluídos. Preserve o arquivo original de resgate.':confirmation||'Backup preparado. Confira seus downloads.');}catch(e){report(e.message,true);}finally{busy=false;}});
   $('backup-file').addEventListener('change',async()=>{
     const file=$('backup-file').files?.[0], current=++revision;
     automatic=false;restoreCallback=null;pending=null;encrypted=null;importPassword=null;$('backup-import-password').value='';$('backup-unlock').hidden=true;$('backup-preview').hidden=true;$('backup-restore').disabled=true;

@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+let now=0,mono=0,interval=null,calls=0;const de={},we={};
+const document={hidden:false,addEventListener:(k,f)=>de[k]=f},window={addEventListener:(k,f)=>we[k]=f};
+const context={document,window,Date:{now:()=>now},performance:{now:()=>mono},setInterval:f=>{interval=f;return 1},clearInterval:()=>{interval=null},queueMicrotask:f=>f()};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','clock.js'),'utf8'),context);
+const stop=window.impulsoClock.every(()=>calls++,60000);
+assert.equal(window.impulsoClock.count(),1);
+now=15000;mono=15000;interval();assert.equal(calls,0);
+now=60000;mono=60000;interval();assert.equal(calls,1);
+document.hidden=true;de.visibilitychange();assert.equal(interval,null);we.focus();assert.equal(calls,1);
+now=120000;mono=120000;document.hidden=false;de.visibilitychange();assert.equal(calls,2);
+mono+=10;we.focus();assert.equal(calls,2);
+mono+=500;we.focus();assert.equal(calls,3);
+stop();assert.equal(interval,null);assert.equal(window.impulsoClock.count(),0);
+console.log('PASS: shared clock, background suspension, resume coalescing and cancellation.');

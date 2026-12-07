@@ -672,7 +672,7 @@ function chooseTimer(mode, focusMinutes = state.timer.focusMinutes) {
   persist();
 }
 
-function prepareFocus(task) {
+function prepareFocus(task, suggestedMinutes = null) {
   window.impulsoNavigate?.("foco", { scroll: false });
   tick();
   if (state.timer.endAt !== null) {
@@ -683,8 +683,9 @@ function prepareFocus(task) {
     return;
   }
   const timer = state.timer;
-  if (timer.taskId !== task.id || timer.mode !== 'focus') {
-    state.timer = defaultTimer(timer.focusMinutes, 'focus', task.id);
+  const duration = focusDurations.includes(suggestedMinutes) ? suggestedMinutes : timer.focusMinutes;
+  if (timer.taskId !== task.id || timer.mode !== 'focus' || timer.focusMinutes !== duration) {
+    state.timer = defaultTimer(duration, 'focus', task.id);
   }
   ui.focusTask.value = task.id;
   renderTimer();
@@ -766,9 +767,9 @@ window.impulsoMissionSnapshot = () => {
 };
 window.impulsoRefreshProgress = renderProgress;
 window.impulsoTaskActions = Object.freeze({
-  focus(id) {
+  focus(id, suggestedMinutes = null) {
     const task = state.tasks.find(t=>t.id===id&&!t.completedAt);
-    if (task) prepareFocus(task);
+    if (task) prepareFocus(task, suggestedMinutes);
   },
   priority(id) {
     if (state.tasks.some(t=>t.id===id&&!t.completedAt)) togglePriority(id,false);

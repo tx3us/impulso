@@ -23,6 +23,11 @@ check(window.impulsoPlanner.compute(day,'08:00','12:00').suggestions.length===0,
 const row=[...$('agenda-list').children].find(n=>n.dataset.id===blocks[0].id);row.querySelector('.agenda-check').click();await wait(100);check(window.impulsoStatusXP()===before,'XP duplicado em bloco vinculado');
 check(window.impulsoAgendaValidate(blocks).length===2,'Backup rejeita vínculo');
 check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow');
+go('semana');await wait(60);
+const first=$('week-days').firstElementChild;check(first,'Weekly chart missing');
+window.dispatchEvent(new Event('focus'));await wait(60);check($('week-days').firstElementChild===first,'Unchanged weekly chart rebuilt');
+go('missoes');document.dispatchEvent(new Event('impulso:agenda-changed'));check($('week-days').firstElementChild===first,'Hidden weekly chart rebuilt');
+go('semana');await wait(60);check($('week-days').firstElementChild!==first,'Weekly chart failed to refresh');
 result('PASS: janelas protegidas, estimativas, vínculo, confirmação, XP sem duplicação e backup.');
 }catch(e){result('FAIL: '+e.message);}
 });
