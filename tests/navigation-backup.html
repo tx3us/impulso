@@ -13,12 +13,12 @@ check(window.impulsoPreferencesSnapshot().theme==='light','Tema perdido');
 result('PASS: navegação segmentada, rascunhos, caixa, compras, recorrências, tema, layout e backup. Largura '+innerWidth);return;
 }
 const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);check(new Set(ids).size===ids.length,'IDs duplicados');
-const panes={hoje:['mentor','ritual','plano','agenda','rotina','disciplina','compromisso','autocuidado','reflexao'],evolucao:['jogador','relatorio','semana','desafios'],jornada:['mapa','jornada','metas'],estudos:['estudos','carreira','conhecimento'],financas:['finance-resumo','lancamentos','planejamento-financeiro','assistente-financeiro','compras-conscientes','financeiro-futuro','patrimonio'],dados:['configuracoes','lembretes','dados']};
+const panes={executar:['foco','missoes','prioridades','produtividade','progresso'],hoje:['mentor','ritual','plano','agenda','rotina','disciplina','compromisso','autocuidado','reflexao'],evolucao:['jogador','relatorio','semana','desafios'],jornada:['mapa','jornada','metas'],estudos:['estudos','carreira','conhecimento'],financas:['finance-resumo','lancamentos','planejamento-financeiro','assistente-financeiro','compras-conscientes','financeiro-futuro','patrimonio'],dados:['configuracoes','lembretes','dados']};
 for(const [group,items] of Object.entries(panes)){
 for(const id of items){await go(id);check(document.documentElement.dataset.screen===group&&visible(id),'Painel não abriu '+id);check(items.filter(visible).length===1,'Mais de um painel aberto '+group);check($('section-subnav').querySelector('[aria-current="page"]').dataset.pane===id,'Aba incorreta '+id);check(document.documentElement.scrollWidth<=innerWidth+2,'Overflow '+id+' '+document.documentElement.scrollWidth+'/'+innerWidth);}
 }
 nav('hoje');check(!$('home-overview').hidden&&!$('section-subnav').hidden&&window.impulsoSubnav.active()==='mentor','Hoje incorreto');
-nav('executar');check(visible('missoes')&&visible('foco'),'Missões ou foco ocultos');
+nav('executar');check(!visible('missoes')&&visible('foco'),'Foco não isolado');
 nav('academia');check(visible('academia'),'Academia oculta');
 nav('diario');check(visible('diario'),'Diário oculto');
 nav('financas');await wait(80);check(visible('finance-resumo')&&!visible('finance-form'),'Resumo financeiro não isolado');

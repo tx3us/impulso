@@ -1,0 +1,31 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+const routes=['inicio','foco','missoes','prioridades','produtividade','progresso','ritual','plano','agenda','rotina','disciplina','compromisso','autocuidado','reflexao','jogador','relatorio','semana','desafios','mapa','jornada','metas','estudos','carreira','conhecimento','academia','recuperacao','finance-resumo','lancamentos','planejamento-financeiro','assistente-financeiro','compras-conscientes','financeiro-futuro','patrimonio','diario','configuracoes','lembretes','dados'];
+const issues=new Set(),visible=n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden';
+const result=msg=>{const p=document.createElement('pre');p.id='test-result';p.textContent=msg;document.body.append(p);};
+try{
+go('task-title');check($('mission-editor').open,'Editor not revealed');$('task-title').value='Planejamento de uma atividade com título muito comprido '+('abcdefghij'.repeat(4));$('task-estimate').value='15';$('task-form').requestSubmit();
+go('foco');$('timer-options').querySelector('[data-minutes="15"]').click();$('timer-toggle').click();
+const end=JSON.parse(localStorage.getItem("impulso-v1")).timer.endAt;check(window.impulsoTimerRunning()&&Number.isFinite(end),'Timer not started');
+go('missoes');go('foco');check(window.impulsoTimerRunning()&&JSON.parse(localStorage.getItem("impulso-v1")).timer.endAt===end,'Timer lost on navigation');$('timer-toggle').click();check(!window.impulsoTimerRunning(),'Timer not paused');
+$('timer-reset').click();check(window.impulsoStatusXP()===0,'Navigation granted XP');
+go('task-title');$('task-title').value='Rascunho';go('prioridades');go('missoes');check($('task-title').value==='Rascunho','Draft lost');$('task-title').value='';$('mission-editor').open=false;
+for(const theme of ['dark','light']){
+go('configuracoes');$('pref-themes').querySelector('[data-theme="'+theme+'"]').click();
+for(const route of routes){
+check(go(route),'Invalid route '+route);await wait(25);
+if(document.documentElement.scrollWidth>innerWidth+2)issues.add(theme+' '+route+' page overflow '+document.documentElement.scrollWidth);
+for(const n of document.querySelectorAll('main button,main a,main input,main select,main textarea,main label,main h1,main h2,main h3,main .form-field,main .fields-row,main .card,main .agenda-stat')){
+if(!visible(n)||n.closest('.sr-only')||n.id==='focus-title'||n.matches('input[type=checkbox],input[type=radio]'))continue;
+const r=n.getBoundingClientRect(),s=getComputedStyle(n),name=n.id||n.className||n.tagName;
+if(r.width>1&&(r.left<-2||r.right>innerWidth+2)&&!n.closest('.section-subnav'))issues.add(theme+' '+route+' outside '+name+' '+Math.round(r.right));
+if(n.clientWidth>1&&n.scrollWidth>n.clientWidth+3&&!['auto','scroll'].includes(s.overflowX)&&!n.matches('input,textarea,select')&&!n.closest('.section-subnav'))issues.add(theme+' '+route+' overflow '+name+' '+n.scrollWidth+'/'+n.clientWidth);
+}
+}}
+check(!issues.size,[...issues].join(' | '));
+result('PASS: '+routes.length*2+' layout views, long mission, draft and timer continuity.');
+}catch(e){result('FAIL: '+e.message);}
+});
+</script>

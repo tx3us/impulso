@@ -71,7 +71,7 @@
       </a>
       <nav class="app-nav" aria-label="Navegação principal">
 <a class="nav-link" href="#inicio" data-view="hoje"><span class="icon" aria-hidden="true">⌂</span><span>Hoje</span></a>
-<a class="nav-link" href="#missoes" data-view="executar"><span class="icon" aria-hidden="true">◴</span><span>Missões e foco</span></a>
+<a class="nav-link" href="#foco" data-view="executar"><span class="icon" aria-hidden="true">◴</span><span>Missões e foco</span></a>
 <a class="nav-link" href="#jogador" data-view="evolucao"><span class="icon" aria-hidden="true">◇</span><span>Evolução</span></a>
 <a class="nav-link" href="#mapa" data-view="jornada"><span class="icon" aria-hidden="true">◎</span><span>Projetos e metas</span></a>
 <a class="nav-link" href="#estudos" data-view="estudos"><span class="icon" aria-hidden="true">▤</span><span>Estudos</span></a>
@@ -396,7 +396,7 @@
                 <p class="card-kicker">Comece por uma ação que você consegue executar.</p>
               </div>
             </header>
-            <form id="task-form" class="task-form" aria-labelledby="task-form-heading">
+            <details id="mission-editor" class="mission-editor"><summary>Nova missão</summary><form id="task-form" class="task-form" aria-labelledby="task-form-heading">
               <h3 id="task-form-heading">Nova missão</h3><p class="card-kicker mission-guide">Comece pequeno. Cada missão concluída vale 25 XP; a cada 100 XP, um novo nível.</p>
               <div class="fields-row">
                 <label class="form-field" for="task-title">
@@ -415,9 +415,9 @@
               </label>
               <div class="form-actions">
                 <button type="submit" id="task-submit" class="button button-primary">Adicionar missão</button>
-                <button type="button" id="task-cancel" class="button button-secondary" hidden>Cancelar</button>
+                <button type="button" id="task-cancel" class="button button-secondary">Cancelar</button>
               </div>
-            </form>
+            </form></details>
             <div class="task-toolbar">
               <div id="task-filters" class="task-filters" role="group" aria-label="Filtrar missões">
                 <button type="button" class="filter-button" data-filter="open" aria-pressed="true">Abertas</button>
@@ -657,7 +657,7 @@
     <button type="button" id="notice-undo" class="button button-focus" hidden>Desfazer</button>
     <button type="button" id="notice-dismiss" class="button button-ghost" aria-label="Fechar aviso">×</button>
   </div>
-<nav class="mobile-dock" aria-label="Navegação rápida"><a href="#inicio" data-view="hoje"><span aria-hidden="true">⌂</span>Hoje</a><a href="#missoes" data-view="executar"><span aria-hidden="true">◴</span>Foco</a><a href="#jogador" data-view="evolucao"><span aria-hidden="true">◇</span>Status</a><a href="#financas" data-view="financas"><span aria-hidden="true">$</span>Finanças</a><button id="mobile-more" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true">☰</span>Mais</button></nav><dialog id="mobile-menu" aria-label="Todas as áreas"><header class="agenda-header"><h2>Explorar Impulso</h2><button type="button" id="mobile-close" class="button">Fechar</button></header><label class="form-field mobile-search"><span>Encontrar uma área</span><input id="mobile-search" type="search" placeholder="Buscar hábitos, estudos, agenda…" autocomplete="off"></label><p id="mobile-search-empty" class="card-kicker" hidden>Nenhuma área encontrada.</p><div class="mobile-menu-grid"><a href="#ritual">Meu dia</a><a href="#agenda">Agenda</a><a href="#rotina">Hábitos</a><a href="#mapa">Projetos e metas</a><a href="#estudos">Estudos</a><a href="#carreira">Carreira</a><a href="#conhecimento">Conhecimento</a><a href="#academia">Academia</a><a href="#recuperacao">Sono e recuperação</a><a href="#diario">Diário</a><a href="#autocuidado">Autocuidado</a><a href="#disciplina">Disciplina</a><a href="#compromisso">Compromisso</a><a href="#reflexao">Reflexão</a><a href="#produtividade">Produtividade</a><a href="#desafios">Desafios</a><a href="#relatorio">Relatório de evolução</a><a href="#lembretes">Lembretes</a><a href="#configuracoes">Configurações</a><a href="#dados">Meus dados</a></div></dialog>
+<nav class="mobile-dock" aria-label="Navegação rápida"><a href="#inicio" data-view="hoje"><span aria-hidden="true">⌂</span>Hoje</a><a href="#foco" data-view="executar"><span aria-hidden="true">◴</span>Foco</a><a href="#jogador" data-view="evolucao"><span aria-hidden="true">◇</span>Status</a><a href="#financas" data-view="financas"><span aria-hidden="true">$</span>Finanças</a><button id="mobile-more" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true">☰</span>Mais</button></nav><dialog id="mobile-menu" aria-label="Todas as áreas"><header class="agenda-header"><h2>Áreas</h2><button type="button" id="mobile-close" class="button">Fechar</button></header><label class="form-field mobile-search"><span>Encontrar uma área</span><input id="mobile-search" type="search" placeholder="Buscar hábitos, estudos, agenda…" autocomplete="off"></label><p id="mobile-search-empty" class="card-kicker" hidden>Nenhuma área encontrada.</p><div class="mobile-menu-grid"><a href="#ritual">Meu dia</a><a href="#agenda">Agenda</a><a href="#rotina">Hábitos</a><a href="#mapa">Projetos e metas</a><a href="#estudos">Estudos</a><a href="#carreira">Carreira</a><a href="#conhecimento">Conhecimento</a><a href="#academia">Academia</a><a href="#recuperacao">Sono e recuperação</a><a href="#diario">Diário</a><a href="#autocuidado">Autocuidado</a><a href="#disciplina">Disciplina</a><a href="#compromisso">Compromisso</a><a href="#reflexao">Reflexão</a><a href="#produtividade">Produtividade</a><a href="#desafios">Desafios</a><a href="#relatorio">Relatório de evolução</a><a href="#lembretes">Lembretes</a><a href="#configuracoes">Configurações</a><a href="#dados">Meus dados</a></div></dialog>
 <dialog id="focus-immersive-dialog" aria-labelledby="immersive-title"><header class="immersive-header"><span class="agenda-kicker">IMPULSO · FOCO</span><button id="immersive-close" type="button" class="button button-ghost">Sair</button></header><div class="immersive-content"><span id="immersive-mode" class="focus-pill">Sessão de foco</span><h2 id="immersive-title">Uma coisa de cada vez</h2><p id="immersive-task">Foco livre</p><div id="immersive-clock" role="timer" aria-label="Tempo restante">25:00</div><div class="form-actions"><button id="immersive-toggle" class="button button-primary" type="button">Iniciar foco</button><button id="immersive-reset" class="button button-ghost" type="button">Reiniciar</button></div><p id="immersive-status" role="status" class="card-kicker"></p><p class="card-kicker">Sair não interrompe o temporizador. O modo imersivo oculta a interface do app, mas não bloqueia outros aplicativos.</p></div></dialog>
 </body>
 </html>

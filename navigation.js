@@ -22,6 +22,7 @@ for(const [id,title,note] of [['lancamentos','Registrar gasto ou renda','Veja se
 }summary.append(links);finance.querySelector(':scope > header').after(summary);
 const groups={
  hoje:[["mentor","Próxima ação"],["ritual","Meu dia"],["plano","Plano"],["agenda","Agenda"],["rotina","Hábitos"],["disciplina","Disciplina"],["compromisso","Compromisso"],["autocuidado","Autocuidado"],["reflexao","Reflexão"]],
+ executar:[['foco','Foco'],['missoes','Missões'],['prioridades','Prioridades'],['produtividade','Planejar'],['progresso','Progresso']],
  academia:[['academia','Treinos'],['recuperacao','Sono e recuperação']],
  evolucao:[['jogador','Meu status'],['relatorio','Relatórios'],['semana','Semana'],['desafios','Desafios']],
  jornada:[['mapa','Mapa da vida'],['jornada','Projetos'],['metas','Metas']],

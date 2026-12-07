@@ -8,7 +8,7 @@ function filter(){
  const words=normalize(search.value).split(/\s+/).filter(Boolean);let count=0;
  for(const section of menu.querySelectorAll('.mobile-menu-category')){
   let shown=0;const name=normalize(section.querySelector('h3').textContent);
-  for(const a of section.querySelectorAll('a')){const id=a.getAttribute('href').slice(1),aliases={compromisso:'nofap compromisso pessoal',reflexao:'fe biblia meditacao espiritualidade',recuperacao:'sono descanso',dados:'backup google nuvem',ritual:'planejamento dia',rotina:'habitos rotina'};const terms=normalize(a.textContent+' '+name+' '+(aliases[id]||''));a.hidden=!words.every(word=>terms.includes(word));if(!a.hidden)shown++;}
+  for(const a of section.querySelectorAll('a')){const id=a.getAttribute('href').slice(1),aliases={compromisso:'nofap compromisso pessoal',reflexao:'fe biblia meditacao espiritualidade',recuperacao:'sono descanso',dados:'backup google nuvem privacidade restaurar exportar',configuracoes:'configuracao configuracoes preferencias tema claro escuro aparencia',ritual:'planejamento dia',rotina:'habitos rotina'};const terms=normalize(a.textContent+' '+name+' '+(aliases[id]||''));a.hidden=!words.every(word=>terms.includes(word));if(!a.hidden)shown++;}
   section.hidden=!shown;count+=shown;
  }
  empty.hidden=count>0;

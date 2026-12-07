@@ -11,7 +11,13 @@ const select=$('section-picker-select');check(select.options.length===9&&select.
 select.value='agenda';select.dispatchEvent(new Event('change'));check(!$('agenda').hidden&&$('mentor').hidden,'Seletor não navegou');
 go('financas');check(select.options.length===7&&select.value==='finance-resumo','Seletor financeiro incorreto');
 go('estudos');check($('section-picker').hidden&&visible($('section-subnav')),'Poucas abas não preservadas');
-go('missoes');check($('section-picker').hidden&&$('section-subnav').hidden,'Seletor indevido');
+go('foco');check(!$('foco').hidden&&$('missoes').hidden&&$('produtividade').hidden,'Foco não isolado');
+check(select.options.length===5&&select.value==='foco','Seções de execução incorretas');
+check(document.querySelector('.mobile-dock [data-view="executar"]').getAttribute('href')==='#foco','Dock não abre foco');
+check(getComputedStyle(document.querySelector('.brand-label')).display==='none','Marca repetida fora da Home');
+go('missoes');check(!$('missoes').hidden&&$('foco').hidden&&!$('mission-editor').open,'Missões não isoladas');
+go('task-title');check($('mission-editor').open,'Link profundo não abriu formulário');
+$('task-title').value='Rascunho preservado';go('foco');go('missoes');check($('task-title').value==='Rascunho preservado','Rascunho perdido');$('task-title').value='';$('mission-editor').open=false;
 if(innerWidth<=835){
 $('mobile-more').click();const menu=$('mobile-menu'),search=$('mobile-search');check(menu.open,'Menu não abriu');check(search.closest('.menu-toolbar')&&getComputedStyle(search.closest('.menu-toolbar')).position==='sticky','Busca não permanece acessível');
 search.value='google backup';search.dispatchEvent(new Event('input'));check(visible(menu.querySelector('[href="#dados"]'))&&!visible(menu.querySelector('[href="#carreira"]')),'Busca por termos em outra ordem falhou');

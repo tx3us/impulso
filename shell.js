@@ -2,9 +2,11 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const dashboard=document.querySelector('.dashboard');
+// Independent execution panes; move the existing nodes, never clone forms or timers.
+for(const wrapper of dashboard.querySelectorAll(':scope > .top-grid,:scope > .bottom-grid')){wrapper.replaceWith(...wrapper.children);}
 const groups={
  hoje:{title:'Hoje',description:'Sua rotina, prioridades e próximos passos.',sections:['reflexao','mentor','ritual','plano','agenda','rotina','disciplina','compromisso','autocuidado']},
- executar:{title:'Missões e foco',description:'Uma ação de cada vez. Proteja seu tempo.',sections:['produtividade','prioridades','missoes']},
+ executar:{title:'Foco',description:'Uma ação de cada vez.',sections:['foco','missoes','prioridades','produtividade','progresso']},
  evolucao:{title:'Evolução',description:'Acompanhe o que você construiu, sem comparações com outras pessoas.',sections:['jogador','relatorio','semana','desafios']},
  jornada:{title:'Projetos e metas',description:'Transforme seus objetivos maiores em passos possíveis.',sections:['mapa','jornada','metas']},
  estudos:{title:'Estudos e carreira',description:'Organize seu aprendizado e desenvolvimento profissional.',sections:['conhecimento','carreira','estudos']},
@@ -44,13 +46,12 @@ function reveal(group,id){
 function currentHash(){try{return decodeURIComponent(location.hash.slice(1));}catch{return '';}}
 function go(id,{scroll=true,historyEntry=true}={}){
  const group=groupFor(id);if(!group)return false;
- const changed=group!==active;
- const paneChanged=reveal(group,id);window.impulsoRevealPanel?.(id);if(id==="rank-roadmap")$(id).open=true;
+ const paneChanged=reveal(group,id);window.impulsoRevealPanel?.(id);const targetNode=$(id);if(targetNode){for(let p=targetNode.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;}if(id==="rank-roadmap")$(id).open=true;
  const hash='#'+id;
  if(historyEntry&&location.hash!==hash)history.pushState(null,'',hash);
  if(scroll){
   const target=$(id);
-  if(id==='inicio'||((changed||paneChanged)&&(panes.get(group).includes(target)||window.impulsoSubnav.isPanel(id))))window.scrollTo({top:0,behavior:'instant'});
+  if(id==='inicio'||panes.get(group).includes(target)||window.impulsoSubnav.isPanel(id))window.scrollTo({top:0,behavior:'instant'});
   else if(target)target.scrollIntoView({block:'start',behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off')?'instant':'smooth'});
  }
  return true;

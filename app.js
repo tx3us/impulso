@@ -447,13 +447,21 @@ function resetForm() {
   editingId = null;
   ui.formHeading.textContent = 'Nova missão';
   ui.taskSubmit.textContent = 'Adicionar missão';
-  ui.taskCancel.hidden = true;
+  ui.taskCancel.hidden = false;
+  element('mission-editor').querySelector('summary').textContent='Nova missão';
+  element('mission-editor').open=false;
 }
 
 function startEdit(task) {
   const editingCurrent = state.tasks.find((candidate) => candidate.id === task.id);
   if (!editingCurrent) return;
+  if (editingId===task.id) { element('mission-editor').open=true; ui.title.focus(); return; }
+  if (editingId || ui.title.value.trim() || ui.nextStep.value.trim() || ui.taskPriority.checked || element('task-quadrant').value!=='inbox' || element('task-due').value || element('task-estimate').value) {
+    showNotice('Salve ou cancele o rascunho antes de editar outra missão.');
+    element('mission-editor').open=true; ui.title.focus(); return;
+  }
   editingId = task.id;
+  element('mission-editor').querySelector('summary').textContent='Editar missão';
   ui.title.setCustomValidity('');
   ui.title.value = editingCurrent.title;
   ui.nextStep.value = editingCurrent.nextStep ?? '';
@@ -465,13 +473,13 @@ function startEdit(task) {
   ui.formHeading.textContent = 'Editar missão';
   ui.taskSubmit.textContent = 'Salvar missão';
   ui.taskCancel.hidden = false;
-  ui.title.focus();
+  element('mission-editor').open=true; ui.title.focus();
 }
 
 function returnToTaskAction(id, action) {
   const row = [...ui.tasks.children].find((item) => item.dataset.taskId === id);
   const fallback = ui.tasks.querySelector('[data-action="complete"]') ?? ui.title;
-  (row?.querySelector('[data-action="' + action + '"]') ?? fallback).focus();
+  const target=row?.querySelector('[data-action="' + action + '"]') ?? fallback;if(target===ui.title)element('mission-editor').open=true;target.focus();
 }
 
 function saveTask(event) {
@@ -512,7 +520,7 @@ function saveTask(event) {
   showNotice(existingTask ? 'Missão atualizada.' : 'Missão adicionada.');
   persist();
   if (existingTask) returnToTaskAction(task.id, 'edit');
-  else { window.impulsoNavigate?.("missoes", { scroll: false }); ui.title.focus(); }
+  else { window.impulsoNavigate?.("missoes", { scroll: false }); element('mission-editor').querySelector('summary').focus({preventScroll:true}); }
 }
 
 function toggleCompleted(id) {
@@ -705,19 +713,20 @@ document.addEventListener('impulso:plan-goal-step', ({ detail }) => {
     ui.nextStep.value = detail.step;
     ui.title.setCustomValidity('');
   }
-  ui.title.focus();
+  element('mission-editor').open=true; ui.title.focus();
 });
 ui.taskCancel.addEventListener('click', () => {
   const previousId = editingId;
   resetForm();
-  returnToTaskAction(previousId, 'edit');
+  if(previousId) returnToTaskAction(previousId, 'edit');
+  else element('mission-editor').querySelector('summary').focus({preventScroll:true});
 });
 ui.nextMissionAction.addEventListener('click', (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const mission = suggestMission();
   if (mission) prepareFocus(mission);
-  else { window.impulsoNavigate?.("missoes", { scroll: false }); ui.title.focus(); }
+  else { window.impulsoNavigate?.("missoes", { scroll: false }); element('mission-editor').open=true; ui.title.focus(); }
 });
 ui.filters.forEach((button) => button.addEventListener('click', () => {
   filter = button.dataset.filter;
@@ -778,10 +787,6 @@ window.impulsoTaskActions = Object.freeze({
     const task=state.tasks.find(t=>t.id===id);
     if (!task) return;
     window.impulsoNavigate?.('missoes');
-    if (editingId || ui.title.value.trim() || ui.nextStep.value.trim() || ui.taskPriority.checked || element('task-quadrant').value!=='inbox' || element('task-due').value || element('task-estimate').value) {
-      showNotice('Salve ou cancele o rascunho antes de editar outra missão.');
-      return;
-    }
     startEdit(task);
   }
 });

@@ -108,3 +108,64 @@ html[data-landing="true"] #section-subnav{margin-top:.65rem}
 }
 @media(max-width:350px){.system-profile-head{display:grid;gap:.15rem}.system-profile-copy{gap:.4rem}:root[data-theme] .system-profile{padding:1rem;gap:.75rem}.system-profile-meta{font-size:.65rem}#mentor .mentor-main{padding:.95rem}.home-stat small{font-size:.64rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* RC8: quiet navigation, one task surface per screen. */
+html:not([data-landing="true"]) .brand-label{display:none}
+html:not([data-landing="true"]) .main-content>.topbar{display:none}
+html:not([data-landing="true"]) .screen-heading{margin:.7rem 0 1rem}
+html[data-screen="executar"] .screen-heading p{display:none}
+html[data-screen="executar"] .dashboard{grid-template-columns:minmax(0,1fr)}
+html[data-screen="executar"] #foco{max-width:620px;width:100%;justify-self:center}
+html[data-screen="executar"] #focus-title{font-size:.85rem;color:var(--muted);font-weight:650;letter-spacing:0}
+html[data-screen="executar"] .screen-heading h1{font-size:clamp(1.85rem,5vw,2.5rem)}
+#mission-editor{border:0;background:transparent;padding:0;margin:0 0 1rem}
+#mission-editor>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:.75rem 1rem;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:760}
+#mission-editor>summary::-webkit-details-marker{display:none}
+#mission-editor>summary::after{content:"+";font-size:1.25rem}
+#mission-editor[open]>summary::after{content:"−"}
+#mission-editor[open]>summary{margin-bottom:.6rem}
+#mission-editor>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+:root[data-theme] #mission-editor #task-form{margin:0;background:var(--surface);padding:1rem}
+#task-form .mission-guide{font-size:.75rem}
+:root[data-theme] .matrix-lane{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;padding:.8rem .1rem}
+.matrix-lane:has(.matrix-list:empty)>p{display:none}
+.matrix-lane:has(.matrix-list:empty) .matrix-lane-head{margin:0}
+.matrix-lane:has(.matrix-list:empty) .matrix-list{display:none}
+.matrix-lane-head h3{font-size:1rem}
+:root[data-theme] .empty-priorities,:root[data-theme] .task-empty{background:transparent;border:0;box-shadow:none;padding:1rem .4rem}
+:root[data-theme] .finance-quick-grid{grid-template-columns:1fr;gap:0}
+:root[data-theme] .finance-quick{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.85rem .25rem;min-height:52px}
+:root[data-theme] .finance-overview-metrics .agenda-stat{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+@media(max-width:835px){
+ html:not([data-landing="true"]) .sidebar{display:none}
+ html[data-edition="sandbox"]:not([data-landing="true"]) .sidebar{display:flex;justify-content:flex-end;padding:.35rem 1rem}
+ html[data-edition="sandbox"]:not([data-landing="true"]) .sidebar .brand{display:none}
+ html[data-edition="sandbox"]:not([data-landing="true"]) .sidebar .sandbox-marker{max-width:none}
+ html:not([data-landing="true"]) .main-content{padding-top:.65rem}
+ html[data-screen="executar"] #section-picker:not([hidden]){margin-bottom:1rem}
+ html[data-pane="foco"] #foco{padding:1.1rem 1rem}
+ html[data-pane="foco"] #timer-display{margin:1.15rem 0}
+}
+
+/* RC8 quality pass: avoid duplicate headings and intrinsic input overflow. */
+:root[data-theme] .system-profile::before{inset:0;width:auto;height:auto;transform:none;border:0;background:linear-gradient(115deg,transparent 72%,color-mix(in srgb,var(--accent) 12%,transparent) 72%,transparent 100%)}
+:root[data-theme] .finance-month-field{min-width:0;width:100%}
+:root[data-theme] .finance-month-field input{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+html[data-pane="foco"] #focus-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+html[data-pane="foco"] #foco .card-header{justify-content:flex-end;margin:0}
+html[data-screen="executar"] #section-picker{display:none}
+html[data-screen="executar"] #section-subnav:not([hidden]){display:flex;gap:.25rem;margin:0 0 .9rem;padding:.2rem 0 .4rem}
+html[data-screen="executar"] #section-subnav .section-tab{min-height:44px;flex:0 0 auto;white-space:nowrap;padding:.55rem .7rem;border-radius:8px}
+html[data-screen="executar"] #section-subnav .section-tab:not([aria-current="page"]){background:transparent;border-color:transparent}
+html[data-pane="foco"] #timer-display{font-variant-numeric:tabular-nums}
+#task-list .task-item :is(strong,p,span){overflow-wrap:anywhere}
+#task-list .task-item :is(.task-content,.task-copy){min-width:0}
+
+/* Quality: title follows the selected pane, secondary copy remains in content. */
+html:not([data-landing="true"]) .screen-heading p{display:none}
+#mission-editor[open]>summary{background:var(--surface);color:var(--ink)}
+#mission-editor #task-form-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#mission-editor .form-actions{display:flex;flex-wrap:wrap;align-items:center}
+#mission-editor .form-actions #task-submit{flex:1 1 140px}
+#mission-editor .form-actions #task-cancel{flex:0 1 auto}
+@media(max-width:835px){#task-list .task-item{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:.5rem}#task-list .task-check{width:44px;height:44px}#task-list .task-actions{grid-column:2;flex-wrap:wrap;justify-content:flex-start;gap:.3rem}#task-list .task-action{min-height:44px;padding:.4rem .5rem}}

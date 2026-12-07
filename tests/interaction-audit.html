@@ -1,0 +1,28 @@
+<script>
+window.addEventListener('DOMContentLoaded',async()=>{
+const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms)),go=id=>window.impulsoNavigate(id,{scroll:false});
+const check=(v,m)=>{if(!v)throw Error(m)};
+const result=m=>{const p=document.createElement('pre');p.id='test-result';p.textContent=m;document.body.append(p)};
+try{
+go('task-title');$('task-title').value='Missão de teste A';$('task-form').requestSubmit();
+check(!$('mission-editor').open&&window.impulsoMissionSnapshot().tasks.length===1,'Save did not close editor');
+$('mission-editor').querySelector('summary').click();$('task-title').value='Rascunho B';
+$('task-list').querySelector('[data-action="edit"]').click();check($('task-title').value==='Rascunho B'&&$('mission-editor').open,'Edit overwrote draft');
+$('task-cancel').click();check(!$('mission-editor').open&&$('task-title').value==='','Cancel draft failed');
+$('task-list').querySelector('[data-action="edit"]').click();check($('task-title').value==='Missão de teste A','Edit failed');
+$('task-title').value='Missão revisada';$('task-list').querySelector('[data-action="edit"]').click();check($('task-title').value==='Missão revisada','Repeated edit overwrote draft');
+$('task-form').requestSubmit();check(!$('mission-editor').open&&window.impulsoMissionSnapshot().tasks[0].title==='Missão revisada','Edit save failed');
+go('task-estimate');check($('mission-editor').open&&$('task-estimate').closest('details').open,'Deep link nested details not open');
+$('task-cancel').click();
+go('lancamentos');check($('screen-title').textContent==='Lançamentos','Finance title not synchronized');
+go('configuracoes');check($('screen-title').textContent==='Aparência','Settings title not synchronized');
+go('foco');go('missoes');history.back();await wait(100);check(!$('foco').hidden&&$('missoes').hidden,'History back failed');
+history.forward();await wait(100);check(!$('missoes').hidden&&$('foco').hidden,'History forward failed');
+if(innerWidth<=835){$('mobile-more').click();const search=$('mobile-search');search.value='tema escuro';search.dispatchEvent(new Event('input'));const link=$('mobile-menu').querySelector('[href="#configuracoes"]');check(!link.closest('[hidden]'),'Search settings alias failed');link.click();await wait(40);check(!$('configuracoes').hidden&&!$('mobile-menu').open,'Menu link failed');}
+const ids=[...new Set([...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)))];
+for(const id of ids){const n=$(id);check(n&&go(id)&&n.getClientRects().length,'Broken link '+id);}
+check(window.impulsoStatusXP()===0,'Navigation granted XP');
+result('PASS: draft guard, editor lifecycle, nested links, history, '+ids.length+' links, titles and search.');
+}catch(e){result('FAIL: '+e.message)}
+});
+</script>

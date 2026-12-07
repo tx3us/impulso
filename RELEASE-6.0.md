@@ -1,3 +1,12 @@
+# Impulso 6.0 RC8.1 - qualidade funcional e visual (07/12/2026)
+
+- Consolidação da RC8 que estava local: cinco seções de execução independentes, acesso direto ao foco pelo dock, marca completa somente na Home, formulário recolhível, correção de largura financeira e layout.
+- RC8.1 versionCode 16: protege rascunho ao editar pela lista e ao tocar novamente na edição atual; cancelar novo rascunho disponível; formulário fecha ao salvar, sem manter teclado; navegação de seção retorna ao topo, links internos abrem details ancestrais, título segue a aba selecionada; busca de configurações aceita tema, aparência, preferências e termos de privacidade/backup; lista de missões em grade com áreas de toque consistentes.
+- Regressão completa RC8.1: 60/60 cenários web em 320/390/1280 px, 3/3 Java e 1/1 Node. Inclui auditoria de 37 seções x 2 temas x 3 larguras (222 inspeções de largura/overflow com missão longa), proteção de rascunho, edição e cancelamento, histórico, links, busca, início/pausa do foco e continuidade ao navegar. Não equivale a teste visual humano de todos os estados.
+- APK debug, sandbox, releasecheck, release unsigned e AAB recompilados. Três variantes de teste com assinatura verificada e instaladas no Moto G10; Home principal conferida fisicamente, 50 XP e 2/4 etapas iniciais preservados. Tema claro testado em navegador; conferência física ainda inconclusiva. Não foram substituídos registros pessoais.
+- Prioridade: qualidade e funcionalidade antes de novos módulos; continuar auditoria manual em dados de teste, especialmente formulários com teclado, tema claro, status, finanças e outros módulos com dados preenchidos. Pendentes Google Drive real, Androids recentes, lembretes após reboot e assinatura de produção. Sem pagamentos.
+
+
 # Impulso 6.0 RC7 - Ascensão, redesign visual (07/12/2026)
 
 - Nova camada ascensao.css e ascensao.js: hierarquia editorial, superfícies neutras, menos molduras e um acento automático por rank. Inspiração conceitual em Solo Leveling e Blue Lock sem reproduzir interfaces ou personagens. Dois temas preservados.
