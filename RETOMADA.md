@@ -1,3 +1,27 @@
+# Impulso - ponto de retomada RC9.1 (07/12/2026)
+
+## Estado salvo
+- Trabalho conjunto ChatGPT/Codex consolidado na base 685e056 (main sincronizada com origin/main).
+- Ciclo 1 em andamento: validação de backups, diário persistente de restauração e cofre experimental AES-256-GCM com Android Keystore, AtomicFile e controle de revisão.
+- SecureVaultBridge verifica origem e frame principal, limita solicitações e valida JSON; vault-migration.js permite copiar e conferir registros apenas na edição sandbox. A ponte antiga permanece ativa.
+- RC9.1: 69/69 cenários de navegador, 3/3 Java, 1/1 Node; build APK/AAB aprovado; Lint 0 erros/6 avisos. Cofre físico conferido na revisão 2 antes e depois da parada forçada/reabertura.
+- APKs no diretório android/app/build/outputs. Principal RC9 (18), sandbox RC9.1-vault-preview (19), releasecheck RC9 (18). Nenhuma publicação de produção, assinatura definitiva ou autorização Google.
+
+## Próxima etapa
+1. Conferir Git e ADB. Usar apenas registros fictícios nas edições isoladas.
+2. Validar nativamente adulteração, chave indisponível, interrupção durante commit e conflito de revisões; não alterar cofre de usuário real.
+3. Planejar migração verificável e reversível para fonte primária criptografada, incluindo cópias automáticas. Preservar originais até comprovar recuperação e integridade; não apagar localStorage/IndexedDB prematuramente.
+4. Migrar capacidades restantes da ponte nativa com validação de origem/frame. Revisar dependências AndroidX WebKit e seis avisos Lint. Manter Drive desativado em release.
+5. Somente depois da validação do Ciclo 1 avançar para Ciclo 2 (arquitetura), Ciclo 3 (UX/UI) e Ciclo 4 (performance/resiliência), com testes e commit por etapa.
+6. Direção de design: Solo Leveling + Blue Lock, minimalismo, marca completa apenas na Home, dois temas e cor automática dos seis ranks. Qualidade e funcionalidade antes de adicionar módulos.
+
+## Limpeza solicitada
+- Escopo: dados descartáveis de br.com.impulso.local.sandbox e br.com.impulso.local.releasecheck, mantendo os APKs instalados. Não limpar a edição principal, não restaurar o aparelho de fábrica, não excluir conta Google nem arquivos compartilhados em Downloads.
+- Não publicar backups, chaves, registros pessoais ou capturas do celular. Testes anteriores ficam documentados em RELEASE-6.0.md e AUDITORIA-SEGURANCA.md; dados fictícios podem ser recriados.
+
+---
+
+
 # Impulso 5.9 - ponto de retomada (06/12/2026)
 
 ## Estado atual
