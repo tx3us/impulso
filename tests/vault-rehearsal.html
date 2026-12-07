@@ -1,0 +1,66 @@
+<script>
+window.ImpulsoAndroid = { isSandbox: () => true };
+const vaultMessages = [];
+let vaultBody = null, vaultRevision = 0, vaultRejectStage = false;
+window.ImpulsoVault = {
+  postMessage(raw) {
+    const request = JSON.parse(raw);
+    vaultMessages.push(request);
+    let reply = { id: request.id, ok: true, revision: String(vaultRevision) };
+    if (request.op === 'stage') {
+      if (vaultRejectStage || request.revision !== String(vaultRevision)) {
+        reply = { id: request.id, ok: false, error: 'REVISION_MISMATCH' };
+      } else {
+        vaultBody = request.snapshot;
+        reply.revision = String(++vaultRevision);
+      }
+    } else if (request.op === 'verify') {
+      reply.matches = request.snapshot === vaultBody;
+    }
+    queueMicrotask(() => this.onmessage({ data: JSON.stringify(reply) }));
+  }
+};
+
+window.addEventListener('DOMContentLoaded', async () => {
+  const $ = id => document.getElementById(id);
+  const check = (condition, message) => { if (!condition) throw Error(message); };
+  const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+  const result = document.createElement('pre');
+  result.id = 'test-result';
+  try {
+    check(!$('vault-rehearsal').hidden, 'Cofre ausente na edição isolada');
+    $('vault-rehearsal-verify').click();
+    await tick();
+    check($('vault-rehearsal-status').textContent.includes('Ainda não existe'), 'Cofre vazio não identificado');
+    const key = 'impulso-routine-v1';
+    const original = ' [ ] ';
+    window.impulsoStorage.write(key, original);
+    $('vault-rehearsal-stage').click();
+    $('vault-rehearsal-stage').click();
+    await tick();
+    check(vaultMessages.map(message => message.op).join(',') === 'verify,status,stage,verify', 'Gravação duplicada ou não conferida');
+    check(JSON.parse(vaultBody).records[key] === original, 'Registro alterado durante a cópia');
+    check(localStorage.getItem(key) === original, 'Registro web não preservado');
+    check($('vault-rehearsal-status').textContent.includes('revisão 1'), 'Conferência não demonstrada');
+    window.impulsoStorage.write(key, '[]');
+    $('vault-rehearsal-verify').click();
+    await tick();
+    check($('vault-rehearsal-status').textContent.includes('difere'), 'Cópia antiga apresentada como atual');
+    vaultRejectStage = true;
+    $('vault-rehearsal-stage').click();
+    await tick();
+    check($('vault-rehearsal-status').textContent.includes('outra operação'), 'Conflito de revisão ignorado');
+    const journal = window.impulsoRestoreJournal;
+    const previousCalls = vaultMessages.length;
+    localStorage.setItem(journal.key, '{}');
+    $('vault-rehearsal-stage').click();
+    await tick();
+    localStorage.removeItem(journal.key);
+    check(vaultMessages.length === previousCalls && $('vault-rehearsal-status').textContent.includes('restauração pendente'), 'Cópia iniciada com restauração pendente');
+    result.textContent = 'PASS: cópia bruta, verificação, divergência, concorrência e bloqueio durante restauração.';
+  } catch (error) {
+    result.textContent = 'FAIL: ' + error.message;
+  }
+  document.body.append(result);
+});
+</script>

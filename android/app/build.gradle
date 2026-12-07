@@ -6,8 +6,8 @@ android {
         applicationId 'br.com.impulso.local'
         minSdk 26
         targetSdk 35
-        versionCode 18
-        versionName '6.0-rc9'
+        versionCode 19
+        versionName '6.0-rc9.1'
         manifestPlaceholders = [appLabel: 'Impulso']
     }
     buildFeatures { buildConfig = true }
@@ -23,7 +23,7 @@ android {
         sandbox {
             initWith debug
             applicationIdSuffix '.sandbox'
-            versionNameSuffix '-sandbox'
+            versionNameSuffix '-vault-preview'
             manifestPlaceholders = [appLabel: 'Impulso Teste']
             matchingFallbacks = ['debug']
         }
@@ -44,4 +44,5 @@ tasks.named('preBuild').configure { dependsOn tasks.named('syncWebAssets') }
 dependencies {
     implementation 'com.google.android.gms:play-services-auth:22.0.0'
     implementation 'androidx.work:work-runtime:2.10.1'
+    implementation 'androidx.webkit:webkit:1.12.1'
 }

@@ -1,3 +1,12 @@
+# Impulso 6.0 RC9.1 - cofre em laboratório, continuidade Codex (07/12/2026)
+
+- Base f59c5b6; trabalho do Codex encontrado localmente, sem commit: SecureVault.java (AES-256-GCM/AndroidKeyStore, AtomicFile, fsync, revisão CAS), SecureVaultBridge.java (WebMessageListener com origem/frame principal, limite de requisições, worker único), vault-migration.js, painel de ensaio e teste vault-rehearsal. Dependência AndroidX WebKit 1.12.1 adicionada pelo Codex.
+- Continuidade: validação estrutural de JSON interno no Java, limite global de 250 mil nós, profundidade 32, contêineres de até 20 mil itens, chaves duplicadas/proibidas, valores numéricos finitos. A validação não substitui schema por módulo. IDs de solicitação com prefixo aleatório por carregamento e mensagens de erro adicionais. VersionCode 19, versionName 6.0-rc9.1.
+- Build offline debug/sandbox/releasecheck/release APK/AAB e lintRelease concluídos; 0 erros, 6 avisos (antes 5). Assinatura sandbox e ausência de INTERNET/application-debuggable no release conferidas. Sintaxe JS, regressão 69/69 navegador, 3/3 Java e 1/1 Node. Teste do cofre no navegador usa ponte simulada, não substitui teste nativo de entradas hostis.
+- APK sandbox RC9.1 instalado no Moto G10. Cópia protegida criada e autenticada na revisão 2 pela interface real; parada forçada/reabertura e nova conferência da mesma revisão 2 bem-sucedidas. Apenas dados fictícios. Edição principal não atualizada nesta etapa; nenhum registro original removido.
+- Limitações e próximos passos do Ciclo 1: testar adulteração, chave indisponível, interrupção durante commit e conflitos nativos com fixture isolada; implementar leitura e migração transacional com recuperação antes do corte, incluir cópias automáticas e revisar legado. Cofre experimental não é fonte primária; localStorage/IndexedDB continuam sem criptografia adicional. Ponte anterior ainda existe; verificar origem de todas as capacidades antes de concluir a blindagem. Reavaliar CVEs do AndroidX WebKit e dependências resolvidas; não houve nova consulta nesta etapa. Google Drive permanece desativado em produção. Não iniciar Ciclo 2 ainda.
+
+
 # Impulso 6.0 RC9 - Ciclo 1, etapa de integridade (07/12/2026)
 
 - Base adc7db6. Stack e dependências existentes preservadas; sem bibliotecas novas.

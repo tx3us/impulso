@@ -29,6 +29,7 @@ public final class MainActivity extends Activity {
     private static final int MAX_IMPORT = 7 * 1024 * 1024, MAX_EXPORT = 12 * 1024 * 1024;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private WebView web;
+    private SecureVaultBridge vaultBridge;
     private final Object lock = new Object();
     private StringBuilder exportText;
     private String exportName, exportId;
@@ -65,6 +66,10 @@ public final class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(true);
         CookieManager.getInstance().setAcceptCookie(false);
         web.addJavascriptInterface(new Bridge(), "ImpulsoAndroid");
+        if (BuildConfig.DEBUG && getPackageName().endsWith(".sandbox")) {
+            vaultBridge = SecureVaultBridge.install(this, web, ORIGIN, MainActivity::trusted,
+                view -> view == web && validPage());
+        }
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 return localResponse(r.getUrl(), r.getMethod());
@@ -80,6 +85,7 @@ public final class MainActivity extends Activity {
                 return true;
             }
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail detail) {
+                closeVaultBridge();
                 if (web != null) { web.removeJavascriptInterface("ImpulsoAndroid"); if(web.getParent() instanceof android.view.ViewGroup)((android.view.ViewGroup)web.getParent()).removeView(web); web.destroy(); web=null; }
                 new AlertDialog.Builder(MainActivity.this).setTitle("O Impulso precisou ser reaberto")
                     .setMessage("Os registros já salvos permanecem no dispositivo. Alterações ainda não gravadas podem ter sido perdidas.")
@@ -152,6 +158,12 @@ public final class MainActivity extends Activity {
     }
     private WebResourceResponse denied(){return new WebResourceResponse("text/plain","UTF-8",403,"Forbidden",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
     private boolean validPage(){if(closed||web==null||web.getUrl()==null)return false;Uri u=Uri.parse(web.getUrl());return trusted(u)&&"/assets/index.html".equals(u.getPath())&&u.getQuery()==null;}
+    private void closeVaultBridge() {
+        if (vaultBridge != null) {
+            vaultBridge.close(web);
+            vaultBridge = null;
+        }
+    }
     private void callback(String id,boolean ok,String message) {
         runOnUiThread(()->{if(validPage())web.evaluateJavascript("window.impulsoNativeResult?.("+JSONObject.quote(id)+","+ok+","+JSONObject.quote(message)+")",null);});
     }
@@ -370,6 +382,7 @@ public final class MainActivity extends Activity {
     @Override protected void onDestroy(){
         CloudSync.prefs(this).unregisterOnSharedPreferenceChangeListener(cloudListener);
         synchronized(lock){closed=true;clearExport();importBytes=null;importToken=null;cloudBytes=null;cloudToken=null;cloudStage=null;cloudStageId=null;cloudStageSession=null;}
+        closeVaultBridge();
         io.shutdown();
         if(web!=null){web.removeJavascriptInterface("ImpulsoAndroid");web.stopLoading();web.destroy();web=null;}
         super.onDestroy();
