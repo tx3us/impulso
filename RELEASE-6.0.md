@@ -1,3 +1,11 @@
+# Impulso 6.0 RC7 - Ascensão, redesign visual (07/12/2026)
+
+- Nova camada ascensao.css e ascensao.js: hierarquia editorial, superfícies neutras, menos molduras e um acento automático por rank. Inspiração conceitual em Solo Leveling e Blue Lock sem reproduzir interfaces ou personagens. Dois temas preservados.
+- Home reorganizada: rank em tipografia ampliada, painel assimétrico, ação principal antes das métricas, explicações e controles secundários do mentor recolhidos, navegação de seções deslocada para depois do conteúdo inicial. Todos os controles existentes continuam disponíveis.
+- Foco centralizado, duração em controle segmentado, CTA principal claro; menu Mais em listas agrupadas sem caixas individuais; simplificação de cards, botões, formulários, status e superfícies financeiras. Regras de XP, ranks e dados não alteradas.
+- VersionCode 14. APKs debug e sandbox compilados, assinaturas v2 verificadas e ambos instalados no Moto G10. Conferência visual física de Home, status, menu e foco em tema escuro; principal mantém 50 XP. Tema claro e responsividade verificados nos testes de navegador. 54/54 cenários de regressão em 320, 390 e 1280 px aprovados.
+- Próximos refinamentos: acesso direto ao cronômetro pelo dock Foco e separação da longa área de execução; simplificação individual dos módulos restantes, revisão física do tema claro e acessibilidade visual. APK/AAB release e edição releasecheck ainda não recompilados nesta etapa. Permanecem pendentes assinatura de produção, Google Drive real, outros Androids e avisos Lint. Nenhum pagamento nem envio de registros pessoais.
+
 # Impulso 6.0 RC6 - estabilidade nativa e validação de produção (07/12/2026)
 
 - VersionCode 13. Tratamento explícito de falhas ao gravar agendamento/cancelamento de lembretes e lista de cópias Google. Status informativo da nuvem usa apply; sincronização durável preservada. Reagendamento via receiver protege contra exceções; título de notificação identifica edição.

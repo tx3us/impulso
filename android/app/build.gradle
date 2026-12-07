@@ -6,8 +6,8 @@ android {
         applicationId 'br.com.impulso.local'
         minSdk 26
         targetSdk 35
-        versionCode 13
-        versionName '6.0-rc6'
+        versionCode 14
+        versionName '6.0-rc7'
         manifestPlaceholders = [appLabel: 'Impulso']
     }
     buildFeatures { buildConfig = true }
